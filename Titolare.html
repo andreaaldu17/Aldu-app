@@ -2235,7 +2235,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2482";
+var BUILD="b2483";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -2245,4 +2245,13 @@ var BUILD="b2482";
  chk();setInterval(function(){if(document.visibilityState!="visible")return;UPN++;if(UPS&&UPN%6)return;chk()},5000);document.addEventListener("visibilitychange",function(){if(document.visibilityState=="visible")chk()})})();
 idbInit();syncStart();setInterval(function(){try{if(isO())H()}catch(x){}},60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState=="hidden"){try{sset("cfg",JSON.stringify(C,function(k,v){return k=="products"&&this===C?undefined:v}));sset("bk2",JSON.stringify(B))}catch(x){}}});addEventListener("pagehide",function(){try{sset("cfg",JSON.stringify(C,function(k,v){return k=="products"&&this===C?undefined:v}));sset("bk2",JSON.stringify(B))}catch(x){}});
 if(!LSOK)setTimeout(function(){T("Attenzione: il browser blocca il salvataggio locale. Apri l’app da Safari/Chrome, non da un’anteprima.")},1200);
-</script></body></html>
+</script>
+<!--STRISCIA-PALO-->
+<style id="polecss">
+#pole{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:6px;overflow:hidden;z-index:2147483000;pointer-events:none}
+#pole i{position:absolute;top:0;bottom:0;left:-57px;width:calc(100% + 57px);background:repeating-linear-gradient(135deg,#e63946 0 10px,#fff 10px 20px,#2f7bff 20px 30px,#fff 30px 40px);background-size:56.57px 56.57px;animation:polemv 1.1s linear infinite;will-change:transform}
+@keyframes polemv{from{transform:translateX(0)}to{transform:translateX(56.57px)}}
+@media (prefers-reduced-motion:reduce){#pole i{animation:none}}
+</style>
+<div id="pole" aria-hidden="true"><i></i></div>
+</body></html>
