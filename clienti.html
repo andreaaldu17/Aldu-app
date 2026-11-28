@@ -2090,7 +2090,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2484";
+var BUILD="b2485";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -2153,4 +2153,47 @@ function splash(){if(RM)return false;var seen=false;try{seen=!!sessionStorage.ge
 try{if(!splash())casc()}catch(e){}
 })();
 </script>
+
+<style id="compatto">
+/*COMPATTO-PC*/
+@media (min-width:900px){
+html body #hd{padding:8px 16px 2px !important;min-height:0 !important;align-items:center !important}
+html body #hd .av{height:46px !important;padding:2px !important}
+html body #hd .av img{height:38px !important;max-width:76px !important}
+html body #hd .ttl{display:flex !important;align-items:baseline;gap:12px}
+html body #hd .ttl b{display:inline !important;font-size:18px !important;line-height:1.2}
+html body #hd .ttl span{font-size:13px !important}
+html body #hd .ic,html body #v .hbt .ic{width:32px !important;height:32px !important}
+html body #hd .ic svg,html body #v .hbt .ic svg{width:20px !important;height:20px !important}
+html body #v:has(>.cols){display:flex;flex-wrap:wrap;align-items:center}
+html body #v:has(>.cols)>.rw{order:2;flex:0 0 auto;margin:6px 0 2px 0 !important;padding:0 !important}
+html body #v:has(>.cols):has(>.rw)>.bs{display:contents}
+html body #v:has(>.cols):has(>.rw)>.bs>.bc{order:1;margin:6px 8px 2px 0 !important}
+html body #v:has(>.cols):has(>.rw)>.bs>.bc:first-child{margin-left:16px !important}
+html body #v:has(>.cols):has(>.rw)>.bs>.rfb:last-child{order:4;margin:6px 16px 2px auto !important}
+html body #v:has(>.cols):has(>.rw)>.bs>.rfb:not(:last-child){order:3;margin:6px 8px 2px auto !important}
+html body #v:has(>.cols):has(>.rw)>.bs>.rfb:not(:last-child)+.rfb:last-child{margin-left:0 !important}
+html body #v:has(>.cols)>.bs{order:2;flex:1 1 0;min-width:0;padding:6px 16px 2px 8px !important}
+html body #v:has(>.cols)>.cols{order:9;flex:0 0 100%;box-sizing:border-box}
+html body .bs .bc{padding:3px 14px 3px 4px !important;font-size:15px !important}
+html body .bs .bc .ph{width:28px !important;height:28px !important;font-size:12px !important;margin-left:0 !important}
+html body .bs .rfb:last-child{width:32px !important;height:32px !important}
+html body .bs .rfb:not(:last-child){height:32px !important;font-size:14px !important}
+html body .rw .sin{padding:6px 12px !important;font-size:14px !important;margin:0 !important;border-radius:10px !important}
+html body .cols{padding-top:2px !important;padding-bottom:6px !important;gap:8px !important}
+html body .cols .col{gap:5px !important}
+html body .cols .card{padding-bottom:5px !important}
+html body .cols .dt{height:30px !important;min-height:0 !important;padding:0 4px !important;display:flex !important;align-items:center;justify-content:center;gap:6px;font-size:12px !important;line-height:1.2 !important}
+html body .cols .col button.sl{padding:0 6px !important;height:36px !important;min-height:36px !important;font-size:16px !important;line-height:1 !important}
+html body .sheet{padding-top:6px !important}
+html body .sheet .hd{margin-bottom:4px !important}
+html body .sheet .nav{padding:4px 8px 5px !important}
+html body .sheet .nav .nb,html body .sheet .nav .nb.on{padding:6px 14px !important;font-size:16px !important}
+html body .sheet .nav .nb svg{width:22px !important;height:22px !important}
+}
+@media (min-width:900px){
+html body .sheet .hd{height:18px !important;margin-top:-8px !important}
+html body .sheet .hd::before{top:8px !important}
+}
+</style>
 </body></html>
