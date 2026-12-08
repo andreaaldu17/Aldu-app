@@ -159,13 +159,15 @@ body[data-th="vetro"] #v .cols .dg>.dgh{background-color:rgba(16,18,40,.96) !imp
 body[data-th="chiaro"] #v .cols .dg>.dgh{background-color:rgba(245,241,234,.97) !important;box-shadow:0 8px 10px -8px rgba(0,0,0,.25)}
 body[data-th="blu"] #v .cols .dg>.dgh{background-color:transparent !important}
 
-/* variante B: riquadro del barbiere piu basso */
-html body #v .cols .dg .col .card{display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:space-between !important;gap:6px !important;height:48px !important;padding:0 8px 0 10px !important;box-sizing:border-box}
-html body #v .cols .dg .col .card .nm{height:auto !important;line-height:1.1 !important;padding:0 !important;font-size:16px !important;flex:1;min-width:0}
+
+/* riquadro barbiere piu basso: nome e foto sulla stessa riga; gli avvisi (Chiuso, Posti esauriti, Mettiti in coda, Ultimi posti) restano visibili sotto */
+html body #v .cols .dg .col .card{display:flex !important;flex-flow:row wrap !important;align-items:center !important;justify-content:space-between !important;gap:6px 6px !important;height:auto !important;min-height:48px !important;padding:8px 8px 8px 10px !important;box-sizing:border-box;top:44px !important}
+html body #v .cols .dg .col .card .nm{height:auto !important;line-height:1.1 !important;padding:0 !important;font-size:16px !important;flex:1 1 0;min-width:0}
 html body #v .cols .dg .col .card .ph{width:32px !important;height:32px !important;font-size:13px !important;flex:none;margin:0 !important}
-html body #v .cols .dg .col .card .lp{display:none !important}
-html body #v .cols .dg .col .card{padding-bottom:0 !important}
-html body #v .cols .dg .col .card{top:44px !important}
+html body #v .cols .dg .col .card .lp,html body #v .cols .dg .col .card .hot,html body #v .cols .dg .col .card .q{flex:0 0 100% !important;width:100% !important;max-width:100% !important;box-sizing:border-box !important;margin:0 !important;text-align:center}
+html body #v .cols .dg .col .card .lp{font-size:14px !important;line-height:1.2 !important}
+html body #v .cols .dg .col .card .q{padding:9px 6px !important}
+html body #v .cols .dg .col .card .hot{display:block}
 </style></head><body>
 <header id="hd"></header>
 <div id="v"></div>
@@ -1757,7 +1759,7 @@ function slDays(){var h='<div class="sln"><span>Questi sono i giorni e gli orari
   h+='<div class="sld '+st+'"><b>'+lab(ds)+'</b>'+(k?'':'<span class="sldt">Oggi</span>')+(tx?'<div class="sldb">'+tx+'</div>':'')+(st=="c"?'<div class="sldx">Chiuso</div>':st=="f"?'<div class="sldx">Tutto prenotato</div>':'')+'</div>'}
  return h}
 function MYT(){var v=bn2(),fxs=fxl(),up0=myB().filter(function(x){return !isPast(x)}).sort(function(a,b){return(a.d+a.t)<(b.d+b.t)?-1:1});
- if(up0.length){v+='<h3 class="sh">Prossimi appuntamenti</h3>';up0.forEach(function(x){v+='<div class="item"><span>'+e(x.c)+' · '+e(x.s)+'<small>'+lab(x.d)+' alle '+x.t+' con '+e(bn(x.b))+'</small></span><span class="rw"><button class="sm" onclick="nf('+x.id+')">Modifica</button><button class="sm rd" onclick="del('+x.id+')">Annulla</button></span></div>'})}
+ v+=(window.vcd?vcd():"");if(up0.length){v+='<h3 class="sh">Prossimi appuntamenti</h3>';up0.forEach(function(x){v+='<div class="item"><span>'+e(x.c)+' · '+e(x.s)+'<small>'+lab(x.d)+' alle '+x.t+' con '+e(bn(x.b))+'</small></span><span class="rw"><button class="sm" onclick="nf('+x.id+')">Modifica</button><button class="sm rd" onclick="del('+x.id+')">Annulla</button></span></div>'})}
  v+=fxs;if(!up0.length&&!fxs)v+='<div class="none" style="margin-top:22px">'+(myB().length||pastFx().length?'Nessun appuntamento in programma.':'Nessuna prenotazione.')+'</div>';
  return v+(up0.length?nxtH():"")}
 function SALV(){var st=slSt(),h='<div class="sal"><div class="scv'+(C.cover?'':' fb')+'"'+(C.cover?' style="background-image:url(\''+e(C.cover)+'\')"':'')+'>'+(C.cover||!C.logo?'':'<img src="'+e(C.logo)+'" alt="">')+'<div class="sst'+(st.o?'':' cl')+'"><i></i><span>'+st.t+'</span></div></div>';
@@ -2119,7 +2121,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2487";
+var BUILD="b2489";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -2225,4 +2227,222 @@ html body .sheet .hd{height:18px !important;margin-top:-8px !important}
 html body .sheet .hd::before{top:8px !important}
 }
 </style>
+<style id="vivacss">
+/* b2489: idee 2 (tira per aggiornare), 3 (posto prenotato in diretta), 4 (testata che si rimpicciolisce), 5 (conto alla rovescia) */
+
+/* 4) testata che si rimpicciolisce: attiva solo da telefono, nella Home con piu barbieri */
+html #v.hsc .dg{padding-bottom:70px;box-sizing:content-box}
+#hd.hb2.hsc .ttl,#hd.hb2.hsc .av,#hd.hb2.hsc .hbt{will-change:transform}
+#hd.hb2.hsc.hsm .ttl{transform:translateY(-7.5px)}
+#hd.hb2.hsc.hsm .ttl span{opacity:0}
+#hd.hb2.hsc.hsm .av{transform:translate(0,-4px) scale(.55);transform-origin:100% 0}
+#hd.hb2.hsc.hsm .hbt{transform:translate(-32px,-74px)}
+#v.hsc.hsm>.days,#v.hsc.hsm>.cols{transform:translateY(-70px)}
+@media (prefers-reduced-motion:no-preference){
+#hd.hb2.hsc .ttl,#hd.hb2.hsc .av,#hd.hb2.hsc .hbt,#v.hsc>.days,#v.hsc>.cols{transition:transform .26s cubic-bezier(.3,.7,.3,1)}
+#hd.hb2.hsc .ttl span{transition:opacity .2s}
+}
+
+/* 2) tira giu per aggiornare */
+#vptr{position:fixed;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:7px;z-index:3;pointer-events:none;opacity:0}
+#vptr .vpr{width:30px;height:30px;border-radius:50%;background:repeating-conic-gradient(#e63946 0 45deg,#fff 45deg 90deg,#2f7bff 90deg 135deg,#fff 135deg 180deg);-webkit-mask:radial-gradient(circle,transparent 9px,#000 10px);mask:radial-gradient(circle,transparent 9px,#000 10px)}
+#vptr .vpk{display:none;width:30px;height:30px;border-radius:50%;background:#2ecc71;color:#06210f;font:900 19px/30px Arial,sans-serif;text-align:center}
+#vptr .vpl{font:600 13px/1.2 Quicksand,Sora,Arial,sans-serif;opacity:.85;text-align:center}
+#vptr.vpok .vpr,#vptr.vpno .vpr{display:none}
+#vptr.vpok .vpk,#vptr.vpno .vpk{display:block}
+#vptr.vpno .vpk{background:#e5484d;color:#fff}
+@media (prefers-reduced-motion:no-preference){
+#vptr.vpgo .vpr{animation:vspin .8s linear infinite}
+#vptr.vpok .vpk,#vptr.vpno .vpk{animation:vpop .35s cubic-bezier(.3,1.7,.4,1)}
+}
+@keyframes vspin{to{transform:rotate(360deg)}}
+@keyframes vpop{from{transform:scale(.4)}to{transform:scale(1)}}
+
+/* 3) posto appena prenotato da un altro cliente */
+.lvg{position:relative;overflow:hidden;pointer-events:none;height:var(--h,52px);flex:none;border-radius:14px}
+.lvg .sl{width:100%}
+.lvg::after{content:attr(data-t);position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#ff4d5a;color:#fff;font:800 18px/1 Quicksand,Sora,Arial,sans-serif;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.lvg{animation:lvcol 1.25s cubic-bezier(.4,0,.2,1) forwards}
+.lvg::after{animation:lvfl 1.25s ease forwards}
+}
+@media (prefers-reduced-motion:reduce){.lvg{display:none}}
+@keyframes lvcol{0%,45%{height:var(--h,52px);margin-bottom:0;opacity:1}100%{height:0;margin-bottom:-8px;opacity:0}}
+@keyframes lvfl{0%{opacity:0}10%{opacity:.95}20%{opacity:.35}32%,48%{opacity:.95}100%{opacity:.95}}
+html.lvq .col .sl{animation:none !important}
+#vlvt{position:fixed;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:99990;display:flex;gap:12px;align-items:center;padding:13px 15px;border-radius:18px;background:rgba(30,30,33,.97);border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 34px rgba(0,0,0,.6);color:#fff;font:600 15px/1.25 Quicksand,Sora,Arial,sans-serif;pointer-events:none;transform:translateY(-140%);opacity:0}
+#vlvt.on{transform:none;opacity:1}
+#vlvt i{flex:none;width:12px;height:12px;border-radius:50%;background:#ff4d5a}
+#vlvt b{display:block;font-size:16px}
+#vlvt span span{font-weight:500;color:#c9ccd3}
+@media (prefers-reduced-motion:no-preference){
+#vlvt{transition:transform .4s cubic-bezier(.3,1.4,.4,1),opacity .25s}
+#vlvt.on i{animation:vlvd 1.2s ease-out infinite}
+}
+@keyframes vlvd{0%{box-shadow:0 0 0 0 rgba(255,77,90,.7)}100%{box-shadow:0 0 0 10px rgba(255,77,90,0)}}
+
+/* 5) conto alla rovescia del prossimo appuntamento */
+.vcdx{display:block !important;position:relative;overflow:hidden;text-align:center;padding:16px 12px 21px !important;margin:6px 0 16px !important}
+.vcdx .cdh{font-weight:700;font-size:14px;opacity:.7;margin-bottom:12px}
+.vcdx .cdr{display:flex;justify-content:center;gap:4px;align-items:flex-start}
+.vcdx .cdu{min-width:58px}
+.vcdx .cdu b{display:block;font:800 34px/1.05 Quicksand,Sora,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.vcdx .cdu small{display:block;margin-top:4px;font-weight:600;font-size:12px;opacity:.6}
+.vcdx .cds{font:700 28px/1.2 Quicksand,Arial,sans-serif;opacity:.35}
+.vcdx .cdn{font:800 22px/1.3 Quicksand,Sora,Arial,sans-serif;padding:4px 0}
+.vcdx .cdf{margin-top:14px;font-weight:600;font-size:15px}
+.vcdx .cdp{position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(135deg,#e63946 0 10px,#fff 10px 20px,#2f7bff 20px 30px,#fff 30px 40px);background-size:56.57px 56.57px}
+@media (prefers-reduced-motion:no-preference){
+.vcdx .cdp{animation:polemvb 1.1s linear infinite}
+.vcdx.cdin{animation:fxup .6s cubic-bezier(.2,.9,.25,1.1) both}
+.vcdx .cdu b.cdtk{animation:vtk .32s cubic-bezier(.3,1.5,.4,1)}
+}
+@keyframes vtk{from{transform:translateY(-12px);opacity:.25}to{transform:none;opacity:1}}
+</style>
+<script id="viva">
+/* b2489: idee 2, 3, 4, 5 (tutto in questo blocco; il resto dell'app non cambia) */
+(function(){
+var D=document,H=D.documentElement;
+var LG="it";try{LG=localStorage.getItem("lgx")||"it"}catch(x){}
+var VT={
+it:{ptrP:"Tira per aggiornare",ptrR:"Rilascia",ptrL:"Aggiorno…",ptrD:"Aggiornato",ptrN:"Nessuna connessione",t1:"Appena prenotato",tN:"{n} posti appena prenotati",w:"con",
+ cdT:"Il tuo prossimo appuntamento è tra",cdNow:"È il momento del tuo appuntamento!",d1:"giorno",dN:"giorni",h1:"ora",hN:"ore",m1:"minuto",mN:"minuti",s1:"secondo",sN:"secondi"},
+en:{ptrP:"Pull to refresh",ptrR:"Release",ptrL:"Refreshing…",ptrD:"Updated",ptrN:"No connection",t1:"Just booked",tN:"{n} spots just booked",w:"with",
+ cdT:"Your next appointment is in",cdNow:"It’s time for your appointment!",d1:"day",dN:"days",h1:"hour",hN:"hours",m1:"minute",mN:"minutes",s1:"second",sN:"seconds"},
+es:{ptrP:"Tira para actualizar",ptrR:"Suelta",ptrL:"Actualizando…",ptrD:"Actualizado",ptrN:"Sin conexión",t1:"Recién reservado",tN:"{n} huecos recién reservados",w:"con",
+ cdT:"Tu próxima cita es en",cdNow:"¡Es la hora de tu cita!",d1:"día",dN:"días",h1:"hora",hN:"horas",m1:"minuto",mN:"minutos",s1:"segundo",sN:"segundos"},
+fr:{ptrP:"Tirez pour actualiser",ptrR:"Relâchez",ptrL:"Actualisation…",ptrD:"Actualisé",ptrN:"Pas de connexion",t1:"Vient d’être réservé",tN:"{n} créneaux viennent d’être réservés",w:"avec",
+ cdT:"Votre prochain rendez-vous est dans",cdNow:"C’est l’heure de votre rendez-vous !",d1:"jour",dN:"jours",h1:"heure",hN:"heures",m1:"minute",mN:"minutes",s1:"seconde",sN:"secondes"},
+de:{ptrP:"Zum Aktualisieren ziehen",ptrR:"Loslassen",ptrL:"Aktualisiere…",ptrD:"Aktualisiert",ptrN:"Keine Verbindung",t1:"Gerade gebucht",tN:"{n} Plätze gerade gebucht",w:"mit",
+ cdT:"Dein nächster Termin ist in",cdNow:"Es ist Zeit für deinen Termin!",d1:"Tag",dN:"Tage",h1:"Stunde",hN:"Stunden",m1:"Minute",mN:"Minuten",s1:"Sekunde",sN:"Sekunden"},
+ur:{ptrP:"اپڈیٹ کے لیے نیچے کھینچیں",ptrR:"چھوڑیں",ptrL:"اپڈیٹ ہو رہا ہے…",ptrD:"اپڈیٹ ہو گیا",ptrN:"انٹرنیٹ نہیں ہے",t1:"ابھی بک ہوا",tN:"{n} جگہیں ابھی بک ہوئیں",w:"کے ساتھ",
+ cdT:"آپ کی اگلی اپوائنٹمنٹ میں",cdNow:"آپ کی اپوائنٹمنٹ کا وقت ہو گیا!",d1:"دن",dN:"دن",h1:"گھنٹہ",hN:"گھنٹے",m1:"منٹ",mN:"منٹ",s1:"سیکنڈ",sN:"سیکنڈ"}
+};
+function L(k){var d=VT[LG]||VT.it;return d[k]!=null?d[k]:VT.it[k]}
+function RM(){try{return matchMedia("(prefers-reduced-motion:reduce)").matches}catch(x){return false}}
+function $(s){return D.querySelector(s)}
+
+/* ---------- 4) testata che si rimpicciolisce ---------- */
+var HX=70;
+function hsCap(){try{return tab=="home"&&!isO()&&C.barbers.length>1&&innerWidth<=700&&H.classList.contains("fcx")&&!!$("#hd.hb2")&&!!$("#v>.days")&&!!$("#v>.cols")}catch(x){return false}}
+function hsSet(on){var h=D.getElementById("hd"),v=D.getElementById("v");if(h)h.classList.toggle("hsm",on);if(v)v.classList.toggle("hsm",on)}
+function hsScr(){var h=D.getElementById("hd");if(!h||!h.classList.contains("hsc"))return;var y=this.scrollTop,on=h.classList.contains("hsm");
+ if(!on&&y>40)hsSet(true);else if(on&&y<=8)hsSet(false)}
+function tyOf(el){try{return new DOMMatrix(getComputedStyle(el).transform).m42||0}catch(e){return 0}}
+function fixH(v,c,x){var sh=$(".sheet"),b=sh?sh.getBoundingClientRect().top:0,t=c.getBoundingClientRect().top-tyOf(c)-tyOf(v);
+ if(!(b>t+200))b=innerHeight;var hh=Math.floor(Math.min(innerHeight,b)-t-6);if(hh>180)c.style.height=(hh+x)+"px"}
+var _fitC=fitC;
+fitC=function(cy){
+ var r=_fitC.apply(this,arguments),h=D.getElementById("hd"),v=D.getElementById("v");
+ try{
+  if(h&&v&&hsCap()){
+   var c=$("#v>.cols");h.classList.add("hsc");v.classList.add("hsc");
+   fixH(v,c,HX);
+   if(!c._hs){c._hs=1;c.addEventListener("scroll",hsScr,{passive:true})}
+   var y=c.scrollTop,on=h.classList.contains("hsm");
+   if(!on&&y>40)hsSet(true);else if(on&&y<=8)hsSet(false)
+  }else{
+   if(h)h.classList.remove("hsc","hsm");if(v)v.classList.remove("hsc","hsm");
+   if(v&&v.style.transform&&H.classList.contains("fcx")){var c2=$("#v>.cols");if(c2)fixH(v,c2,0)}
+  }
+ }catch(x){}
+ return r};
+
+/* ---------- 2) tira giu per aggiornare ---------- */
+var PT={m:0,x:0,y:0,py:0,busy:0},pe=null;
+function ptEl(){if(pe)return pe;pe=D.createElement("div");pe.id="vptr";pe.setAttribute("aria-hidden","true");pe.innerHTML='<div class="vpr"></div><div class="vpk">&#10003;</div><div class="vpl"></div>';D.body.appendChild(pe);return pe}
+function ptSet(py){PT.py=py;var v=D.getElementById("v");if(v)v.style.transform=py>0?"translateY("+py+"px)":"";
+ var p=ptEl();p.style.opacity=Math.min(1,py/34);p.firstChild.style.transform="rotate("+(py*5)+"deg) scale("+(.6+.4*Math.min(1,py/50))+")";p.lastChild.textContent=py>=56?L("ptrR"):L("ptrP")}
+function ptBack(){var v=D.getElementById("v"),p=ptEl();
+ if(v){v.style.transition="transform .3s cubic-bezier(.3,.7,.3,1)";v.style.transform=""}
+ p.style.transition="opacity .25s";p.style.opacity=0;
+ setTimeout(function(){if(v)v.style.transition="";p.style.transition="";p.className="";PT.py=0},330)}
+function ptCasc(){if(RM())return;var c=$("#v>.cols");if(!c)return;var cr=c.getBoundingClientRect();
+ [].forEach.call(c.querySelectorAll(".dg"),function(dg){var r=dg.getBoundingClientRect();if(r.right<=cr.left+10||r.left>=cr.right-10)return;
+  [].forEach.call(dg.querySelectorAll(".col"),function(col,ci){[].forEach.call(col.querySelectorAll(".sl"),function(s,i){if(i>12)return;s.style.animation="fxup .5s cubic-bezier(.2,.9,.25,1.1) both";s.style.animationDelay=(ci*40+i*40)+"ms"})})});
+ setTimeout(function(){[].forEach.call(D.querySelectorAll("#v .col .sl"),function(s){s.style.animation="";s.style.animationDelay=""})},1800)}
+function ptGo(){PT.busy=1;var v=D.getElementById("v"),p=ptEl(),t0=Date.now();
+ p.className="vpgo";p.style.opacity=1;p.lastChild.textContent=L("ptrL");
+ if(v){v.style.transition="transform .22s ease";v.style.transform="translateY(56px)"}
+ try{syncPull()}catch(x){}
+ (function w(){var el=Date.now()-t0;if(((typeof SY!="undefined"&&SY.busy)&&el<9000)||el<900){setTimeout(w,120);return}
+  var ok=!(typeof SY!="undefined"&&SY.ok===false);p.className=ok?"vpok":"vpno";p.children[1].innerHTML=ok?"&#10003;":"&#10005;";p.lastChild.textContent=ok?L("ptrD"):L("ptrN");
+  setTimeout(function(){ptBack();PT.busy=0;if(ok)ptCasc()},ok?650:1100)})()}
+var VV=D.getElementById("v");
+VV.addEventListener("touchstart",function(e){PT.m=0;if(e.touches.length!=1||PT.busy)return;
+ try{if(tab!="home"||isO())return}catch(x){return}
+ var c=e.target&&e.target.closest?e.target.closest("#v>.cols"):null;if(!c||c.scrollTop>0)return;
+ PT.m=1;PT.x=e.touches[0].clientX;PT.y=e.touches[0].clientY;PT.py=0},{passive:true});
+VV.addEventListener("touchmove",function(e){if(PT.m<1)return;var t=e.touches[0],dx=t.clientX-PT.x,dy=t.clientY-PT.y;
+ if(PT.m==1){if(Math.abs(dx)<7&&Math.abs(dy)<7)return;var c=$("#v>.cols");
+  if(dy>0&&Math.abs(dy)>Math.abs(dx)*1.2&&c&&c.scrollTop<=0){PT.m=2;var p=ptEl(),v=D.getElementById("v"),hd=D.getElementById("hd");
+   if(v)v.style.transition="none";p.className="";p.children[1].innerHTML="&#10003;";p.style.transition="none";
+   p.style.top=((hd?hd.getBoundingClientRect().bottom:120)+8)+"px";try{p.style.color=getComputedStyle(D.body).color}catch(x){}}
+  else{PT.m=-1;return}}
+ if(PT.m==2){if(e.cancelable)e.preventDefault();ptSet(Math.max(0,Math.min(92,(dy-7)*.62)))}},{passive:false});
+function ptEnd(){if(PT.m!=2){PT.m=0;return}PT.m=0;if(PT.py>=56)ptGo();else ptBack()}
+VV.addEventListener("touchend",ptEnd,{passive:true});VV.addEventListener("touchcancel",ptEnd,{passive:true});
+
+/* ---------- 3) posto appena prenotato da un altro cliente (si vede sparire) ---------- */
+var LVK=false,lvT=0,lvE=null;
+function lvSnap(){var c=$("#v>.cols");if(!c||tab!="home"||isO()||C.barbers.length<2||D.hidden)return null;
+ var cr=c.getBoundingClientRect(),out=[];
+ [].forEach.call(c.querySelectorAll(".dg"),function(dg){var r=dg.getBoundingClientRect();if(r.right<=cr.left||r.left>=cr.right)return;
+  var ds=dg.getAttribute("data-d");
+  [].forEach.call(dg.querySelectorAll(".dgc>.col"),function(col,ci){var b=C.barbers[ci];if(!b)return;var arr=[];
+   [].forEach.call(col.querySelectorAll(".sl[data-t]"),function(s){var q=s.getBoundingClientRect();arr.push({t:s.getAttribute("data-t"),h:q.height,vis:q.bottom>cr.top+4&&q.top<cr.bottom-4,node:s.cloneNode(true)})});
+   out.push({ds:ds,ci:ci,bid:b.id,name:b.name,arr:arr})})});
+ return out}
+function lvToast(n,tm,nm){
+ if(!lvE){lvE=D.createElement("div");lvE.id="vlvt";lvE.setAttribute("role","status");D.body.appendChild(lvE)}
+ lvE.innerHTML='<i></i><span><b></b><span></span></span>';
+ lvE.querySelector("b").textContent=n>1?L("tN").replace("{n}",n):L("t1");
+ lvE.querySelector("span span").textContent=tm+" "+L("w")+" "+nm;
+ lvE.classList.remove("on");void lvE.offsetWidth;lvE.classList.add("on");
+ clearTimeout(lvT);lvT=setTimeout(function(){lvE.classList.remove("on")},3600)}
+function lvApply(sn,nb){var c=$("#v>.cols");if(!c)return;var g=0,seen={},first=null,now=new Date(),iT=iso(now),nm=now.getHours()*60+now.getMinutes();
+ sn.forEach(function(e){var col=c.querySelector('.dg[data-d="'+e.ds+'"] .dgc>.col:nth-child('+(e.ci+1)+')');if(!col)return;
+  var mine=nb.filter(function(x){return x.d==e.ds&&x.b==e.bid});
+  var no={};[].forEach.call(col.querySelectorAll(".sl[data-t]"),function(s){no[s.getAttribute("data-t")]=s});
+  e.arr.forEach(function(o,i){if(no[o.t]||!o.vis)return;
+   if(e.ds==iT&&mn(o.t)<nm)return;
+   var bk=mine.length>0;if(!bk){try{bk=!!taken(e.ds,e.bid,o.t)}catch(x){}}if(!bk)return;
+   var ref=null,j;for(j=i+1;j<e.arr.length;j++){if(no[e.arr[j].t]){ref=no[e.arr[j].t];break}}
+   var gh=D.createElement("div");gh.className="lvg";gh.style.setProperty("--h",o.h+"px");gh.setAttribute("data-t",o.t);gh.setAttribute("aria-hidden","true");
+   var cl=o.node;cl.removeAttribute("onclick");cl.removeAttribute("data-d");cl.className=(cl.className||"").replace(/\bon\b/,"");gh.appendChild(cl);
+   if(ref)col.insertBefore(gh,ref);else{var prev=null;for(j=i-1;j>=0;j--){if(no[e.arr[j].t]){prev=no[e.arr[j].t];break}}
+    if(prev)prev.parentNode.insertBefore(gh,prev.nextSibling);else{var cd=col.querySelector(".card");if(cd)col.insertBefore(gh,cd.nextSibling);else col.appendChild(gh)}}
+   mine.forEach(function(x){if(!seen[x.id]){seen[x.id]=1;g++;if(!first)first=x}});
+   setTimeout(function(){if(gh.parentNode)gh.parentNode.removeChild(gh)},1450)})});
+ if(g&&first)lvToast(g,first.t,bn(first.b))}
+var _ap=applyPull;
+applyPull=function(z){var sn=null,ids={};try{if(SY.init){sn=lvSnap();(B||[]).forEach(function(x){if(x)ids[x.id]=1})}}catch(x){}
+ LVK=!!sn;
+ var r;try{r=_ap.apply(this,arguments)}finally{LVK=false}
+ try{if(sn)lvApply(sn,(B||[]).filter(function(x){return x&&!ids[x.id]}))}catch(x){}
+ return r};
+var _R=R;
+R=function(){if(LVK)H.classList.add("lvq");else H.classList.remove("lvq");return _R.apply(this,arguments)};
+
+/* ---------- 5) conto alla rovescia del prossimo appuntamento ---------- */
+var VC={seen:null};
+function pl(n,a,b){return n==1?L(a):L(b)}
+function z2(n){return(n<10?"0":"")+n}
+function vcdRow(ts){var s=Math.floor((ts-Date.now())/1000);if(s<0)return null;
+ var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),c=s%60,u=[];
+ function U(v,two,l,t){u.push('<div class="cdu"><b'+(t?' class="cdtk"':'')+'>'+(two?z2(v):v)+'</b><small>'+l+'</small></div>')}
+ if(d>0)U(d,0,pl(d,"d1","dN"));if(d>0||h>0)U(h,d>0,pl(h,"h1","hN"));U(m,d>0||h>0,pl(m,"m1","mN"));U(c,1,pl(c,"s1","sN"),1);
+ return u.join('<i class="cds">:</i>')}
+function vcdFill(el){var ts=+el.getAttribute("data-ts"),r=el.querySelector(".cdr"),hd=el.querySelector(".cdh");if(!r)return;
+ var row=vcdRow(ts);if(row===null){hd.style.display="none";r.innerHTML='<div class="cdn">'+L("cdNow")+'</div>';if(Date.now()-ts>90000)el.style.display="none";return}
+ hd.style.display="";r.innerHTML=row}
+window.vcd=function(){try{if(isO())return"";var u=ups()||[],x=null,ts=0,i,q;for(i=0;i<u.length;i++){q=new Date(u[i].d+"T"+u[i].t+":00").getTime();if(q&&q>Date.now()-90000){x=u[i];ts=q;break}}if(!x)return"";
+ var key=x.d+x.t,anim=VC.seen!==key&&!RM();VC.seen=key;
+ var row=vcdRow(ts);var inner=row===null?'<div class="cdh" style="display:none"></div><div class="cdr"><div class="cdn">'+L("cdNow")+'</div></div>':'<div class="cdh">'+L("cdT")+'</div><div class="cdr">'+row+'</div>';
+ return'<div class="item vcdx'+(anim?' cdin':'')+'" id="vcd" data-ts="'+ts+'">'+inner+'<div class="cdf">'+lab(x.d)+' · '+x.t+' '+L("w")+' '+e(bn(x.b))+'</div><i class="cdp"></i></div>'}catch(e){return""}};
+setInterval(function(){if(D.hidden)return;var el=D.getElementById("vcd");if(el)vcdFill(el)},1000);
+var _go=go;go=function(t){VC.seen=null;return _go.apply(this,arguments)};
+})();
+</script>
+<!--var BUILD="b2489";-->
 </body></html>
