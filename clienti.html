@@ -2121,7 +2121,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2497";
+var BUILD="b2498";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -2842,7 +2842,7 @@ R=function(){
 })();
 </script>
 <style id="tr97ccss">
-/* b2497 Torneo FIFA */
+/* b2498 Torneo FIFA */
 .v3o{position:fixed;left:0;right:0;top:0;bottom:0;z-index:99986;font-family:Quicksand,Sora,Arial,sans-serif;color:#fff}
 .v3o *{box-sizing:border-box}
 .v3o button{font-family:inherit}
@@ -2982,7 +2982,7 @@ R=function(){
 
 </style>
 <script id="tr97c">
-/* b2497 Clienti: tasto torneo in diretta (2-128 giocatori) */
+/* b2498 Clienti: tasto torneo in diretta (2-128 giocatori) */
 (function(){
 var D=document,POLL=window.v3pollMs||10000,TN=null;
 function $(s,r){return(r||D).querySelector(s)}
@@ -2999,45 +2999,44 @@ function confetti(x,y,n){if(RM())return;var cs=["#ff4d5a","#ffffff","#4aa3ff","#
  (function(k){an.onfinish=function(){if(k.parentNode)k.parentNode.removeChild(k)};tmo(function(){if(k.parentNode)k.parentNode.removeChild(k)},2600)})(k)}}
 function shortN(n){var p=String(n||"").trim().split(/\s+/);return p.length>1?p[0]+" "+p[p.length-1].charAt(0).toUpperCase()+".":(p[0]||"")}
 
-/* ---- TORNEO: calcolo e disegno del tabellone (uguale per titolare e clienti) ---- */
-var TW=104,TG=18,MH=54,RNM=["Finale","Semifinali","Quarti","Ottavi"],MAXP=128,SELP=null;
-function rnm(R,r){var i=R-1-r;return i<4?RNM[i]:"Turno "+(r+1)}
-function trSize(n){var s=2;while(s<n)s*=2;return s}
-function seedOrder(S){var o=[1,2];while(o.length<S){var m=o.length*2,p=[];o.forEach(function(s){p.push(s,m+1-s)});o=p}return o}
-function trOff(S){var o=[0],c=S/2,s=0;while(c>=1){s+=c;o.push(s);c/=2}return o}
-function trCalc(t){var ps=t.ps,n=ps.length,S=trSize(n),off=trOff(S),R=off.length-1,or=seedOrder(S),M=[],w=t.w||[];
- function pl(sd){return sd<=n?ps[sd-1]:false}
+/* ---- TORNEO: calcolo e disegno del tabellone (uguale per titolare e clienti) ----
+   Giocano tutti subito: a ogni turno i giocatori rimasti si mettono in coppia.
+   Se sono dispari ne passa uno solo (l'ultimo, ma mai due turni di fila). Le partite vere sono sempre n-1. */
+var TW=104,TG=18,MH=54,MAXP=128,SELP=null;
+function rnm(c,r){var m=c.ms[r];return m<=2?"Finale":m<=4?"Semifinali":m<=8?"Quarti":m<=16?"Ottavi":"Turno "+(r+1)}
+function trShape(n){var sh=[],m=n,pj=-1;
+ while(m>1){var p=-1,pr=[],i=0,j=-1;if(m%2){p=m-1;if(p==pj)p=m-3}
+  while(i<m){if(i==p){j=pr.length;pr.push([i,-1]);i++}else{pr.push([i,i+1]);i+=2}}
+  sh.push({m:m,pr:pr});pj=j;m=pr.length}
+ return sh}
+function trCalc(t){var ps=t.ps,n=ps.length,sh=trShape(n),R=sh.length,off=[0],M=[],nx=[],w=t.w||[];
+ sh.forEach(function(x){off.push(off[off.length-1]+x.pr.length)});
  function wn(x){return x.s==null?null:(x.s==0?x.a:x.b)}
- for(var r=0;r<R;r++){var cnt=S/Math.pow(2,r+1);for(var m=0;m<cnt;m++){var k=off[r]+m,a,b,s=null,auto=false;
-  if(r==0){a=pl(or[2*m]);b=pl(or[2*m+1])}else{a=wn(M[off[r-1]+2*m]);b=wn(M[off[r-1]+2*m+1])}
-  if(a===false&&b!==false){s=1;auto=true}else if(b===false&&a!==false){s=0;auto=true}else if(a&&b){s=w[k]==null?null:w[k]}
-  M[k]={k:k,r:r,m:m,a:a,b:b,s:s,auto:auto}}}
- return{n:n,S:S,R:R,off:off,M:M,champ:wn(M[S-2])}}
-function trNext(c,k){var o=c.M[k];if(!o||o.r>=c.R-1)return null;return{k:c.off[o.r+1]+(o.m>>1),s:o.m&1}}
+ for(var r=0;r<R;r++)sh[r].pr.forEach(function(pq,j){var k=off[r]+j,e0=pq[0],e1=pq[1],a,b,fa=-1,fb=-1,s=null,auto=false;
+  if(r==0){a=ps[e0];b=e1<0?false:ps[e1]}else{fa=off[r-1]+e0;a=wn(M[fa]);if(e1<0)b=false;else{fb=off[r-1]+e1;b=wn(M[fb])}}
+  if(fa>=0)nx[fa]={k:k,s:0};if(fb>=0)nx[fb]={k:k,s:1};
+  if(b===false){s=0;auto=true}else if(a&&b){s=w[k]==null?null:w[k]}
+  M[k]={k:k,r:r,m:j,a:a,b:b,s:s,auto:auto,fa:fa,fb:fb}});
+ return{n:n,R:R,off:off,M:M,nx:nx,ms:sh.map(function(x){return x.m}),last:off[R-1],champ:wn(M[off[R-1]])}}
+function trNext(c,k){return c.nx[k]||null}
 function trCurR(c){var cur=-1;c.M.forEach(function(o){if(cur<0&&o.a&&o.b&&o.s==null)cur=o.r});return cur<0?c.R-1:cur}
-/* posizione verticale di ogni partita. Da 32 posti in su le partite "passa subito" non si disegnano:
-   il giocatore compare gia' al turno dopo e il tabellone resta corto */
-function trLay(c){var S=c.S,R=c.R,comp=S>=32,PYV=S>=16?68:100,TOPV=S>=32?-8:(S==2?96:(S==4?44:8)),B=TOPV+44,ys=[],row=0;
- function yy(r,m){var k=c.off[r]+m;if(ys[k]!==undefined)return ys[k];var o=c.M[k],y;
-  if(r==0){if(comp&&o.auto)y=null;else y=B+(comp?row++:m)*PYV}
-  else{var a=yy(r-1,2*m),b=yy(r-1,2*m+1);
-   if(!comp)y=(a+b)/2;else if(a==null&&b==null)y=B+(row++)*PYV;else if(a==null)y=b;else if(b==null)y=a;else y=(a+b)/2}
-  ys[k]=y;return y}
- yy(R-1,0);var mx=0;ys.forEach(function(y){if(y!=null&&y>mx)mx=y});
- return{ys:ys,comp:comp,h:mx+MH/2+14,yf:ys[S-2]}}
+/* posizione verticale di ogni partita: il primo turno e' una colonna, i turni dopo stanno a meta' tra le due partite che li alimentano */
+function trLay(c){var c0=c.off[1],comp=c0>=9,PYV=c0>=5?68:100,TOPV=c0==1?96:(c0==2?44:(comp?-8:8)),B=TOPV+44,ys=[];
+ c.M.forEach(function(o){var y;if(o.r==0)y=B+o.m*PYV;else{var a=ys[o.fa],b=o.fb<0?a:ys[o.fb];y=(a+b)/2}ys[o.k]=y});
+ var mx=0;ys.forEach(function(y){if(y>mx)mx=y});
+ return{ys:ys,comp:comp,h:mx+MH/2+14,yf:ys[c.last]}}
 function trLn(x1,y1,x2,y2,k,on){var mx=(x1+x2)/2;return'<path class="v3ln'+(on?" on":"")+'" data-k="'+k+'" d="M'+x1+' '+y1+'H'+mx+'V'+y2+'H'+x2+'"/>'}
-function trHTML(t,opt){opt=opt||{};var ed=!!opt.edit,c=trCalc(t),S=c.S,R=c.R,Ly=trLay(c),w=R*TW+(R-1)*TG,h=Ly.h,Bx="",L="",cur=trCurR(c),hd="";
+function trHTML(t,opt){opt=opt||{};var ed=!!opt.edit,c=trCalc(t),R=c.R,Ly=trLay(c),w=R*TW+(R-1)*TG,h=Ly.h,Bx="",L="",cur=trCurR(c),hd="";
  function cx(r){return r*(TW+TG)}
- c.M.forEach(function(o){var y=Ly.ys[o.k];if(y==null)return;var x=cx(o.r);
-  var fe=o.r>0?[c.M[c.off[o.r-1]+2*o.m],c.M[c.off[o.r-1]+2*o.m+1]]:null;
+ c.M.forEach(function(o){var y=Ly.ys[o.k],x=cx(o.r);
   Bx+='<div class="v3mt" data-k="'+o.k+'" style="left:'+x+'px;top:'+(y-MH/2)+'px;width:'+TW+'px">'+[o.a,o.b].map(function(n,s){
    var bye=n===false,emp=n==null,can=!!(o.a&&o.b&&o.s==null);
-   var ini=ed&&typeof n=="string"&&(o.r==0||(Ly.comp&&fe&&Ly.ys[fe[s].k]==null));
-   var cls="v3pr"+(bye?" bye":(emp?" emp":""))+(o.s==s&&!bye?(o.auto?" pas":" win"):"")+(o.s!=null&&o.s!=s&&!bye?" los":"")+(ini?" ed"+(SELP!=null&&t.ps[SELP]===n?" sel":""):"");
+   var ini=ed&&typeof n=="string"&&o.r==0;
+   var cls="v3pr"+(bye?" bye":(emp?" emp":""))+(o.s==s&&!bye&&n!=null?(o.auto?" pas":" win"):"")+(o.s!=null&&o.s!=s&&!bye?" los":"")+(ini?" ed"+(SELP!=null&&t.ps[SELP]===n?" sel":""):"");
    return'<button type="button" class="'+cls+'" data-k="'+o.k+'" data-s="'+s+'"'+(ini?' data-p="'+t.ps.indexOf(n)+'"':'')+((ed?!ini:!can)?" disabled":"")+'><span>'+(bye?"passa subito":(emp?"—":esc(shortN(n))))+'</span></button>'}).join("")+'</div>';
-  if(o.r<R-1){var pk=c.off[o.r+1]+(o.m>>1);L+=trLn(x+TW,y,cx(o.r+1),Ly.ys[pk],o.k,o.s!=null)}});
+  var nk=c.nx[o.k];if(nk){var wi=o.s==null?null:(o.s==0?o.a:o.b);L+=trLn(x+TW,y,cx(o.r+1),Ly.ys[nk.k],o.k,wi!=null)}});
  Bx+='<div class="v3tq'+(c.champ?" on":"")+'" style="left:'+cx(R-1)+'px;top:'+(Ly.yf-MH/2-100)+'px;width:'+TW+'px">'+IC.cup+'<small>Campione</small><b>'+(c.champ?esc(shortN(c.champ)):"?")+'</b></div>';
- for(var r=0;r<R;r++)hd+='<span class="'+(r==cur&&!ed?"cur":"")+'" style="width:'+TW+'px">'+rnm(R,r)+'</span>';
+ for(var r=0;r<R;r++)hd+='<span class="'+(r==cur&&!ed?"cur":"")+'" style="width:'+TW+'px">'+rnm(c,r)+'</span>';
  return'<div class="v3sc2'+(Ly.comp?" tl":"")+'" id="v3sc2"><div class="v3in2" style="width:'+w+'px"><div class="v3rd" style="width:'+w+'px;gap:'+TG+'px">'+hd+'</div><div class="v3br" id="v3br" style="width:'+w+'px;height:'+h+'px"><svg class="v3sv" width="'+w+'" height="'+h+'">'+L+'</svg>'+Bx+'</div></div></div>'}
 function scTo(el,L,T,ms){if(!el)return;var fl=el.scrollLeft,ft=el.scrollTop;if(T==null)T=ft;if(Math.abs(L-fl)<2&&Math.abs(T-ft)<2)return;if(RM()||!ms){el.scrollLeft=L;el.scrollTop=T;return}var t0=performance.now();(function f(){var p=Math.min(1,(performance.now()-t0)/ms),q=1-Math.pow(1-p,3);el.scrollLeft=fl+(L-fl)*q;el.scrollTop=ft+(T-ft)*q;if(p<1)requestAnimationFrame(f)})()}
 function trCur(t,anim){var sc=$("#v3sc2");if(!sc||!t||t.ed)return;var c=trCalc(t),Ly=trLay(c),cur=trCurR(c),mxl=Math.max(0,sc.scrollWidth-sc.clientWidth),to=cur*(TW+TG)+TW/2-sc.clientWidth/2,toT=null;to=Math.max(0,Math.min(mxl,to));
@@ -3059,7 +3058,7 @@ function openV(){if(!TN)return;var o=ovOpen("v3f","v3o v3full v3to v3ro",'<div c
 function champ(){var nm=trCalc(TN).champ;if(!nm)return;var f=$("#v3f");if(!f||$(".v3ch2",f))return;
  var c=D.createElement("div");c.className="v3ch2";c.innerHTML='<div class="v3cu">'+IC.cup+'</div><small>Campione</small><b>'+esc(nm)+'</b><button type="button" class="v3ok2">Bello!</button>';
  f.appendChild(c);$(".v3ok2",c).onclick=function(){c.remove()};confetti(innerWidth/2,innerHeight*.38,40)}
-function apply(d){var old=TN;TN=(d&&d.ps&&d.ps.length>=2&&d.ps.length<=MAXP&&d.w)?d:null;
+function apply(d){var old=TN;TN=(d&&d.ps&&d.ps.length>=2&&d.ps.length<=MAXP&&d.w&&d.m==2)?d:null;
  if(!TN){btn();if($("#v3f")){ovClose("v3f",true);if(typeof T=="function")T("Il torneo è finito")}return}
  btn();var f=$("#v3f");if(!f)return;
  if(!old||JSON.stringify(old.ps)!=JSON.stringify(TN.ps)){$(".v3bd",f).innerHTML=body();tmo(function(){trCur(TN,false)},0);return}
@@ -3076,5 +3075,5 @@ addEventListener("resize",function(){try{btn()}catch(x){}});
 
 })();
 </script>
-<!--var BUILD="b2497";-->
+<!--var BUILD="b2498";-->
 </body></html>
