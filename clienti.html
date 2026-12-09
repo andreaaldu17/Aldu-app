@@ -2121,7 +2121,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2502";
+var BUILD="b2503";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -3249,5 +3249,174 @@ setInterval(function(){try{if(tab=="mine"&&!isO()){var o=$("#q1ar"),a=D.activeEl
 
 })();
 </script>
-<!--var BUILD="b2502";-->
+<style id="cut103css">
+/* forbici: tagliano l orario e te lo danno */
+#q1dyc{position:fixed;inset:0;z-index:2147482500;overflow:hidden;pointer-events:auto}
+#q1dyc .q1c-dim{position:absolute;inset:0;background:rgba(0,0,0,.62);opacity:0}
+#q1dyc .q1c-chip{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#1b1b1d;color:#fff;border:2px solid #fff;font:700 17px Quicksand,-apple-system,sans-serif;will-change:transform}
+#q1dyc .q1c-ring{position:absolute;width:52px;height:52px;border-radius:50%;border:2.5px solid #fff;pointer-events:none}
+
+
+#q1dyc .q1c-cut{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+#q1dyc .q1c-g{fill:none !important;stroke:#fff !important;stroke-width:1.8;stroke-dasharray:6 5;stroke-linecap:round;opacity:0}
+#q1dyc .q1c-s{fill:none !important;stroke:rgba(0,0,0,.92) !important;stroke-width:4.2;stroke-linecap:butt}
+#q1dyc .q1c-sc{position:absolute;left:0;top:0;width:92px;height:74px;margin:-37px 0 0 -58px;transform-origin:58px 37px;filter:drop-shadow(0 7px 7px rgba(0,0,0,.6));opacity:0;will-change:transform}
+#q1dyc .q1c-sc svg{display:block;width:92px;height:74px;overflow:visible}
+#q1dyc .q1c-ba{transform-origin:26px 32px;animation:q1dysa .26s ease-in-out infinite}
+#q1dyc .q1c-bb{transform-origin:26px 32px;animation:q1dysb .26s ease-in-out infinite}
+@keyframes q1dysa{0%,100%{transform:rotate(-15deg)}55%{transform:rotate(-1deg)}}
+@keyframes q1dysb{0%,100%{transform:rotate(15deg)}55%{transform:rotate(1deg)}}
+#q1dyc .q1c-bit{position:absolute;width:4px;height:3px;margin:-1px 0 0 -2px;background:#f3efe4;border-radius:1px;opacity:0;pointer-events:none}
+
+</style>
+<script id="cut103">
+/* b2503: forbici che tagliano l orario quando prenoti (con il suono) */
+(function(){
+var D=document;
+function $(s,r){return(r||D).querySelector(s)}
+function rm(){try{return!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}catch(x){return false}}
+var DY={t:0};
+function tm(f,ms){return setTimeout(f,ms)}
+/* ---------- 4) Forbici: tagliano l'orario e te lo danno ---------- */
+var SC3='<svg viewBox="0 0 80 64" width="92" height="74"><defs><linearGradient id="q1sgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfd"/><stop offset=".48" stop-color="#aab3bc"/><stop offset="1" stop-color="#e6eaee"/></linearGradient><linearGradient id="q1sgB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fbfcfd"/><stop offset=".48" stop-color="#aab3bc"/><stop offset="1" stop-color="#e6eaee"/></linearGradient></defs>'
+ +'<g class="q1c-ba"><path d="M27,33 L14,43.5" style="fill:none;stroke:#9aa3ad;stroke-width:4;stroke-linecap:round"/><circle cx="9" cy="47.5" r="6.4" style="fill:none;stroke:#cf2630;stroke-width:4.6"/><circle cx="9" cy="47.5" r="8.9" style="fill:none;stroke:rgba(255,255,255,.45);stroke-width:.7"/><circle cx="9" cy="47.5" r="4" style="fill:none;stroke:rgba(0,0,0,.5);stroke-width:.7"/><path d="M14,27.2 L58,27.5 Q69,28.3 77.5,31.9 L26,32.8 Z" style="fill:url(#q1sgA);stroke:#59616b;stroke-width:.6;stroke-linejoin:round"/></g>'
+ +'<g class="q1c-bb"><path d="M27,31 L14,20.5" style="fill:none;stroke:#9aa3ad;stroke-width:4;stroke-linecap:round"/><circle cx="9" cy="16.5" r="6.4" style="fill:none;stroke:#cf2630;stroke-width:4.6"/><circle cx="9" cy="16.5" r="8.9" style="fill:none;stroke:rgba(255,255,255,.45);stroke-width:.7"/><circle cx="9" cy="16.5" r="4" style="fill:none;stroke:rgba(0,0,0,.5);stroke-width:.7"/><path d="M14,36.8 L58,36.5 Q69,35.7 77.5,32.1 L26,31.2 Z" style="fill:url(#q1sgB);stroke:#59616b;stroke-width:.6;stroke-linejoin:round"/></g>'
+ +'<circle cx="26" cy="32" r="3.4" style="fill:#7d8590;stroke:#2d3238;stroke-width:.8"/><path d="M24.2,32 h3.6" style="fill:none;stroke:#2d3238;stroke-width:.8"/></svg>';
+/* ---------- rumore: lama che scorre, "tac" delle forbici, pezzo che vola ---------- */
+function nbuf(ac){if(ac.__q1nb)return ac.__q1nb;var n=Math.floor(ac.sampleRate*.5),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0),i;for(i=0;i<n;i++)d[i]=Math.random()*2-1;ac.__q1nb=b;return b}
+function nz(ac,dst,t,dur,type,f0,f1,q,g,att){var s=ac.createBufferSource();s.buffer=nbuf(ac);var f=ac.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+ var v=ac.createGain();v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(g,t+att);v.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(v);v.connect(dst);s.start(t,Math.random()*.2);s.stop(t+dur+.02)}
+function slide(ac,dst,t,dur,f0,f1,g){var s=ac.createBufferSource();s.buffer=nbuf(ac);var f=ac.createBiquadFilter();f.type="bandpass";f.Q.value=1.6;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+ var h=ac.createBiquadFilter();h.type="highpass";h.frequency.value=2500;var v=ac.createGain();v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+dur*.92);v.gain.linearRampToValueAtTime(0,t+dur+.012);
+ s.connect(f);f.connect(h);h.connect(v);v.connect(dst);s.start(t,Math.random()*.2);s.stop(t+dur+.03)}
+function ring(ac,dst,t,k,g){var fr=[2520,3790,5130,6710,8420],dc=[.075,.06,.05,.042,.034],gn=[1,.8,.6,.5,.4],s=ac.createBufferSource();s.buffer=nbuf(ac);var inp=ac.createGain();inp.gain.setValueAtTime(1,t);inp.gain.exponentialRampToValueAtTime(.0001,t+.008);s.connect(inp);
+ for(var i=0;i<5;i++){var f=ac.createBiquadFilter();f.type="bandpass";f.Q.value=38;f.frequency.value=fr[i]*k;var v=ac.createGain();v.gain.setValueAtTime(g*gn[i]*14,t);v.gain.exponentialRampToValueAtTime(.0001,t+dc[i]);inp.connect(f);f.connect(v);v.connect(dst)}
+ s.start(t,Math.random()*.2);s.stop(t+.02)}
+function grains(ac,dst,t,n,span,g){for(var i=0;i<n;i++)nz(ac,dst,t+Math.random()*span,.004,"bandpass",3000+Math.random()*4500,0,1.2,g*(.3+Math.random()*.7),.0008)}
+function snd(ac,t0,P){var m=ac.createGain();m.gain.value=1;m.connect(ac.destination);
+ var ks=[403,663,923,1183,1443],i;
+ for(i=0;i<ks.length;i++){var t=t0+ks[i]/1000,vel=.85+((i*37)%5)/30,k=.95+Math.random()*.1;
+  slide(ac,m,t-.095,.095,3200*k,9800*k,.5*vel);
+  grains(ac,m,t-.1,12,.09,.22*vel);
+  nz(ac,m,t,.012,"highpass",2600,0,.7,.7*vel,.0005);
+  ring(ac,m,t,k,.5*vel)}
+ nz(ac,m,t0+P.FS/1000,.5,"bandpass",500,2600,.8,.14,.16);
+ nz(ac,m,t0+P.FE/1000,.07,"lowpass",900,0,.7,.28,.004)}
+function audio(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!DY.ac)DY.ac=new C();if(DY.ac.state==="suspended"&&DY.ac.resume)DY.ac.resume();return DY.ac}catch(x){return null}}
+function cutClose(){var o=$("#q1dyc");if(o&&o.parentNode)o.parentNode.removeChild(o)}
+function an(el,kf,o){try{return el.animate(kf,o)}catch(x){}}
+function cut(r,label,done){if(rm()||isO()||!r)return false;cutClose();
+ var W=D.documentElement.clientWidth,H=D.documentElement.clientHeight,pd=3,o=D.createElement("div");o.id="q1dyc";
+ var bx=r.left-pd,by=r.top-pd,bw=r.width+pd*2,bh=r.height+pd*2,rx=Math.max(4,Math.min(14,bh/2-1));
+ var d="M"+(bx+rx)+","+by+" H"+(bx+bw-rx)+" A"+rx+","+rx+" 0 0 1 "+(bx+bw)+","+(by+rx)+" V"+(by+bh-rx)+" A"+rx+","+rx+" 0 0 1 "+(bx+bw-rx)+","+(by+bh)+" H"+(bx+rx)+" A"+rx+","+rx+" 0 0 1 "+bx+","+(by+bh-rx)+" V"+(by+rx)+" A"+rx+","+rx+" 0 0 1 "+(bx+rx)+","+by;
+ o.innerHTML='<div class="q1c-dim"></div><svg class="q1c-cut" width="'+W+'" height="'+H+'"><path class="q1c-g" d="'+d+'"/><path class="q1c-s" d="'+d+'"/></svg><div class="q1c-chip" style="left:'+bx+'px;top:'+by+'px;width:'+bw+'px;height:'+bh+'px">'+e(label||"")+'</div><div class="q1c-sc">'+SC3+'</div>';
+ D.body.appendChild(o);
+ try{navigator.vibrate&&navigator.vibrate(14)}catch(x1){}
+ var dim=$(".q1c-dim",o),pg=$(".q1c-g",o),ps=$(".q1c-s",o),ch=$(".q1c-chip",o),sc=$(".q1c-sc",o);
+ /* tempi (ms) */
+ var T0=150,LI=180,LOOP=1000,LO=180,DS=LI+LOOP+LO,CS=T0+LI,CE=CS+LOOP;
+ /* punti lungo il bordo del taglio (con la direzione delle forbici) */
+ var L=ps.getTotalLength(),N=72,pts=[],i,prev=null;
+ for(i=0;i<=N;i++){var l=L*i/N,p=ps.getPointAtLength(l),q=ps.getPointAtLength(Math.min(L,l+2)),p0=ps.getPointAtLength(Math.max(0,l-2)),a=Math.atan2(q.y-p0.y,q.x-p0.x)*180/Math.PI;
+  if(prev!==null){while(a-prev>180)a-=360;while(a-prev<-180)a+=360}prev=a;pts.push([p.x,p.y,a])}
+ function TT(x,y,a){return"translate("+x+"px,"+y+"px) rotate("+a+"deg)"}
+ var S=pts[0],E=pts[N],kf=[{transform:TT(S[0]-96,S[1]-40,-18),opacity:0,offset:0},{transform:TT(S[0]-80,S[1]-34,-16),opacity:1,offset:.04}];
+ for(i=0;i<=N;i++)kf.push({transform:TT(pts[i][0],pts[i][1],pts[i][2]),opacity:1,offset:(LI+LOOP*i/N)/DS});
+ kf.push({transform:TT(E[0]+110,E[1]-84,E[2]-26),opacity:0,offset:1});
+ an(dim,[{opacity:0},{opacity:1}],{duration:200,fill:"both"});
+ an(dim,[{opacity:1},{opacity:0}],{duration:380,delay:CE+170,fill:"forwards"});
+ an(pg,[{opacity:0},{opacity:1}],{duration:220,delay:90,fill:"both"});
+ an(pg,[{opacity:1},{opacity:0}],{duration:300,delay:CE+80,fill:"forwards"});
+ ps.style.strokeDasharray=L+" "+L;ps.style.strokeDashoffset=L;
+ an(ps,[{strokeDashoffset:L},{strokeDashoffset:0}],{duration:LOOP,delay:CS,easing:"linear",fill:"both"});
+ an(ps,[{opacity:1},{opacity:0}],{duration:350,delay:CE+80,fill:"forwards"});
+ an(sc,kf,{duration:DS,delay:T0,easing:"linear",fill:"both"});
+ /* pezzetti di carta che cadono lungo il taglio */
+ for(i=0;i<14;i++){var k=Math.round(N*(i+.5)/14),bt=D.createElement("div");bt.className="q1c-bit";bt.style.cssText="left:"+pts[k][0]+"px;top:"+pts[k][1]+"px";o.appendChild(bt);
+  var sx=(Math.random()-.5)*26,sy=34+Math.random()*46,ro=(Math.random()-.5)*360;
+  an(bt,[{transform:"translate(0,0) rotate(0deg)",opacity:0},{transform:"translate(0,0) rotate(0deg)",opacity:.95,offset:.12},{transform:"translate("+sx+"px,"+sy+"px) rotate("+ro+"deg)",opacity:0}],{duration:560+Math.random()*220,delay:CS+LOOP*k/N,easing:"ease-in",fill:"both"})}
+ /* il pezzo tagliato: si stacca, cade un attimo e vola verso "Agenda" */
+ var nb=$("#nav button[onclick*=\"'mine'\"]"),tr=nb?nb.getBoundingClientRect():null;
+ var tx=tr?tr.left+tr.width/2:W/2,tyy=tr?tr.top+tr.height/2:H-40;
+ var dx=tx-(r.left+r.width/2),dy=tyy-(r.top+r.height/2),FD=1050,FS=CE-50,FE=FS+FD*.95;
+ an(ch,[{transform:"none",background:"#1b1b1d",color:"#fff",boxShadow:"0 0 0 rgba(0,0,0,0)",offset:0},{transform:"translate(0,6px) rotate(-1.6deg)",background:"#1b1b1d",color:"#fff",boxShadow:"0 8px 14px rgba(0,0,0,.6)",offset:.12},{transform:"translate("+(dx*.28)+"px,"+(dy*.22-56)+"px) scale(1.12) rotate(-7deg)",background:"#fff",color:"#111",boxShadow:"0 18px 34px rgba(0,0,0,.6)",offset:.36},{transform:"translate("+(dx*.62)+"px,"+(dy*.6-44)+"px) scale(.7) rotate(-11deg)",background:"#fff",color:"#111",boxShadow:"0 12px 26px rgba(0,0,0,.55)",offset:.7},{transform:"translate("+dx+"px,"+dy+"px) scale(.28) rotate(-14deg)",background:"#fff",color:"#111",opacity:1,offset:.95},{transform:"translate("+dx+"px,"+dy+"px) scale(.2)",opacity:0,background:"#fff",color:"#111"}],{duration:FD,delay:FS,easing:"cubic-bezier(.45,.05,.4,1)",fill:"both"});
+ try{var ac=audio();if(ac)snd(ac,ac.currentTime,{FS:FS,FE:FE})}catch(xs){}
+ tm(function(){try{if(r.el)r.el.style.visibility="hidden"}catch(x2){}},CE);
+ if(nb){an(nb,[{transform:"scale(1)"},{transform:"scale(1.4)"},{transform:"scale(1)"}],{duration:420,delay:FE-40,easing:"ease-out"});
+  var ring=D.createElement("div");ring.className="q1c-ring";ring.style.cssText="left:"+tx+"px;top:"+tyy+"px";o.appendChild(ring);
+  an(ring,[{transform:"translate(-50%,-50%) scale(.3)",opacity:.9},{transform:"translate(-50%,-50%) scale(2.2)",opacity:0}],{duration:520,delay:FE-40,easing:"ease-out",fill:"both"})}
+ tm(function(){cutClose();try{if(r.el)r.el.style.visibility=""}catch(x3){}try{done&&done()}catch(x4){}},FE+420);
+ return true}
+function chipRect(){try{var c=$("#v .sl.on")||$(".sl.on");if(!c&&typeof pick!="undefined"&&pick)c=$('.sl[data-t="'+pick.t+'"]');if(!c)return null;var r=c.getBoundingClientRect();return r.width>8?{left:r.left,top:r.top,width:r.width,height:r.height,label:c.textContent.trim(),el:c}:null}catch(x){return null}}
+/* Prenotazione: prima le forbici (la pagina resta ferma), poi "Agenda" + conferma */
+var _conf=conf,_go=go,_ca=calAsk;
+conf=function(){
+ if(isO()||rm())return _conf.apply(this,arguments);
+ var cr=chipRect(),b4=typeof last!="undefined"?last:null,res,rec=[],rp=0;
+ function replay(){if(rp)return;rp=1;rec.forEach(function(c){try{(c[0]=="go"?_go:_ca).apply(null,c[1])}catch(x){}})}
+ if(cr){go=function(){rec.push(["go",arguments])};calAsk=function(){rec.push(["ca",arguments])}}
+ try{res=_conf.apply(this,arguments)}finally{if(cr){go=_go;calAsk=_ca}}
+ var ok=false;try{ok=!!(cr&&typeof last!="undefined"&&last&&last!==b4)}catch(x){}
+ var st=false;if(ok){try{st=cut(cr,cr.label,replay)}catch(x){st=false}}
+ if(!st)replay();else tm(replay,3600);
+ return res};
+window.q1Dy={cut:cut,snd:snd};
+})();
+</script>
+<script id="snd103">
+/* b2503: suoni (timbro, tic, disdetta, compleanno / cassa, fischio) */
+(function(){
+var D=document,AC=null,LOG=[];
+function isOw(){try{return typeof isO=="function"&&isO()}catch(x){return false}}
+function ctx(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!AC)AC=new C();if(AC.state==="suspended"&&AC.resume)AC.resume();return AC}catch(x){return null}}
+function nbuf(ac){if(ac.__q1nb)return ac.__q1nb;var n=Math.floor(ac.sampleRate*.6),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0),i;for(i=0;i<n;i++)d[i]=Math.random()*2-1;ac.__q1nb=b;return b}
+function nz(ac,dst,t,dur,type,f0,f1,q,g,att){var s=ac.createBufferSource();s.buffer=nbuf(ac);var f=ac.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+ var v=ac.createGain();v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(g,t+(att||.001));v.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(v);v.connect(dst);s.start(t,Math.random()*.2);s.stop(t+dur+.02)}
+function tone(ac,dst,t,f,dur,g,type,f1){var o=ac.createOscillator(),v=ac.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(g,t+.002);v.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(v);v.connect(dst);o.start(t);o.stop(t+dur+.02)}
+function bell(ac,dst,t,f,g,len){var r=[1,2.01,2.76,4.07,5.43],gn=[1,.55,.4,.22,.12],dc=[1,.7,.5,.32,.2],i;for(i=0;i<r.length;i++)tone(ac,dst,t,f*r[i],len*dc[i],g*gn[i],"sine")}
+function grains(ac,dst,t,n,span,g,fa,fb,curve){for(var i=0;i<n;i++){var u=Math.random(),tt=t+span*(curve?Math.pow(u,curve):u);nz(ac,dst,tt,.004+Math.random()*.004,"bandpass",fa+Math.random()*(fb-fa),0,1.2,g*(.3+Math.random()*.7),.0008)}}
+var S={};
+/* 1 Timbro: colpo secco del timbro sul foglio */
+S.timbro=function(ac,t,m){nz(ac,m,t,.03,"highpass",2000,0,.7,.35,.0005);tone(ac,m,t+.012,150,.2,1,"sine",48);nz(ac,m,t+.012,.07,"lowpass",1500,300,.7,.6,.001);nz(ac,m,t+.03,.12,"lowpass",600,0,.7,.25,.004);tone(ac,m,t+.2,70,.1,.18,"sine",50)};
+/* 2 Tic: tocco leggero sull'orario */
+S.tic=function(ac,t,m){nz(ac,m,t,.012,"bandpass",2600,0,5,.7,.0005);tone(ac,m,t,1900,.03,.22,"sine",1350)};
+/* 3 Disdetta: foglio che si accartoccia */
+S.foglio=function(ac,t,m){grains(ac,m,t,70,.55,.34,1400,6500,1.3);nz(ac,m,t,.55,"bandpass",700,1500,.8,.09,.18);grains(ac,m,t+.05,18,.4,.4,300,900,1.0)};
+/* 4 Compleanno: pop + coriandoli + 3 note */
+S.pop=function(ac,t,m){tone(ac,m,t,420,.07,.9,"sine",130);nz(ac,m,t,.06,"lowpass",2500,500,.7,.55,.001);grains(ac,m,t+.04,50,.55,.3,5000,10000,.8);
+ var n=[1046.5,1318.5,1568],i;for(i=0;i<3;i++){bell(ac,m,t+.18+i*.12,n[i],.13,.55)}};
+/* 6 Cassa: clic-cling */
+S.cassa=function(ac,t,m){nz(ac,m,t,.03,"bandpass",1800,0,1.5,.8,.0008);tone(ac,m,t,220,.06,.5,"sine",110);nz(ac,m,t+.06,.04,"highpass",3500,0,.7,.35,.0005);
+ bell(ac,m,t+.16,2637,.22,.9);bell(ac,m,t+.2,3951,.1,.8);grains(ac,m,t+.16,26,.45,.12,6000,11000,.9)};
+/* 7 Fischio dell'arbitro */
+S.fischio=function(ac,t,m){function blast(t0,len,g){var o=ac.createOscillator(),o2=ac.createOscillator(),lf=ac.createOscillator(),lg=ac.createGain(),a=ac.createGain(),v=ac.createGain();
+  o.type="sine";o2.type="sine";o.frequency.value=2850;o2.frequency.value=3010;lf.frequency.value=42;lg.gain.value=.5;a.gain.value=.5;lf.connect(lg);lg.connect(a.gain);
+  v.gain.setValueAtTime(.0001,t0);v.gain.linearRampToValueAtTime(g,t0+.025);v.gain.setValueAtTime(g,t0+len-.05);v.gain.exponentialRampToValueAtTime(.0001,t0+len);
+  o.connect(a);o2.connect(a);a.connect(v);v.connect(m);o.start(t0);o2.start(t0);lf.start(t0);o.stop(t0+len+.02);o2.stop(t0+len+.02);lf.stop(t0+len+.02);
+  nz(ac,m,t0,len,"bandpass",3200,3300,3,g*.28,.03)}
+  blast(t,.22,.3);blast(t+.34,.62,.3)};
+
+/* ---------- volumi e avvio ---------- */
+var GN={timbro:.75,tic:2,foglio:2.6,pop:.73,cassa:1.18,fischio:.83};
+function play(k,delay){try{LOG.push(k);if(LOG.length>30)LOG.shift();var ac=ctx();if(!ac||!S[k])return;var m=ac.createGain();m.gain.value=GN[k]||1;m.connect(ac.destination);S[k](ac,ac.currentTime+(delay||0)+.02,m)}catch(x){}}
+/* il primo tocco "sveglia" l'audio (serve su iPhone) */
+function unlock(){var ac=ctx();try{if(ac&&!ac.__q1u){ac.__q1u=1;var s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0)}}catch(x){}}
+["pointerdown","touchend","click","keydown"].forEach(function(n){D.addEventListener(n,unlock,true)});
+function watch(fn){try{var o=new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes||[],function(n){if(n&&n.nodeType==1)fn(n)})})});o.observe(D.body,{childList:true})}catch(x){}}
+if(isOw()){
+ /* titolare: moneta -> cassa, "Inizia il torneo" -> fischio */
+ watch(function(n){if(n.classList&&n.classList.contains("vcoin"))play("cassa",.8)});
+ D.addEventListener("click",function(ev){var t=ev.target;if(t&&t.closest&&t.closest("#v3st"))play("fischio")},true);
+}else{
+ /* clienti: orario -> tic, timbro, disdetta -> foglio, compleanno -> pop */
+ D.addEventListener("click",function(ev){var t=ev.target;if(t&&t.closest&&t.closest("button.sl"))play("tic")},true);
+ if(window.fxStamp){var _fs=window.fxStamp;window.fxStamp=function(){var r=_fs.apply(this,arguments);play("timbro",.3);return r}}
+ if(typeof del=="function"&&typeof myB=="function"){var _dl=del;del=function(id){var n0=-1,n1=-1;try{n0=myB().length}catch(x){}var r=_dl.apply(this,arguments);try{n1=myB().length}catch(x){}if(n0>=0&&n1>=0&&n1<n0)play("foglio");return r}}
+ watch(function(n){if(n.id==="vcf")play("pop")});
+}
+window.q1Sfx={play:play,log:LOG,S:S};
+
+})();
+</script>
+<!--var BUILD="b2503";-->
 </body></html>

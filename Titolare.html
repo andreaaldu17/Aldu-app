@@ -2274,7 +2274,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2500";
+var BUILD="b2503";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -3660,5 +3660,60 @@ window.q1ClOpen=clOpen;window.q1ScOpen=scOpen;window.q1DayItems=dayItems;
 
 })();
 </script>
-<!--var BUILD="b2500";-->
+<script id="snd103">
+/* b2503: suoni (timbro, tic, disdetta, compleanno / cassa, fischio) */
+(function(){
+var D=document,AC=null,LOG=[];
+function isOw(){try{return typeof isO=="function"&&isO()}catch(x){return false}}
+function ctx(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!AC)AC=new C();if(AC.state==="suspended"&&AC.resume)AC.resume();return AC}catch(x){return null}}
+function nbuf(ac){if(ac.__q1nb)return ac.__q1nb;var n=Math.floor(ac.sampleRate*.6),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0),i;for(i=0;i<n;i++)d[i]=Math.random()*2-1;ac.__q1nb=b;return b}
+function nz(ac,dst,t,dur,type,f0,f1,q,g,att){var s=ac.createBufferSource();s.buffer=nbuf(ac);var f=ac.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+ var v=ac.createGain();v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(g,t+(att||.001));v.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(v);v.connect(dst);s.start(t,Math.random()*.2);s.stop(t+dur+.02)}
+function tone(ac,dst,t,f,dur,g,type,f1){var o=ac.createOscillator(),v=ac.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(g,t+.002);v.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(v);v.connect(dst);o.start(t);o.stop(t+dur+.02)}
+function bell(ac,dst,t,f,g,len){var r=[1,2.01,2.76,4.07,5.43],gn=[1,.55,.4,.22,.12],dc=[1,.7,.5,.32,.2],i;for(i=0;i<r.length;i++)tone(ac,dst,t,f*r[i],len*dc[i],g*gn[i],"sine")}
+function grains(ac,dst,t,n,span,g,fa,fb,curve){for(var i=0;i<n;i++){var u=Math.random(),tt=t+span*(curve?Math.pow(u,curve):u);nz(ac,dst,tt,.004+Math.random()*.004,"bandpass",fa+Math.random()*(fb-fa),0,1.2,g*(.3+Math.random()*.7),.0008)}}
+var S={};
+/* 1 Timbro: colpo secco del timbro sul foglio */
+S.timbro=function(ac,t,m){nz(ac,m,t,.03,"highpass",2000,0,.7,.35,.0005);tone(ac,m,t+.012,150,.2,1,"sine",48);nz(ac,m,t+.012,.07,"lowpass",1500,300,.7,.6,.001);nz(ac,m,t+.03,.12,"lowpass",600,0,.7,.25,.004);tone(ac,m,t+.2,70,.1,.18,"sine",50)};
+/* 2 Tic: tocco leggero sull'orario */
+S.tic=function(ac,t,m){nz(ac,m,t,.012,"bandpass",2600,0,5,.7,.0005);tone(ac,m,t,1900,.03,.22,"sine",1350)};
+/* 3 Disdetta: foglio che si accartoccia */
+S.foglio=function(ac,t,m){grains(ac,m,t,70,.55,.34,1400,6500,1.3);nz(ac,m,t,.55,"bandpass",700,1500,.8,.09,.18);grains(ac,m,t+.05,18,.4,.4,300,900,1.0)};
+/* 4 Compleanno: pop + coriandoli + 3 note */
+S.pop=function(ac,t,m){tone(ac,m,t,420,.07,.9,"sine",130);nz(ac,m,t,.06,"lowpass",2500,500,.7,.55,.001);grains(ac,m,t+.04,50,.55,.3,5000,10000,.8);
+ var n=[1046.5,1318.5,1568],i;for(i=0;i<3;i++){bell(ac,m,t+.18+i*.12,n[i],.13,.55)}};
+/* 6 Cassa: clic-cling */
+S.cassa=function(ac,t,m){nz(ac,m,t,.03,"bandpass",1800,0,1.5,.8,.0008);tone(ac,m,t,220,.06,.5,"sine",110);nz(ac,m,t+.06,.04,"highpass",3500,0,.7,.35,.0005);
+ bell(ac,m,t+.16,2637,.22,.9);bell(ac,m,t+.2,3951,.1,.8);grains(ac,m,t+.16,26,.45,.12,6000,11000,.9)};
+/* 7 Fischio dell'arbitro */
+S.fischio=function(ac,t,m){function blast(t0,len,g){var o=ac.createOscillator(),o2=ac.createOscillator(),lf=ac.createOscillator(),lg=ac.createGain(),a=ac.createGain(),v=ac.createGain();
+  o.type="sine";o2.type="sine";o.frequency.value=2850;o2.frequency.value=3010;lf.frequency.value=42;lg.gain.value=.5;a.gain.value=.5;lf.connect(lg);lg.connect(a.gain);
+  v.gain.setValueAtTime(.0001,t0);v.gain.linearRampToValueAtTime(g,t0+.025);v.gain.setValueAtTime(g,t0+len-.05);v.gain.exponentialRampToValueAtTime(.0001,t0+len);
+  o.connect(a);o2.connect(a);a.connect(v);v.connect(m);o.start(t0);o2.start(t0);lf.start(t0);o.stop(t0+len+.02);o2.stop(t0+len+.02);lf.stop(t0+len+.02);
+  nz(ac,m,t0,len,"bandpass",3200,3300,3,g*.28,.03)}
+  blast(t,.22,.3);blast(t+.34,.62,.3)};
+
+/* ---------- volumi e avvio ---------- */
+var GN={timbro:.75,tic:2,foglio:2.6,pop:.73,cassa:1.18,fischio:.83};
+function play(k,delay){try{LOG.push(k);if(LOG.length>30)LOG.shift();var ac=ctx();if(!ac||!S[k])return;var m=ac.createGain();m.gain.value=GN[k]||1;m.connect(ac.destination);S[k](ac,ac.currentTime+(delay||0)+.02,m)}catch(x){}}
+/* il primo tocco "sveglia" l'audio (serve su iPhone) */
+function unlock(){var ac=ctx();try{if(ac&&!ac.__q1u){ac.__q1u=1;var s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0)}}catch(x){}}
+["pointerdown","touchend","click","keydown"].forEach(function(n){D.addEventListener(n,unlock,true)});
+function watch(fn){try{var o=new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes||[],function(n){if(n&&n.nodeType==1)fn(n)})})});o.observe(D.body,{childList:true})}catch(x){}}
+if(isOw()){
+ /* titolare: moneta -> cassa, "Inizia il torneo" -> fischio */
+ watch(function(n){if(n.classList&&n.classList.contains("vcoin"))play("cassa",.8)});
+ D.addEventListener("click",function(ev){var t=ev.target;if(t&&t.closest&&t.closest("#v3st"))play("fischio")},true);
+}else{
+ /* clienti: orario -> tic, timbro, disdetta -> foglio, compleanno -> pop */
+ D.addEventListener("click",function(ev){var t=ev.target;if(t&&t.closest&&t.closest("button.sl"))play("tic")},true);
+ if(window.fxStamp){var _fs=window.fxStamp;window.fxStamp=function(){var r=_fs.apply(this,arguments);play("timbro",.3);return r}}
+ if(typeof del=="function"&&typeof myB=="function"){var _dl=del;del=function(id){var n0=-1,n1=-1;try{n0=myB().length}catch(x){}var r=_dl.apply(this,arguments);try{n1=myB().length}catch(x){}if(n0>=0&&n1>=0&&n1<n0)play("foglio");return r}}
+ watch(function(n){if(n.id==="vcf")play("pop")});
+}
+window.q1Sfx={play:play,log:LOG,S:S};
+
+})();
+</script>
+<!--var BUILD="b2503";-->
 </body></html>
