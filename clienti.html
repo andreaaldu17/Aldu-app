@@ -1585,10 +1585,10 @@ function gr(ds,b,al){var h=bh(b,pd(ds).getDay(),ds),o=[],n=new Date(),td=iso(n)=
  bkl(ds,b).forEach(function(i){[i[0],i[1]].forEach(function(m,q){var ins=m>=s0&&m<e0&&ok(m);if(al&&q==0)ins=true;if(!seen[m]&&ins){seen[m]=1;o.push(m)}})});
  o.sort(function(a,c){return a-c});return o.map(fm)}
 function frd(ds,b,dm){var g=gr(ds,b),h=bh(b,pd(ds).getDay(),ds),bl=bkl(ds,b),bs=mn(h.bs),be=mn(h.be),cl=(C.cl&&C.cl.d==ds)?mn(C.cl.t):1e9;return g.filter(function(t){var m=mn(t),end=m+dm,lim=Math.min(mn(h.e),cl);if(taken(ds,b,t))return false;if(bs<be&&m<bs)lim=Math.min(lim,bs);if(end>lim)return false;return!bl.some(function(i){return i[0]<end&&m<i[1]})})}
-function psc(){var PAL=["#8fa8e0","#b79bd6","#8fb8a6","#d6a77c","#dc8f8f","#8ec5cf"],h='<div class="psg'+(typeof shn!="undefined"&&shn?" psgi":"")+'">';C.services.forEach(function(x,i){var st=+C.step||20,dm=sd(x.n)||st,ok=i==si||(pick&&frd(pick.d,pick.b,dm).indexOf(pick.t)>=0),col=x.k||PAL[i%PAL.length];h+='<button class="opt psc'+(i==si?" on":"")+(ok?"":" no")+'" onclick="'+(ok?'si='+i+';R()':'T(\'Questo orario non basta per il servizio scelto: scegline un altro\')')+'"><span class="pst"><svg viewBox="0 0 24 24" style="color:'+e(col)+'"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg><span class="psi">'+("0"+(i+1)).slice(-2)+'</span></span><span class="psn">'+e(x.n)+'</span><span class="psm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></svg>'+cxTxt(dm)+'</span><b class="psp">'+(x.p===""||x.p==null?"":e(x.p)+' €')+'</b></button>'});return h+'</div>'}
+function psc(){var PAL=["#8fa8e0","#b79bd6","#8fb8a6","#d6a77c","#dc8f8f","#8ec5cf"],h='<div class="psg'+(typeof shn!="undefined"&&shn?" psgi":"")+'">';C.services.forEach(function(x,i){var st=+C.step||20,dm=sd(x.n)||st,ok=i==si||(pick&&frd(pick.d,pick.b,dm).indexOf(pick.t)>=0),col=x.k||PAL[i%PAL.length];h+='<button class="opt psc'+(i==si?" on":"")+(ok?"":" no")+'" onclick="'+(ok?'si='+i+';R()':'T(\'Questo orario non basta per il servizio scelto: scegline un altro\')')+'"><span class="pst">'+(window.q1Icn?window.q1Icn(x.n,col):'<svg viewBox="0 0 24 24" style="color:'+e(col)+'"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>')+'<span class="psi">'+("0"+(i+1)).slice(-2)+'</span></span><span class="psn">'+e(x.n)+'</span><span class="psm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></svg>'+cxTxt(dm)+'</span><b class="psp">'+(x.p===""||x.p==null?"":e(x.p)+' €')+'</b></button>'});return h+'</div>'}
 var shc=false,shn=false;
 function shx(c){shc=!!c;shn=!c;R();shn=false}
-function pss(){var PAL=["#8fa8e0","#b79bd6","#8fb8a6","#d6a77c","#dc8f8f","#8ec5cf"],x=C.services[si]||{n:"",p:""},col=x.k||PAL[si%PAL.length],dm=sd(x.n)||+C.step||20;return'<button class="opt pss" onclick="shx(0)"><svg viewBox="0 0 24 24" style="color:'+e(col)+'"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg><span class="psn">'+e(x.n)+'</span><span class="psm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></svg>'+cxTxt(dm)+'</span><b class="psp">'+(x.p===""||x.p==null?"":e(x.p)+' €')+'</b><svg class="psu" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>'}
+function pss(){var PAL=["#8fa8e0","#b79bd6","#8fb8a6","#d6a77c","#dc8f8f","#8ec5cf"],x=C.services[si]||{n:"",p:""},col=x.k||PAL[si%PAL.length],dm=sd(x.n)||+C.step||20;return'<button class="opt pss" onclick="shx(0)">'+(window.q1Icn?window.q1Icn(x.n,col):'<svg viewBox="0 0 24 24" style="color:'+e(col)+'"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>')+'<span class="psn">'+e(x.n)+'</span><span class="psm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></svg>'+cxTxt(dm)+'</span><b class="psp">'+(x.p===""||x.p==null?"":e(x.p)+' €')+'</b><svg class="psu" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>'}
  function fr(ds,b){var st=+C.step||20,dm=(typeof si!="undefined"&&C.services[si])?(sd(C.services[si].n)||st):st;return frd(ds,b,dm)}
 function fq(ds,b){var st=+C.step||20,mm=0;C.services.forEach(function(x){var d=sd(x.n);if(d&&(!mm||d<mm))mm=d});return frd(ds,b,mm||st)}
 function full(ds,b){var g=gr(ds,b);if(!g.length)return false;var st=+C.step||20,mm=0;C.services.forEach(function(x){var d=sd(x.n);if(d&&(!mm||d<mm))mm=d});return frd(ds,b,mm||st).length==0}
@@ -2125,7 +2125,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2508";
+var BUILD="b2509";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -2820,7 +2820,7 @@ go=function(t){var prev=ordOf(tab);if(t=="home")VS.bg=true;var r=_go.apply(this,
 /* ---------- 10) le forbici scattano ---------- */
 function snip(){
  var el=$("#sh .psc.on");if(!el||RM())return;var sv=el.querySelector(".pst svg");if(!sv)return;
- sv.innerHTML='<g class="vga"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12M14.47 14.48 20 20"/></g><g class="vgb"><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/></g>';
+ if(!(window.q1Icn&&window.q1Icn.want((el.querySelector(".psn")||{}).textContent)))sv.innerHTML='<g class="vga"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12M14.47 14.48 20 20"/></g><g class="vgb"><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/></g>';
  sv.setAttribute("class","vgs");el.classList.add("vgp");
  tmo(function(){el.classList.remove("vgp");sv.setAttribute("class","")},1100)}
 
@@ -3661,5 +3661,36 @@ window.q1Sh={want:want,run:run};
 
 })();
 </script>
-<!--var BUILD="b2508";-->
+<style id="ico109css">
+.psc svg .rzg{opacity:0;stroke-width:1.5;transform-box:fill-box;transform-origin:center}
+.psc svg.vgs .rzb{transform-box:view-box;transform-origin:15.39px 11.15px}
+@media (prefers-reduced-motion:no-preference){
+.psc svg.vgs .rzb{animation:rzO .95s ease-in-out}
+.psc svg.vgs .rzg{animation:rzG .95s ease-out}
+}
+@keyframes rzO{0%{transform:rotate(-84deg)}10%{transform:rotate(-84deg)}36%{transform:rotate(11deg)}46%{transform:rotate(-3deg)}54%{transform:rotate(0)}68%{transform:rotate(-20deg)}82%{transform:rotate(0)}100%{transform:rotate(0)}}
+@keyframes rzG{0%,52%{opacity:0;transform:scale(.2) rotate(0)}66%{opacity:1;transform:scale(1.25) rotate(45deg)}88%{opacity:0;transform:scale(.6) rotate(90deg)}100%{opacity:0}}
+</style>
+<script id="ico109">
+/* b2509: icona rasoio sulla scheda Barba */
+(function(){
+function want(s){s=String(s||"");return/barba|rasat|rasoi|baff/i.test(s)&&!/tagli|capell|sfum|shampoo|colore|piega/i.test(s)}
+/* icona delle schede servizio: barba = rasoio, il resto = forbici (come prima) */
+var RZH1='<g transform="translate(7.83 7.51)"><g transform="rotate(-10)"><g transform="rotate(110)"><path d="M0 -2.2 H10.3 A2.2 2.2 0 0 1 10.3 2.2 H0"/></g><g transform="rotate(0)"><path d="M0 -1.9 H13 Q12.7 -0.19 8.8 1.71 Q8.2 1.9 7 1.9 H0"/></g><circle r="2.2"/></g></g>';
+var RZH2='<g transform="translate(10.06 6.55)"><g transform="rotate(10)"><g transform="rotate(115)"><path d="M0 -2.2 H10.3 A2.2 2.2 0 0 1 10.3 2.2 H0"/></g><g transform="rotate(0)"><path d="M0 -1.9 H13 Q12.7 -0.19 8.8 1.71 Q8.2 1.9 7 1.9 H0"/></g><circle r="2.2"/></g></g>';
+var RZH4='<g transform="translate(9.99 7.35)"><g transform="rotate(0)"><g transform="rotate(125)"><path d="M0 -2.2 H10.3 A2.2 2.2 0 0 1 10.3 2.2 H0"/></g><g transform="rotate(0)"><path d="M0 -1.9 H13 Q12.7 -0.19 8.8 1.71 Q8.2 1.9 7 1.9 H0"/></g><circle r="2.2"/></g></g>';
+var RZM1='<g transform="translate(9.56 6.96)"><g transform="rotate(0)"><g transform="rotate(125)"><path d="M0 -2.3 H11.2 A2.3 2.3 0 0 1 11.2 2.3 H0"/></g><path d="M0 -2.0 H14.5 Q14.2 -0.2 10.3 1.8 Q9.7 2.0 8.5 2.0 H0"/><circle r="2.3"/></g></g>';
+var RZM2='<g transform="translate(8.73 7.46)"><g transform="rotate(-10)"><g transform="rotate(125)"><path d="M0 -2.3 H11.2 A2.3 2.3 0 0 1 11.2 2.3 H0"/></g><path d="M0 -2.0 H14.5 Q14.2 -0.2 10.3 1.8 Q9.7 2.0 8.5 2.0 H0"/><circle r="2.3"/></g></g>';
+var RZM3='<g transform="translate(7.63 7.88)"><g transform="rotate(-18)"><g transform="rotate(120)"><path d="M0 -2.3 H11.2 A2.3 2.3 0 0 1 11.2 2.3 H0"/></g><path d="M0 -2.0 H14.5 Q14.2 -0.2 10.3 1.8 Q9.7 2.0 8.5 2.0 H0"/><circle r="2.3"/></g></g>';
+var RZM4='<g transform="translate(9.63 7.67)"><g transform="rotate(-6)"><g transform="rotate(130)"><path d="M0 -2.4 H10.6 A2.4 2.4 0 0 1 10.6 2.4 H0"/></g><path d="M0 -2.0 H14 Q13.7 -0.2 9.8 1.8 Q9.2 2.0 8 2.0 H0"/><circle r="2.4"/></g></g>';
+var RZQA='<g class="rzb"><g transform="translate(15.39 11.15) rotate(218)"><path d="M3.6 -2.0 H11.6 Q12.5 -2.0 12.5 -1.1 V1.1 Q12.5 2.0 11.6 2.0 H3.6 Z"/><path d="M0 0 H3.6"/></g></g><g transform="translate(1.09 0.65)"><path d="M12.7 11.3 A1.55 1.55 0 0 1 15.8 10.8 Q14.1 16.8 7.8 20.6 A1.95 1.95 0 0 1 4.3 19.0 Q10.2 15.2 12.7 11.3Z"/><path d="M15.8 11.7 Q16.2 13.4 18.6 13.6"/></g><circle cx="15.39" cy="11.15" r=".45" fill="currentColor"/><path class="rzg" d="M3.89 -0.74V5.06M0.99 2.16H6.79"/>';
+var RZD='<path d="M16.6 3H5.2L3 8H14.4"/><path d="M16 4.9A2 2 0 0 1 19 7.5L7.2 22Q5.6 23 4.2 21.8Q2.2 20.2 2.9 18.6Z"/><circle cx="17.5" cy="6.2" r=".6"/>';
+window.q1Icn=function(n,col){
+ var rz=want(n);
+ return'<svg viewBox="0 0 24 24" style="color:'+e(col)+'">'+(rz?RZQA:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>')+'</svg>'};
+window.q1Icn.want=want;
+
+})();
+</script>
+<!--var BUILD="b2509";-->
 </body></html>
