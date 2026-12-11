@@ -2281,7 +2281,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2520";
+var BUILD="b2522";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -3548,7 +3548,7 @@ window.v3SwAsk=swAsk;window.v3SwDo=swDo;
 #q1cl .q1sc2{width:100%;flex:none}
 #q1cl .q1rab{background:#25d366 !important;background-image:none !important;color:#04210f !important;margin:2px 0 4px !important;width:100%}
 #q1cl .q1rb{flex:none;border:0 !important;cursor:pointer;font:700 12.5px Quicksand,sans-serif;padding:7px 13px;border-radius:999px;background:#25d366 !important;color:#04210f !important;margin:0 !important;width:auto}
-#q1cl .q1tb.q1sb{margin:0 0 8px}
+#q1cl .q1tb.q1t3 button{font-size:13px;padding:9px 2px}.q1tb.q1sb{margin:0 0 8px}
 #q1cl .q1tb.q1sb button{font-size:13px;padding:8px 4px}
 #q1cl .q1rah{margin:2px 2px 10px;text-align:center}
 #q1cl .q1rad{margin:4px 0 10px;text-align:center;font:700 15px Quicksand,sans-serif;color:#7be3a0}
@@ -3646,7 +3646,7 @@ function clList(L,res){var h="";L.forEach(function(it,i){var st=it.cl?'<span cla
  var r='';if(res){var u=res[i];r=u.st=="app"?'<span class="q1cs ok">✓ Avvisato</span>':u.st=="wa"?'<a class="q1cs wa" target="_blank" rel="noopener" href="https://wa.me/'+wph(it.tel)+'?text='+encodeURIComponent(u.txt)+'">Scrivi su WhatsApp</a>':'<span class="q1cs no">Da chiamare</span>';st=r}
  h+='<div class="q1cr"><span class="q1ca">'+e(ini(it.c))+'</span><span class="q1cn">'+e(it.c)+'<small>'+e(it.t)+(it.k=="f"?" · fisso":"")+'</small></span>'+st+'</div>'});return h}
 function clTabs(){var n=0;try{n=clRemL().all.length}catch(x){}
- return'<div class="q1tb"><button type="button" data-a="vr"'+(CL.v===0?' class="on"':'')+'>Promemoria'+(n?' ('+n+')':'')+'</button><button type="button" data-a="vc"'+(CL.v===0?'':' class="on"')+'>Chiusura lampo</button></div>'}
+ return'<div class="q1tb q1t3"><button type="button" data-a="vr"'+(CL.v===0?' class="on"':'')+'>Promemoria'+(n?' ('+n+')':'')+'</button><button type="button" data-a="ve"'+(CL.v===2?' class="on"':'')+'>In anticipo</button><button type="button" data-a="vc"'+(CL.v===0||CL.v===2?'':' class="on"')+'>Chiusura lampo</button></div>'}
 function clRemL(){var a=[],b=[];try{a=ups(true).filter(function(x){return x.d==td()});b=remTL()}catch(e){}return{a:a,b:b,all:a.concat(b)}}
 function clRemTx(x){var t=rtxt(x);if(x.d==td())t=t.replace(lab(x.d)+" alle","oggi alle");return t}
 function clRemCl(x){var c=null;try{c=icl({k:"b",x:x})}catch(e){}return c&&c.st=="ok"?c:null}
@@ -3669,21 +3669,39 @@ function clRemHTML(){var G=clRemL(),l=G.all,h='<h2>Promemoria</h2>';
  if(td.length)h+='<button type="button" class="go q1rab" data-a="all">'+(sc==1?'Avvisa quelli di oggi':sc==2?'Avvisa quelli di domani':'Avvisa tutti')+' ('+td.length+')</button><div class="q1ch q1rah">Ricevono l’avviso subito, nell’app.'+(ns?' '+ns+(ns==1?' non ha':' non hanno')+' l’app: da qui non posso avvisarl'+(ns==1?'o':'i')+'.':'')+'</div>';
  else h+='<div class="q1rad">'+(ns==L.length?'Nessuno ha l’app':'Tutti avvisati ✓')+'</div>';
  return h+'<button type="button" class="q1b2 q1b3 q1bw" data-a="x">Chiudi</button></div></div>'}
+var ANMSG="Ciao {nome}! Sono in anticipo: se vuoi puoi venire prima del tuo appuntamento delle {ora}. Fammi sapere!";
+function clEarlyL(){var a=[];try{a=ups(true).filter(function(x){return x.d==td()})}catch(e){}return a}
+function clEarlyKey(x){return"A:"+rkey(x)}
+function clEarlyTx(x){return String(CL.am==null?ANMSG:CL.am).replace(/\{nome\}/g,fn1(x.c)).replace(/\{ora\}/g,x.t)}
+function clEarlySend(x,c){try{cliNote(c.id,clEarlyTx(x));if(!C.remDone)C.remDone={};C.remDone[clEarlyKey(x)]=1;return 1}catch(e){return 0}}
+function clEarlyTodo(){var r=[];clEarlyL().forEach(function(x){if(C.remDone&&C.remDone[clEarlyKey(x)])return;var c=clRemCl(x);if(c)r.push({x:x,cl:c})});return r}
+function clEarlyAll(){clKeep();var td=clEarlyTodo(),n=0;if(!td.length)return;clRemOld();td.forEach(function(o){n+=clEarlySend(o.x,o.cl)});if(n)sv2();CL.en=(CL.en||0)+n;clDraw()}
+function clEarlyOne(k){clKeep();var x=clEarlyL().filter(function(y){return rkey(y)==k})[0],c=x&&clRemCl(x);if(!c)return;clRemOld();if(clEarlySend(x,c)){sv2();CL.en=(CL.en||0)+1}clDraw()}
+function clEarlyHTML(){var l=clEarlyL(),h='<h2>Sono in anticipo</h2>';
+ if(!l.length)return h+'<p class="q1cm">Oggi non ci sono altre prenotazioni da avvisare.</p><div class="q1cf"><button type="button" class="go q1sc2" data-a="x">Chiudi</button></div></div>';
+ var td=clEarlyTodo(),ns=l.filter(function(x){return!clRemCl(x)}).length,msg=CL.am==null?ANMSG:CL.am;
+ h+='<p class="q1cm">'+(CL.en?'<b>'+CL.en+(CL.en==1?' cliente avvisato':' clienti avvisati')+'.</b> ':'')+'Chiedi ai clienti di oggi se vogliono venire prima.</p><textarea id="q1cle" rows="4">'+e(msg)+'</textarea><div class="q1ch">{nome} diventa il nome del cliente, {ora} la sua ora. Puoi cambiare il testo.</div>';
+ h+='<h3>Oggi ('+l.length+')</h3><div class="q1cl">';
+ l.forEach(function(x){var c=clRemCl(x),dn=C.remDone&&C.remDone[clEarlyKey(x)],st=!c?'<span class="q1cs">Senza app</span>':dn?'<span class="q1cs ok">Avvisato ✓</span>':'<button type="button" class="q1rb" data-a="e1" data-k="'+e(rkey(x))+'">Avvisa</button>';
+  h+='<div class="q1cr"><span class="q1ca">'+e(ini(x.c))+'</span><span class="q1cn">'+e(x.c)+'<small>'+e(x.t)+' · '+e(x.s)+'</small></span>'+st+'</div>'});h+='</div><div class="q1cf">';
+ if(td.length)h+='<button type="button" class="go q1rab" data-a="ea">Avvisa tutti ('+td.length+')</button><div class="q1ch q1rah">Ricevono l’avviso subito, nell’app.'+(ns?' '+ns+(ns==1?' non ha':' non hanno')+' l’app: da qui non posso avvisarl'+(ns==1?'o':'i')+'.':'')+'</div>';
+ else h+='<div class="q1rad">'+(ns==l.length?'Nessuno ha l’app':'Tutti avvisati ✓')+'</div>';
+ return h+'<button type="button" class="q1b2 q1b3 q1bw" data-a="x">Chiudi</button></div></div>'}
 function clHTML(){var L=CL.L,n=L.length,h='<div class="q1sp q1cp"><div class="q1sg"></div>';
  if(CL.st==2){var nb=CL.res.filter(function(u){return u.st=="app"}).length,w=CL.res.filter(function(u){return u.st=="wa"}).length,z=CL.res.filter(function(u){return u.st=="no"}).length;
   h+='<h2>Oggi è chiuso</h2><p class="q1cm">'+(n?nb+(nb==1?" cliente avvisato":" clienti avvisati")+' nell’app.'+(w?' Per '+w+' scrivi tu su WhatsApp.':'')+(z?' '+z+(z==1?' non ha contatti: chiamalo.':' non hanno contatti: chiamali.'):''):'Nessuna prenotazione da avvisare.')+'</p>'+(n?'<div class="q1cl">'+clList(L,CL.res)+'</div>':'')+(CL.snap&&CL.rm&&n?'<p class="q1cm">Le prenotazioni di oggi sono state tolte dal calendario.</p>':'')
    +'<div class="q1cf"><button type="button" class="go q1sc2" data-a="x">Fatto</button><button type="button" class="q1b2 q1b3 q1bw" data-a="undo">Annulla chiusura</button></div></div>';return h}
  if(CL.st==1){h+='<h2>Confermi?</h2><p class="q1cm">'+(n?'Avviso <b>'+n+(n==1?' prenotazione':' prenotazioni')+'</b> di oggi'+(CL.rm?', le tolgo dal calendario':'')+' e chiudo il negozio per oggi. Gli avvisi mandati non si possono ritirare.':'Chiudo il negozio per oggi.')+'</p><div class="q1cf"><button type="button" class="go q1cdn" data-a="go">Sì, avvisa e chiudi</button><button type="button" class="q1b2 q1b3 q1bw" data-a="back">No, torna indietro</button></div></div>';return h}
- h+=clTabs();if(CL.v===0)return h+clRemHTML();
+ h+=clTabs();if(CL.v===0)return h+clRemHTML();if(CL.v===2)return h+clEarlyHTML();
  h+='<h2>Oggi resto chiuso</h2><p class="q1cm">Avviso io tutte le prenotazioni di oggi, una per una.</p><textarea id="q1clt" rows="4">'+e(CL.msg)+'</textarea><div class="q1ch">{nome} diventa il nome di ogni cliente. Puoi cambiare il testo.</div>';
  h+='<div class="q1ct" data-a="alt"><span>Proponi subito un altro giorno</span><i class="'+(CL.alt?'on':'')+'"></i></div>'+(n?'<div class="q1ct" data-a="rm"><span>Togli le prenotazioni dal calendario</span><i class="'+(CL.rm?'on':'')+'"></i></div>':'');
  h+='<h3>'+(n?n+(n==1?' prenotazione di oggi':' prenotazioni di oggi'):'Nessuna prenotazione oggi')+'</h3>'+(n?'<div class="q1cl">'+clList(L)+'</div>':'');
  h+='<div class="q1cf"><button type="button" class="go q1cdn" data-a="ask">'+(n?'Avvisa tutti e chiudi':'Chiudi oggi')+'</button><button type="button" class="q1b2 q1b3 q1bw" data-a="x">Annulla</button></div></div>';return h}
 function clDraw(){var o=$("#q1cl");if(!CL){if(o&&o.parentNode)o.parentNode.removeChild(o);return}
  if(!o){o=D.createElement("div");o.id="q1cl";o.onclick=function(ev){if(ev.target==o&&CL&&CL.st!=2)clClose();var b=ev.target.closest&&ev.target.closest("[data-a]");if(!b||!CL)return;var a=b.dataset.a;
-  if(a=="x")clClose();else if(a=="all")clRemAll();else if(a=="r1")clRemOne(b.dataset.k);else if(a.indexOf("sc")==0&&a.length==3){CL.sc=+a.charAt(2);clDraw()}else if(a=="vr"){clKeep();CL.v=0;clDraw()}else if(a=="vc"){CL.v=1;clDraw()}else if(a=="alt"){clKeep();CL.alt=CL.alt?0:1;clDraw()}else if(a=="rm"){clKeep();CL.rm=CL.rm?0:1;clDraw()}else if(a=="ask"){clKeep();CL.st=1;clDraw()}else if(a=="back"){CL.st=0;clDraw()}else if(a=="go")clGo();else if(a=="undo")clUndo()};D.body.appendChild(o)}
- var sp0=$(".q1sp",o),sc0=sp0?sp0.scrollTop:0,vv=CL.v;o.innerHTML=clHTML();if(sc0&&CL.v===0&&CL.vp===0){var sp1=$(".q1sp",o);if(sp1)sp1.scrollTop=sc0}CL.vp=vv;var t=$("#q1clt");if(t)t.oninput=function(){CL.msg=t.value}}
-function clKeep(){var t=$("#q1clt");if(t)CL.msg=t.value}
+  if(a=="x")clClose();else if(a=="all")clRemAll();else if(a=="r1")clRemOne(b.dataset.k);else if(a.indexOf("sc")==0&&a.length==3){CL.sc=+a.charAt(2);clDraw()}else if(a=="vr"){clKeep();CL.v=0;clDraw()}else if(a=="ve"){clKeep();CL.v=2;clDraw()}else if(a=="ea")clEarlyAll();else if(a=="e1")clEarlyOne(b.dataset.k);else if(a=="vc"){clKeep();CL.v=1;clDraw()}else if(a=="alt"){clKeep();CL.alt=CL.alt?0:1;clDraw()}else if(a=="rm"){clKeep();CL.rm=CL.rm?0:1;clDraw()}else if(a=="ask"){clKeep();CL.st=1;clDraw()}else if(a=="back"){CL.st=0;clDraw()}else if(a=="go")clGo();else if(a=="undo")clUndo()};D.body.appendChild(o)}
+ var sp0=$(".q1sp",o),sc0=sp0?sp0.scrollTop:0,vv=CL.v;o.innerHTML=clHTML();if(sc0&&CL.v===0&&CL.vp===0){var sp1=$(".q1sp",o);if(sp1)sp1.scrollTop=sc0}CL.vp=vv;var t=$("#q1clt");if(t)t.oninput=function(){CL.msg=t.value};var t2=$("#q1cle");if(t2)t2.oninput=function(){CL.am=t2.value}}
+function clKeep(){var t=$("#q1clt");if(t)CL.msg=t.value;var t2=$("#q1cle");if(t2)CL.am=t2.value}
 function clClose(){CL=null;clDraw();pillUp();try{R()}catch(x){}}
 function clOpen(w){if(!isO())return;var nr=0;try{nr=clRemL().all.length}catch(x){}CL={msg:CLMSG,alt:1,rm:1,st:0,v:(w===0&&nr)?0:1,L:dayItems(td()),res:null,snap:null};clDraw()}
 function clGo(){var ds=td(),L=dayItems(ds),res=[];CL.L=L;
@@ -3908,5 +3926,5 @@ window.stRm=function(u,b){if(b.dataset.s!="1"){b.dataset.s="1";b.textContent="Si
 var _R9=R;R=function(){var r=_R9.apply(this,arguments);try{stfDraw()}catch(x){}return r};
 })();
 </script>
-<!--var BUILD="b2520";-->
+<!--var BUILD="b2522";-->
 </body></html>
