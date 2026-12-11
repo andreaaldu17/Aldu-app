@@ -1211,7 +1211,7 @@ function dlId(){return"d"+Date.now().toString(36)+Math.random().toString(36).sli
 function dlYm(ts){var d=new Date(+ts);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)}
 function dlStr(v,n){return String(v==null?"":v).slice(0,n||80)}
 function dlArr(v){if(Array.isArray(v))return v;if(v&&typeof v=="object")return Object.keys(v).sort(function(a,b){return a-b}).map(function(k){return v[k]});return[]}
-function dlWho(){if(isO())return dlStr(C.user,60);var c=cl1();return c?dlStr(c.n+" "+c.c,80):""}
+function dlWho(){if(isO())return dlStr((ME&&ME.n)||C.user,60);var c=cl1();return c?dlStr(c.n+" "+c.c,80):""}
 function dlTel(u){var c=u!=null?cbyid(u):null;return c&&c.tel?dlStr(c.tel,30):""}
 function dlEv(k,o){var en={id:dlId(),w:Date.now(),by:isO()?"o":"c",who:dlWho(),k:k};for(var i in o)if(o[i]!==undefined&&o[i]!==null)en[i]=o[i];return en}
 function dlPush(en){var q=dlQ();q.push(en);if(q.length>500)q.splice(0,q.length-500);dlSave();setTimeout(dlFlush,400);if(MODE=="owner"&&tab=="dlog")dlRef()}
@@ -1545,7 +1545,7 @@ function slots(b){return fr(iso(D[di]),b)}
 function avm(ds,b,t){var h=bh(b,pd(ds).getDay()),m=mn(t),lim=mn(h.e),bs=mn(h.bs),be=mn(h.be);if(C.cl&&C.cl.d==ds)lim=Math.min(lim,mn(C.cl.t));if(bs<be&&m<bs)lim=Math.min(lim,bs);bkl(ds,b).forEach(function(i){if(i[0]>m&&i[0]<lim)lim=i[0]});return lim-m}
 function aml(ds,b,t){if(!isO())return"";var a=avm(ds,b,t);return a>0&&a<30?'<small class="am"><span>'+a+'</span> <span>min</span></small>':""}
 function qb(b,ds){ds=ds||iso(D[di]);if(!full(ds,b))return"";var q=C.queue.some(function(x){return x.d==ds&&x.b==b});return'<div class="lp">Posti esauriti</div><button class="q'+(q?' in':'')+'" onclick="tq('+b+',\''+ds+'\')">'+(q?'In coda ✓':'Mettiti in coda')+'</button>'}
-function T(m,g){var t=document.getElementById("tt");t.textContent=m;t.onclick=g?function(){t.style.display="none";go(/^Nuovo cliente da autorizzare/.test(m)&&isO()?"clients":"notif")}:null;t.style.display="block";clearTimeout(T.h);T.h=setTimeout(function(){t.style.display="none"},g?9000:4000)}
+function T(m,g){var t=document.getElementById("tt");t.textContent=m;t.onclick=g?function(){t.style.display="none";go(/^Nuovo (cliente|collaboratore) da autorizzare/.test(m)&&isO()?"clients":"notif")}:null;t.style.display="block";clearTimeout(T.h);T.h=setTimeout(function(){t.style.display="none"},g?9000:4000)}
 function cq(){if(MODE=="owner")return;if(!C.queue)C.queue=[];if(!C.nots)C.nots=[];var t0=iso(new Date()),fired=[];
  C.queue=C.queue.filter(function(x){if(x.d<t0||!C.barbers.some(function(b){return b.id==x.b}))return false;var f=fq(x.d,x.b);if(!f.length)return true;fired.push({x:x,f:f});return false});
  fired.forEach(function(z){var m="Si è liberato un posto con "+bn(z.x.b)+" · "+lab(z.x.d)+" alle "+z.f[0];C.nots.unshift({id:"q"+z.x.id,m:m,d:z.x.d,u:1,cid:z.x.cid||null});
@@ -1678,7 +1678,7 @@ function R(){if(gate())return;if(!isO()&&/^(sfondi|shop|fixed|fform|clients|cedi
  var m=tab=="pform"?"prod":tab=="form"?(isO()?"home":"mine"):(tab=="fform"||tab=="fxfree")?"fixed":tab=="cedit"?"clients":tab;
  I.fix='<svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/></svg>';I.cli='<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg>';
  I.bag='<svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>';var nb=function(k,ic,lb,al,bd){return'<button class="nb '+(m==k?"on":"")+'" aria-label="'+al+'" onclick="go(\''+k+'\')">'+ic+(m==k?lb:"")+(bd?'<i class="bd">'+bd+'</i>':"")+'</button>'};
- document.getElementById("nav").innerHTML=nb("home",I.home,"Home","Home",0)+nb("prod",I.bag,"Shop","Shop",0)+(isO()?"":nb("mine",I.cal,"Agenda","Prenotazioni",upc()))+(isO()?nb("fixed",I.fix,"Fissi","Appuntamenti fissi",0)+nb("clients",I.cli,"Clienti","Clienti",pend().length)+msgNb():"");document.body.className=(tab=="set"||tab=="sfondi")?"flat":"";document.getElementById("hd").style.display=(tab=="set"||tab=="sfondi")?"none":"";V()}
+ document.getElementById("nav").innerHTML=nb("home",I.home,"Home","Home",0)+nb("prod",I.bag,"Shop","Shop",0)+(isO()?"":nb("mine",I.cal,"Agenda","Prenotazioni",upc()))+(isO()?nb("fixed",I.fix,"Fissi","Appuntamenti fissi",0)+nb("clients",I.cli,"Clienti","Clienti",pend().length+(window.stN?stN():0))+msgNb():"");document.body.className=(tab=="set"||tab=="sfondi")?"flat":"";document.getElementById("hd").style.display=(tab=="set"||tab=="sfondi")?"none":"";V()}
 function go(t){try{document.body.setAttribute("data-tab",t)}catch(x){}if(t!="mine")last=null;tab=t;op=false;calEdit=false;scrollTo(0,0);R()}
 function ts(k){C.set[k]=C.set[k]?0:1;sv2();R()}
 function gl(x){var p=x.d.replace(/-/g,""),a=mn(x.t),z=function(m){return p+"T"+fm(m).replace(":","")+"00"};return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(x.s+" – "+C.shop)+"&dates="+z(a)+"/"+z(a+ +C.step)+"&details="+encodeURIComponent("Con "+bn(x.b))}
@@ -1855,21 +1855,21 @@ var AK="AIzaSyArqywSgBBc_cbMZsOOKrpt5jXMAXEf-6w",AU={tok:"",ref:"",exp:0,em:"",p
 function ahas(){if(!AU.ref){var a=ld("auth");if(a&&a.ref){AU.ref=a.ref;AU.em=a.em||""}}if(!AF.e)AF.e=AU.em||"";return !!AU.ref}
 function asave(){sset("auth",JSON.stringify({ref:AU.ref,em:AU.em}))}
 function alogout(){AU.tok="";AU.ref="";AU.exp=0;asave();ME=null;sm();GM="own";GE="";R()}
-function agetTok(){if(!isO())return Promise.resolve("");if(AU.tok&&Date.now()<AU.exp-60000)return Promise.resolve(AU.tok);if(!ahas())return Promise.reject("noauth");if(AU.p)return AU.p;
+function agetTok(){if(!isO()&&!window.STW)return Promise.resolve("");if(AU.tok&&Date.now()<AU.exp-60000)return Promise.resolve(AU.tok);if(!ahas())return Promise.reject("noauth");if(AU.p)return AU.p;
  AU.p=fetch("https://securetoken.googleapis.com/v1/token?key="+AK,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(AU.ref)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw{bad:(j&&j.error&&j.error.message)||"x"};return j})}).then(function(j){AU.tok=j.id_token;AU.ref=j.refresh_token||AU.ref;AU.exp=Date.now()+(+j.expires_in||3600)*1000;asave();AU.p=null;return AU.tok}).catch(function(x){AU.p=null;if(x&&x.bad&&/TOKEN|USER|INVALID/.test(x.bad))alogout();throw x});return AU.p}
 function alog(){var em=(AF.e||"").trim(),pw=AF.p||"";if(AF.busy)return;if(!em||!pw){GE="Inserisci email e password.";return gate()}
  GE="";AF.busy=1;gate();
  fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+AK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,password:pw,returnSecureToken:true})}).then(function(r){return r.json().then(function(j){return[r.ok,j]})}).then(function(z){AF.busy=0;
   if(!z[0]){var m=(z[1].error&&z[1].error.message)||"";GE=/INVALID|EMAIL|PASSWORD|CREDENTIALS|USER_NOT/.test(m)?"Email o password errata.":/TOO_MANY/.test(m)?"Troppi tentativi: riprova tra qualche minuto.":"Accesso non riuscito ("+m+").";return gate()}
-  var j=z[1];AU.tok=j.idToken;AU.ref=j.refreshToken;AU.exp=Date.now()+(+j.expiresIn||3600)*1000;AU.em=em;asave();AF.p="";GE="";ME={role:"owner"};sm();syncPull();sv2();R()}).catch(function(){AF.busy=0;GE="Nessuna connessione: riprova.";gate()})}
+  var j=z[1];AU.tok=j.idToken;AU.ref=j.refreshToken;AU.exp=Date.now()+(+j.expiresIn||3600)*1000;AU.em=em;asave();AF.p="";GE="";if(window.stLogin&&em.toLowerCase()!=window.STOWN)return stLogin(j.localId,em);ME={role:"owner"};sm();syncPull();sv2();R()}).catch(function(){AF.busy=0;GE="Nessuna connessione: riprova.";gate()})}
 
 function sm(){sset("me_"+MODE,JSON.stringify(ME))}
 function isO(){return !!(ME&&ME.role=="owner")}
 function cl1(){return ME&&ME.role=="client"?C.clients.filter(function(x){return x.id==ME.id})[0]:null}
 function pend(){return C.clients.filter(function(x){return x.st=="pending"})}
 function myB(){var c=cl1();return isO()?B:B.filter(function(x){return c&&x.u==c.id})}
-function fn(){var c=cl1();return isO()?C.user:(c?c.n+" "+c.c:"")}
-function wn(){var c=cl1();return isO()?C.user:(c?c.n:"")}
+function fn(){var c=cl1();return isO()?((ME&&ME.n)||C.user):(c?c.n+" "+c.c:"")}
+function wn(){var c=cl1();return isO()?((ME&&ME.n)||C.user):(c?c.n:"")}
 function dotv(){return isO()?(qfl().length||C.onots.some(function(n){return n.u&&!/^Nuovo cliente da autorizzare/.test(String(n.m||""))})):(C.set.notif&&C.nots.some(function(n){return n.u}))}
 function rnd(n){var a="abcdefghjkmnpqrstuvwxyz23456789",s="",i;try{var u=new Uint8Array(n);crypto.getRandomValues(u);for(i=0;i<n;i++)s+=a[u[i]%a.length]}catch(x){for(i=0;i<n;i++)s+=a[Math.floor(Math.random()*a.length)]}return s}
 /*WEBPUSH*/
@@ -2096,7 +2096,8 @@ function gate(){var el=document.getElementById("gt"),c=cl1(),h="",g=function(k,l
  if(c&&c.st=="pending")h='<div class="vi"><h1>Richiesta inviata ✓</h1><p>Ciao '+e(c.n)+', il titolare è stato avvisato. Potrai usare l’app e prenotare appena ti avrà autorizzato.</p><button class="go" onclick="ck()">Controlla stato</button><button class="gl" onclick="ex()">Esci</button></div>';
  else if(c)h='<div class="vi"><h1>Accesso non autorizzato</h1><p>Il titolare non ha autorizzato questo account. Contatta direttamente il salone.</p><button class="gl" onclick="ex()">Esci</button></div>';
  else if(GM=="login")h='<div class="vi"><h1>Accedi</h1><p>Inserisci il telefono e il PIN scelti in fase di registrazione.</p><div class="gf"><label>Telefono</label><input type="tel" autocomplete="tel" value="'+e(LF.tel)+'" oninput="LF.tel=this.value"><label>PIN</label><input type="password" inputmode="numeric" autocomplete="off" value="'+e(LF.pin)+'" oninput="LF.pin=this.value">'+(GE?'<div class="ge">'+GE+'</div>':'')+'</div><button class="go" onclick="lg()">Accedi</button><button class="gl" onclick="GM=\'reg\';GE=\'\';gate()">Registrati</button></div>';
- else if(GM=="own")h='<div class="vi"><h1>Accesso titolare</h1><p>Entra con la tua email e password.</p><div class="gf"><label>Email</label><input type="email" autocomplete="username" autocapitalize="none" value="'+e(AF.e)+'" oninput="AF.e=this.value"><label>Password</label><input type="password" autocomplete="current-password" value="'+e(AF.p)+'" oninput="AF.p=this.value">'+(GE?'<div class="ge">'+GE+'</div>':'')+'</div><button class="go" onclick="alog()">'+(AF.busy?"Accesso in corso…":"Entra")+'</button>'+(MODE=="owner"?"":'<button class="gl" onclick="GM=\'reg\';GE=\'\';gate()">Torna alla registrazione</button>')+'</div>';
+ else if(GM=="sreg"&&window.stRegH)h=stRegH();else if(GM=="swait"&&window.stWaitH)h=stWaitH();
+ else if(GM=="own")h='<div class="vi"><h1>Accesso titolare</h1><p>Entra con la tua email e password.</p><div class="gf"><label>Email</label><input type="email" autocomplete="username" autocapitalize="none" value="'+e(AF.e)+'" oninput="AF.e=this.value"><label>Password</label><input type="password" autocomplete="current-password" value="'+e(AF.p)+'" oninput="AF.p=this.value">'+(GE?'<div class="ge">'+GE+'</div>':'')+'</div><button class="go" onclick="alog()">'+(AF.busy?"Accesso in corso…":"Entra")+'</button>'+(MODE=="owner"?'<button class="gl" onclick="GM=\'sreg\';GE=\'\';gate()">Registrati</button>':'<button class="gl" onclick="GM=\'reg\';GE=\'\';gate()">Torna alla registrazione</button>')+'</div>';
  else h='<div class="vi"><h1>Benvenuto</h1><p>Per usare l’app di '+e(C.shop)+' devi registrarti. Il titolare riceverà la richiesta e dovrà autorizzarti.</p><div class="gf">'+g("n","Nome *","text",'autocomplete="given-name"')+g("c","Cognome *","text",'autocomplete="family-name"')+g("tel","Telefono *","tel",'autocomplete="tel"')+g("pin","PIN di accesso * (4–8 cifre)","password",'inputmode="numeric" autocomplete="off"')+g("em","Email","email",'autocomplete="email"')+'<label>Data di nascita</label><input type="date" value="'+e(RF.dob)+'" onchange="RF.dob=this.value">'+g("city","Città")+'<label>Note (preferenze, allergie…)</label><textarea rows="2" oninput="RF.note=this.value">'+e(RF.note)+'</textarea><label class="chk"><input type="checkbox" '+(RF.priv?"checked":"")+' onchange="RF.priv=this.checked?1:0"><span>Acconsento al trattamento dei miei dati personali per la gestione delle prenotazioni *</span></label><label class="chk"><input type="checkbox" '+(RF.mkt?"checked":"")+' onchange="RF.mkt=this.checked?1:0"><span>Voglio ricevere sconti e promozioni su WhatsApp</span></label>'+(GE?'<div class="ge">'+GE+'</div>':'')+'</div><button class="go" onclick="rg()">Registrati</button>'+(MODE=="client"?'<button class="gl" onclick="GM=\'login\';GE=\'\';gate()">Sei già registrato? Accedi</button>':'')+''+(MODE=="client"?"":'<button class="gl" onclick="GM=\'own\';GE=\'\';gate()">Accesso titolare</button>')+'</div>';
  el.style.display="block";el.innerHTML=LGB()+h;if(GE)el.scrollTop=1e5;return true}
 function rg(){var t=RF.tel.replace(/[\s\-().]/g,"");RF.n=RF.n.trim();RF.c=RF.c.trim();
@@ -2278,7 +2279,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2517";
+var BUILD="b2518";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -3840,5 +3841,70 @@ if(h){try{new MutationObserver(wrap).observe(h,{childList:true,subtree:true})}ca
 
 })();
 </script>
-<!--var BUILD="b2517";-->
+<script id="stf120">
+/* b2518 Titolare: collaboratori (registrazione, autorizzazione, accesso completo) */
+(function(){
+var D=document,OWN="andreaaldu17@gmail.com",STF={req:{},ok:{},first:1,seen:{},sig:""},SF={n:"",e:"",p:"",p2:"",busy:0,info:""};
+window.STOWN=OWN;window.STW=0;window.SF=SF;
+function U(p){return SY.url+p+".json"}
+function stGet(p){return agetTok().then(function(t){return fetch(U(p)+"?auth="+encodeURIComponent(t),{cache:"no-store"})}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function stPut(p,m,b){return agetTok().then(function(t){return fetch(U(p)+"?auth="+encodeURIComponent(t),{method:m,body:b===undefined?undefined:JSON.stringify(b)})}).then(function(r){if(!r.ok)throw 0;return r})}
+function ownAcct(){try{return isO()&&!ME.uid&&String(AU.em||"").toLowerCase()==OWN}catch(x){return false}}
+function stN(){return ownAcct()?Object.keys(STF.req).length:0}
+window.stN=stN;
+/* ---- schermate ---- */
+window.stRegH=function(){var f=function(k,l,t,a){return'<label>'+l+'</label><input type="'+t+'" '+(a||"")+' value="'+e(SF[k])+'" oninput="SF.'+k+'=this.value">'};
+ return'<div class="vi"><h1>Registrati</h1><p>Per lavorare nell’app di '+e(C.shop)+'. Il titolare riceverà la richiesta e dovrà autorizzarti.</p><div class="gf">'+f("n","Nome *","text",'autocomplete="given-name"')+f("e","Email *","email",'autocomplete="username" autocapitalize="none"')+f("p","Password *","password",'autocomplete="new-password"')+f("p2","Ripeti la password *","password",'autocomplete="new-password"')+(GE?'<div class="ge">'+GE+'</div>':'')+'</div><button class="go" onclick="stReg()">'+(SF.busy?"Invio in corso…":"Invia richiesta")+'</button><button class="gl" onclick="GM=\'own\';GE=\'\';gate()">Torna all’accesso</button></div>'};
+window.stWaitH=function(){var s=ld("staff")||{};
+ return'<div class="vi"><h1>Richiesta inviata ✓</h1><p>Ciao '+e(s.n||"")+', il titolare è stato avvisato. Potrai usare l’app appena ti avrà autorizzato.</p>'+(SF.info?'<div class="gf"><div class="ge" style="color:inherit">'+SF.info+'</div></div>':'')+(GE?'<div class="gf"><div class="ge">'+GE+'</div></div>':'')+'<button class="go" onclick="stCheck()">Controlla ora</button><button class="gl" onclick="stExit()">Esci</button></div>'};
+/* ---- collaboratore: registrazione e attesa ---- */
+function stEnter(nm,uid){STW=0;SF.info="";clearInterval(stWatch.t);ME={role:"owner",n:nm,uid:uid};sm();GE="";GM="own";try{syncPull()}catch(x){}R()}
+function stSend(uid,n,em){return stPut("/staffreq/"+uid,"PUT",{n:n,em:String(em).toLowerCase(),t:{".sv":"timestamp"}}).then(function(){SF.busy=0;SF.p=SF.p2="";GE="";SF.info="";GM="swait";gate();stWatch()}).catch(function(){SF.busy=0;STW=0;GM="own";AF.e=em;GE="Account creato, ma la richiesta non è partita. Premi Entra per riprovare.";gate()})}
+window.stReg=function(){if(SF.busy)return;var n=SF.n.trim(),em=SF.e.trim(),p=SF.p;
+ GE=n.length<2?"Il nome è obbligatorio.":!/^\S+@\S+\.\S+$/.test(em)?"L’email non sembra corretta.":p.length<6?"La password deve avere almeno 6 caratteri.":p!=SF.p2?"Le due password non coincidono.":"";
+ if(GE)return gate();
+ SF.busy=1;gate();
+ fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+AK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,password:p,returnSecureToken:true})}).then(function(r){return r.json().then(function(j){return[r.ok,j]})}).then(function(z){
+  if(!z[0]){SF.busy=0;var m=(z[1].error&&z[1].error.message)||"";GE=/EMAIL_EXISTS/.test(m)?"Questa email è già registrata: torna indietro e usa Entra.":/WEAK/.test(m)?"Password troppo corta: almeno 6 caratteri.":/INVALID_EMAIL/.test(m)?"L’email non sembra corretta.":/OPERATION_NOT_ALLOWED/.test(m)?"La registrazione non è attiva.":/TOO_MANY/.test(m)?"Troppi tentativi: riprova più tardi.":"Registrazione non riuscita ("+m+").";return gate()}
+  var j=z[1];AU.tok=j.idToken;AU.ref=j.refreshToken;AU.exp=Date.now()+(+j.expiresIn||3600)*1000;AU.em=em;asave();
+  sset("staff",JSON.stringify({uid:j.localId,n:n,em:em}));STW=1;return stSend(j.localId,n,em)}).catch(function(){SF.busy=0;GE="Nessuna connessione: riprova.";gate()})};
+window.stLogin=function(uid,em){STW=1;var s=ld("staff"),nm=(s&&s.uid==uid&&s.n)||em.split("@")[0];sset("staff",JSON.stringify({uid:uid,n:nm,em:em}));
+ return stGet("/staff/"+uid).then(function(v){if(v)return stEnter(v.n||nm,uid);
+  return stGet("/staffreq/"+uid).then(function(r){if(r){GM="swait";gate();stWatch();return}return stSend(uid,nm,em)})}).catch(function(){STW=0;GM="own";AF.e=em;GE="Nessuna connessione: riprova.";gate()})};
+function stWatch(){clearInterval(stWatch.t);stWatch.t=setInterval(function(){if(!STW||GM!="swait"){clearInterval(stWatch.t);return}window.stCheck(1)},4000)}
+window.stCheck=function(quiet){var s=ld("staff")||{},uid=s.uid;if(!uid)return;
+ stGet("/staff/"+uid).then(function(v){if(v)return stEnter(v.n||s.n,uid);
+  return stGet("/staffreq/"+uid).then(function(r){if(r){if(!quiet){SF.info="Il titolare non ha ancora risposto.";GE="";gate()}return}
+   STW=0;sset("staff","");AU.tok="";AU.ref="";AU.exp=0;asave();GM="own";GE="La richiesta non è stata accettata.";SF.info="";gate()})}).catch(function(){if(!quiet){GE="Nessuna connessione: riprova.";gate()}})};
+window.stExit=function(){STW=0;SF.info="";alogout()};
+var _alo=alogout;alogout=function(){try{sset("staff","");STW=0}catch(x){}return _alo.apply(this,arguments)};
+/* se l'app si riapre mentre aspetta */
+try{if(MODE=="owner"&&!ME&&ahas()){var s0=ld("staff");if(s0&&s0.uid){STW=1;GM="swait";gate();stWatch()}}}catch(x){}
+/* collaboratore dentro: se il titolare gli toglie l'accesso, esce */
+setInterval(function(){try{if(!(isO()&&ME.uid)||D.hidden)return;stGet("/staff/"+ME.uid).then(function(v){if(v===null){alogout();GE="Il titolare ti ha tolto l’accesso.";gate()}}).catch(function(){})}catch(x){}},30000);
+/* ---- titolare: elenco e autorizzazioni ---- */
+function stPoll(){if(!ownAcct()||D.hidden)return;
+ Promise.all([stGet("/staffreq"),stGet("/staff")]).then(function(z){var rq=z[0]||{},ok=z[1]||{},nw=Object.keys(rq).filter(function(u){return!STF.seen[u]});STF.req=rq;STF.ok=ok;
+  if(STF.first){STF.first=0;Object.keys(rq).forEach(function(u){STF.seen[u]=1})}
+  else if(nw.length){nw.forEach(function(u){STF.seen[u]=1});try{T("Nuovo collaboratore da autorizzare: "+((rq[nw[0]]||{}).n||""),1)}catch(x){}}
+  var sg=JSON.stringify([rq,ok]);if(sg!=STF.sig){STF.sig=sg;try{R()}catch(x){}}}).catch(function(){})}
+setInterval(stPoll,10000);setTimeout(stPoll,2500);
+window.stPollNow=stPoll;
+function stfDraw(){var o=D.getElementById("stfb");
+ var rq=Object.keys(STF.req),ok=Object.keys(STF.ok),show=false;try{show=tab=="clients"&&ownAcct()&&(rq.length||ok.length)}catch(x){}
+ if(!show){if(o&&o.parentNode)o.parentNode.removeChild(o);return}
+ var pg=D.querySelector("#v .pg"),h2=pg&&pg.querySelector("h2");if(!pg||!h2)return;
+ if(!o){o=D.createElement("div");o.id="stfb";h2.parentNode.insertBefore(o,h2.nextSibling)}
+ var h="";
+ if(rq.length){h+='<h3 class="sh">Collaboratori da autorizzare ('+rq.length+')</h3>';rq.forEach(function(u){var r=STF.req[u]||{};h+='<div class="item"><span><b>'+e(r.n||"")+'</b><small>'+e(r.em||"")+'</small></span><span class="rw"><button class="sm ok" onclick="stOk(\''+e(u)+'\')">Autorizza</button><button class="sm rd" onclick="stNo(\''+e(u)+'\')">Rifiuta</button></span></div>'})}
+ if(ok.length){h+='<h3 class="sh">Collaboratori ('+ok.length+')</h3>';ok.forEach(function(u){var r=STF.ok[u]||{};h+='<div class="item"><span><b>'+e(r.n||"")+'</b><small>'+e(r.em||"")+'</small></span><button class="sm rd" onclick="stRm(\''+e(u)+'\',this)">Togli accesso</button></div>'})}
+ o.innerHTML=h}
+window.stOk=function(u){var r=STF.req[u]||{};stPut("/staff/"+u,"PUT",{n:r.n||"",em:r.em||"",t:Date.now()}).then(function(){return stPut("/staffreq/"+u,"DELETE")}).then(function(){T("Collaboratore autorizzato");stPoll()}).catch(function(){T("Non riesco ad autorizzare: riprova")})};
+window.stNo=function(u){stPut("/staffreq/"+u,"DELETE").then(function(){T("Richiesta rifiutata");stPoll()}).catch(function(){T("Non riesco: riprova")})};
+window.stRm=function(u,b){if(b.dataset.s!="1"){b.dataset.s="1";b.textContent="Sicuro? Tocca ancora";setTimeout(function(){if(b.isConnected){b.dataset.s="";b.textContent="Togli accesso"}},3500);return}
+ stPut("/staff/"+u,"DELETE").then(function(){T("Accesso tolto");stPoll()}).catch(function(){T("Non riesco: riprova")})};
+var _R9=R;R=function(){var r=_R9.apply(this,arguments);try{stfDraw()}catch(x){}return r};
+})();
+</script>
+<!--var BUILD="b2518";-->
 </body></html>
