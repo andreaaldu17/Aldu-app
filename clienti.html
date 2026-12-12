@@ -1159,7 +1159,7 @@ function ppTh(k){if(ppLock())return;PP.th=THEMES[k]?k:"";ppSave();applyTheme();R
 function ppAc(c){if(ppLock())return;PP.ac=c;ppSave();ppApply();R()}
 function ppTs(z){PP.ts=z;ppSave();ppApply();R()}
 function ppReset(){PP={th:"",ac:"",ts:1};ppSave();applyTheme();R()}
-function ppUI(){return'<h3 class="sh">Aspetto</h3><div class="sc"><span><b>Personalizza</b><small>Tema, colore dei tasti e dimensione del testo</small></span><button class="lk" onclick="go(\'pers\')">Apri</button></div>'}
+function ppUI(){return'<h3 class="sh">Aspetto</h3><div class="sc tp" onclick="go(\'pers\')"><span><b>Personalizza</b><small>Tema, colore dei tasti e dimensione del testo</small></span></div>'}
 function ppChk(c){return'<svg viewBox="0 0 24 24" style="fill:none;stroke:'+c+';stroke-width:3;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'}
 function ppOn(){return'<span style="margin-left:auto;display:grid">'+ppChk("#fff")+'</span>'}
 function PPV(){var lk=ppLock(),th=PP.th&&THEMES[PP.th]?PP.th:"",neu=!lk&&PPNEU[AT||"bianco"],dis=lk?' disabled style="opacity:.45"':'';
@@ -1696,7 +1696,7 @@ function R(){if(gate())return;if(!isO()&&/^(sfondi|shop|fixed|fform|clients|cedi
   
   +'<h3 class="sh">Ricevi notifiche per questi account</h3><div class="sc"><input class="acc" aria-label="Account" value="'+e(S.account)+'" oninput="C.set.account=this.value;sv2()">'+tg2("notif")+'</div>'
   +NTV()
-  +'<h3 class="sh">Storico</h3><div class="sc"><span><b>APPUNTAMENTI PASSATI</b><small>Rivedi i tuoi appuntamenti precedenti</small></span><button class="lk" onclick="go(\'past\')">Apri</button></div>'
+  +'<h3 class="sh">Storico</h3><div class="sc tp" onclick="go(\'past\')"><span><b>APPUNTAMENTI PASSATI</b><small>Rivedi i tuoi appuntamenti precedenti</small></span></div>'
   +'<div class="mu" style="margin:0 8px 8px;font-size:13px">Versione app: '+BUILD+'</div><h3 class="sh">Ricezione comunicazioni</h3><div class="sc"><span><b>Autorizzo</b><small>La ricezione di sconti, promozioni, buoni regalo e comunicazioni di marketing tramite whatsapp</small></span>'+tg2("mkt")+'</div><button class="sm" style="margin:18px 8px 0" onclick="ex()">'+(isO()?"Esci dall’area titolare":"Esci")+'</button></div>';
  }else if(tab=="past"){
   v='<div class="pg"><div class="bar"><button class="back" aria-label="Indietro" onclick="go(\'set\')"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>APPUNTAMENTI PASSATI</h2></div>'+pastH()+'</div>';
@@ -2085,7 +2085,7 @@ function auA(){var d=new Date(),d2=new Date(d.getTime()+6*864e5);C.au=C.au||[];C
 function auDef(){C.au=[{t:"halloween",a:"2026-10-24",b:"2026-10-31",r:1,on:1},{t:"natale",a:"2026-12-08",b:"2026-12-26",r:1,on:1},{t:"capodanno",a:"2026-12-27",b:"2027-01-01",r:1,on:1},{t:"befana",a:"2027-01-02",b:"2027-01-06",r:1,on:1},{t:"carnevale",a:"2027-02-04",b:"2027-02-09",r:0,on:1},{t:"sanvalentino",a:"2027-02-10",b:"2027-02-14",r:1,on:1},{t:"pasqua",a:"2027-03-22",b:"2027-03-29",r:0,on:1}];C.ao=1;sv2();applyTheme();R()}
 function fds(s){var p=String(s||"").split("-");return p.length==3?p[2]+"/"+p[1]+"/"+p[0]:""}
 function applyTheme(){var k=effTh();AT=k;try{document.body.setAttribute("data-th",k);document.body.setAttribute("data-tab",tab)}catch(x){}setLg();var t=THEMES[k]||THEMES.bianco,el=document.getElementById("thm");if(!el){el=document.createElement("style");el.id="thm";document.head.appendChild(el)}if(el.textContent!==t.c)el.textContent=t.c;try{if(window.XM){if(t.x)XM.start(t.x);else XM.stop()}}catch(x){}}
-function THS(){if(!isO())return"";var a=autoTh(),t=THEMES[effTh()];return'<h3 class="sh">Aspetto</h3><div class="sc"><span><b>Sfondi</b><small>'+(a?'Ora attivo: '+e(t.n)+' (automazione)':'Attuale: '+e((THEMES[C.theme]||THEMES.bianco).n))+'</small></span><button class="lk" onclick="go(\'sfondi\')">Apri</button></div>'}
+function THS(){if(!isO())return"";var a=autoTh(),t=THEMES[effTh()];return'<h3 class="sh">Aspetto</h3><div class="sc tp" onclick="go(\'sfondi\')"><span><b>Sfondi</b><small>'+(a?'Ora attivo: '+e(t.n)+' (automazione)':'Attuale: '+e((THEMES[C.theme]||THEMES.bianco).n))+'</small></span></div>'}
 function SFV(){var a=autoTh(),cur=THEMES[C.theme]?C.theme:"bianco";
  var h='<div class="pg"><div class="bar"><button class="back" aria-label="Indietro" onclick="go(\'set\')"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Sfondi</h2></div>';
  if(a)h+='<div class="sc"><span><b>Automazione in corso</b><small>Ora si vede «'+e(THEMES[a.t].n)+'» fino al '+fds(a.b)+'. Poi torna lo sfondo scelto qui sotto.</small></span></div>';
@@ -2117,7 +2117,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2536";
+var BUILD="b2538";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -3780,5 +3780,9 @@ input[type=date]{height:auto;min-height:43px;padding:11px 12px;font:600 16px Qui
 input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
 input[type=time]{text-align:left}
 </style>
-<!--var BUILD="b2536";-->
+<style id="tp131">
+.sc.tp{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sc.tp:active{opacity:.7}
+</style>
+<!--var BUILD="b2538";-->
 </body></html>
