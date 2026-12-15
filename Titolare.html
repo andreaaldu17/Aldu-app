@@ -2388,7 +2388,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2567";
+var BUILD="b2570";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -2623,18 +2623,21 @@ function dayUsed(ds,bid){var st=+C.step||20,u=0,w=pd(ds).getDay();
  (C.fixed||[]).forEach(function(y){if(y&&y.b==bid&&y.w.indexOf(w)>=0&&ds>=y.f&&(!y.u||ds<=y.u)&&fxr(y,ds))u+=Math.max(1,Math.ceil((sd(y.s,bid)||st)/st))});return u}
 function occ(ds,bids){var t=0,u=0;bids.forEach(function(b){var z=dayTot(ds,b);if(z){t+=z;u+=Math.min(z,dayUsed(ds,b))}});return{u:u,t:t}}
 var BT=0;
-function vbc(r){r=Math.max(0,Math.min(1,r/.75));return"hsl("+Math.round(r*140)+",85%,52%)"}
+function vbc(r){r=Math.max(0,Math.min(1,(r-.4)/.6));return"hsl("+Math.round(r*140)+",85%,52%)"}
 function vbs(f,c){f.style.background=c;f.style.boxShadow="0 0 8px "+c}
+function vbN(ds,bids){var n=0,w=pd(ds).getDay(),has=function(b){return bids.some(function(i){return i==b})};
+ B.forEach(function(x){if(x&&x.d==ds&&has(x.b))n++});
+ (C.fixed||[]).forEach(function(y){if(y&&has(y.b)&&y.w.indexOf(w)>=0&&ds>=y.f&&(!y.u||ds<=y.u)&&fxr(y,ds))n++});return n}
 function barAt(host,ds,bids,i,grow,cls){
  if(!host||host.querySelector(".vbt"))return;
  var a=occ(ds,bids);if(!a.t)return;
  var r=a.u/a.t,tr=D.createElement("i"),f=D.createElement("i"),old=VS.bar[ds+"|"+bids.join()],w=Math.round(r*100),cc=vbc(r);
- tr.className="vbt"+(cls?" "+cls:"")+(r>=1?" vb1":"");tr.setAttribute("aria-hidden","true");
+ tr.className="vbt vbq"+(cls?" "+cls:"")+(r>=1?" vb1":"");tr.setAttribute("aria-hidden","true");
  if(grow){tr.classList.add("vbg");tr.style.setProperty("--d",(Math.min(i,12)*.06)+"s");f.style.width=w+"%";vbs(f,cc)}
  else if(old&&old.u!=a.u&&!RM()){var ow=old.t?Math.round(old.u/old.t*100):w;f.style.width=ow+"%";vbs(f,vbc(old.t?old.u/old.t:r));if(a.u>old.u)tr.classList.add("vbx");
   (function(f,w,cc){requestAnimationFrame(function(){requestAnimationFrame(function(){f.style.width=w+"%";vbs(f,cc)})})})(f,w,cc)}
  else{f.style.width=w+"%";vbs(f,cc)}
- f.className="vbf";tr.appendChild(f);host.appendChild(tr);VS.bar[ds+"|"+bids.join()]={u:a.u,t:a.t}}
+ f.className="vbf";tr.appendChild(f);var nb=D.createElement("i");nb.className="vbn"+(cls?" "+cls:"");nb.setAttribute("aria-hidden","true");nb.textContent=String(vbN(ds,bids));host.appendChild(nb);host.appendChild(tr);VS.bar[ds+"|"+bids.join()]={u:a.u,t:a.t}}
 function vbar(){
  var multi=C.barbers.length>1,all=C.barbers.map(function(b){return b.id});
  var grow=VS.bg&&!RM(),tk=++BT;VS.bg=false;
@@ -4386,5 +4389,15 @@ body[data-th="chiaro"] .go:not(:active){animation:none}
 body[data-th="chiaro"] .cs.g{--cc:#1f9d55}body[data-th="chiaro"] .cs.y{--cc:#c98a0a}body[data-th="chiaro"] .cs.r{--cc:#d6303b}body[data-th="chiaro"] .cs.v{--cc:#7a55e0}body[data-th="chiaro"] .cs.t{--cc:#1c1c1e}
 body[data-th="chiaro"] .cs .l{color:#6b665d}
 </style>
-<!--var BUILD="b2567";-->
+<style id="vn1css">
+/* b2570: il numero dei clienti del giorno, a sinistra della barretta */
+.vbn{position:absolute;z-index:1;display:block;font-style:normal;font:800 12px/12px Quicksand,Sora,Arial,sans-serif;color:inherit;text-align:right;pointer-events:none;font-variant-numeric:tabular-nums}
+.vbt.vbq{width:26px;margin-left:-4px}
+.days .day{padding-bottom:15px !important}
+.days .day .vbn{left:50%;margin-left:-23px;width:16px;bottom:4px}
+.vbt.vbk.vbq{left:34px;right:12px;width:auto;margin-left:0}
+.vbn.vbk{left:12px;width:18px;bottom:1px}
+.vbt.vbk.vbq{bottom:4px}
+</style>
+<!--var BUILD="b2570";-->
 </body></html>
