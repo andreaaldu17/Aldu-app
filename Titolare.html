@@ -2388,7 +2388,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2565";
+var BUILD="b2566";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -4084,6 +4084,36 @@ var _R9=R;R=function(){var r=_R9.apply(this,arguments);try{stfDraw()}catch(x){}r
 #bncs .bncx{flex:none;border:0 !important;cursor:pointer;font:700 12.5px Quicksand,sans-serif;padding:8px 4px;background:none !important;background-image:none !important;color:#8d877f !important;margin:0 !important;width:auto;box-shadow:none !important;text-transform:none !important;letter-spacing:0 !important}
 #bncs .bncf{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom,0px));margin:6px -16px 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(23,23,23,0),#171717 22%)}
 #bncs .bncc{display:block;width:100%;box-sizing:border-box;padding:13px 10px;border-radius:14px !important;background:#2c2c2e !important;background-image:none !important;color:#fff !important;border:1px solid rgba(255,255,255,.2) !important;font:700 15px Quicksand,sans-serif;cursor:pointer;margin:0;box-shadow:none !important;text-transform:none !important;letter-spacing:0 !important}
+#bncs{color-scheme:dark}
+#bncs .bnhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px}
+#bncs .bnhd h2{margin:0}
+#bncs .bnad{flex:none;border:0 !important;cursor:pointer;font:700 14px Quicksand,sans-serif;padding:9px 15px;border-radius:999px;background:#fff !important;background-image:none !important;color:#000 !important;margin:0 !important;width:auto;box-shadow:none !important;text-transform:none !important;letter-spacing:0 !important}
+#bncs .bnsgs{display:flex;gap:6px;padding:4px;border-radius:14px;background:#262628;margin:8px 0 2px}
+#bncs .bnsg{flex:1;border:0 !important;cursor:pointer;font:700 14px Quicksand,sans-serif;padding:10px 6px;border-radius:11px;background:transparent !important;background-image:none !important;color:#a9b4bf !important;margin:0 !important;box-shadow:none !important;text-transform:none !important;letter-spacing:0 !important;width:auto}
+#bncs .bnsg.on{background:#fff !important;color:#000 !important}
+#bncs .bnl{display:block;margin:15px 0 7px;color:#a9b4bf;font:700 13px Quicksand,sans-serif;text-transform:none;letter-spacing:0}
+#bncs .bni{display:block;width:100%;box-sizing:border-box;margin:0;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18) !important;background:#222224 !important;color:#fff !important;font:600 16px Quicksand,sans-serif;outline:none;-webkit-appearance:none;appearance:none;min-height:48px;box-shadow:none !important}
+#bncs .bni:focus{border-color:rgba(255,255,255,.55) !important}
+#bncs .bnrw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#bncs .bnch{border:1.5px solid rgba(255,255,255,.22) !important;cursor:pointer;font:700 14px Quicksand,sans-serif;padding:10px 15px;border-radius:999px;background:transparent !important;background-image:none !important;color:#fff !important;margin:0 !important;box-shadow:none !important;text-transform:none !important;letter-spacing:0 !important;width:auto}
+#bncs .bnch.on{background:#fff !important;color:#000 !important;border-color:#fff !important}
+#bncs .bncal{border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#1d1d1f;padding:10px 10px 8px}
+#bncs .bncmh{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
+#bncs .bncmh b{font:700 16px Quicksand,sans-serif;text-transform:capitalize}
+#bncs .bncn1{width:40px;height:34px;border:0 !important;border-radius:10px;background:#2c2c2e !important;background-image:none !important;color:#fff !important;font:700 20px/1 Arial,sans-serif;cursor:pointer;margin:0 !important;padding:0 !important;box-shadow:none !important}
+#bncs .bncn1:disabled{opacity:.25;cursor:default}
+#bncs .bncg7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#bncs .bnw{text-align:center;color:#8d877f;font:700 12px Quicksand,sans-serif;padding:4px 0}
+#bncs .bnd{height:38px;border:0 !important;border-radius:11px;background:transparent !important;background-image:none !important;color:#fff !important;font:700 15px Quicksand,sans-serif;cursor:pointer;margin:0 !important;padding:0 !important;box-shadow:none !important;text-transform:none !important;letter-spacing:0 !important;width:auto}
+#bncs .bnd:disabled{color:#4a4a4c !important;cursor:default}
+#bncs .bnd.td{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4) !important}
+#bncs .bnd.on{background:#fff !important;color:#000 !important;box-shadow:none !important}
+#bncs .bnpk{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:8px 0 0 !important;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.14) !important;background:#222224 !important;background-image:none !important;color:#fff !important;text-align:left;cursor:pointer;box-shadow:none !important;text-transform:none !important;letter-spacing:0 !important}
+#bncs .bnpk.on{border-color:#25d366 !important;background:#10261a !important}
+#bncs .bntk{flex:none;color:#25d366;font:700 18px Arial,sans-serif}
+#bncs .bnok{display:block;width:100%;box-sizing:border-box;padding:14px 10px;border-radius:14px !important;border:0 !important;background:#25d366 !important;background-image:none !important;color:#04210f !important;font:700 16px Quicksand,sans-serif;cursor:pointer;margin:0 0 8px !important;box-shadow:none !important;text-transform:none !important;letter-spacing:0 !important}
+#bncs .bnok.off{opacity:.35;pointer-events:none}
+#bncs .bnno{margin:10px 0 0}
 </style>
 <script id="bnc126">
 /* b2526 Titolare: panchina */
@@ -4098,21 +4128,64 @@ var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18M3 9.5h1
 function dl(ds){var n=new Date(),t=iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1));return ds==tdy()?"Oggi":ds==t?"Domani":lab(ds)}
 function hm(ts){var d=new Date(ts);return("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
 function prune(){var t0=tdy(),a=C.bench||[],k=a.filter(function(x){return x&&x.d>=t0});if(k.length!=a.length){C.bench=k;try{sv2()}catch(x){}}return k}
-function list(){var o=[];prune().forEach(function(x){var c=cbyid(x.cid);if(c&&c.st=="ok")o.push({x:x,c:c})});o.sort(function(a,b){return a.x.d<b.x.d?-1:a.x.d>b.x.d?1:a.x.id-b.x.id});return o}
+function list(){var o=[];prune().forEach(function(x){if(x.cid==null&&x.nm){o.push({x:x,c:{id:null,n:x.nm,c:"",tel:x.tel||"",st:"ok",np:1}});return}var c=cbyid(x.cid);if(c&&c.st=="ok")o.push({x:x,c:c})});o.sort(function(a,b){return a.x.d<b.x.d?-1:a.x.d>b.x.d?1:a.x.id-b.x.id});return o}
 function sv(x){var s=(C.services||[]).filter(function(y){return y.n==x.s})[0],m=(C.barbers||[]).length>1&&x.b!=null?" · con "+bn(x.b):"";return(s?x.s+" · "+smt(s,x.b!=null?x.b:null):String(x.s||""))+m}
 function ph(t){var n=String(t||"").replace(/[^\d+]/g,"");return n.replace(/(?!^)\+/g,"")}
 var CALL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
-function html(){var L=list(),h='<div class="bncp"><div class="bncg"></div><h2>Panchina</h2>';
- if(!L.length)return h+'<p class="bncm">Nessuno in panchina. I clienti si propongono dall’app con il tasto “Proponiti tra un taglio e l’altro”.</p><div class="bncf"><button type="button" class="bncc" data-a="x">Chiudi</button></div></div>';
+function html(){if(BN&&BN.f)return form();var L=list(),h='<div class="bncp"><div class="bncg"></div><div class="bnhd"><h2>Panchina</h2><button type="button" class="bnad" data-a="ad">+ Aggiungi</button></div>';
+ if(!L.length)return h+'<p class="bncm">Nessuno in panchina. I clienti si propongono dall’app con il tasto “Proponiti tra un taglio e l’altro”. Puoi anche aggiungerli tu con “+ Aggiungi”.</p><div class="bncf"><button type="button" class="bncc" data-a="x">Chiudi</button></div></div>';
  h+='<p class="bncm">Clienti che aspettano un momento libero tra un taglio e l’altro. “Chiama” telefona subito. “Avvisa” manda un messaggio nell’app.</p>';
  var last=null;
  L.forEach(function(o){var d=dl(o.x.d);if(d!==last){if(last!==null)h+='</div>';h+='<h3>'+e(d)+'</h3><div>';last=d}
   var tl=ph(o.c.tel);
-  h+='<div class="bncr"><div class="bnct1"><span class="bnca">'+e(ini(o.c.n))+'</span><span class="bncq"><b>'+e((o.c.n+" "+o.c.c).trim())+'</b><small>'+e(sv(o.x))+(o.x.an?' · avvisato '+hm(o.x.an):'')+'</small></span></div><div class="bnck">'+(tl?'<a class="bncp2" href="tel:'+e(tl)+'">'+CALL+'Chiama</a>':'')+'<button type="button" class="bncv" data-a="av" data-i="'+o.x.id+'">Avvisa</button><button type="button" class="bncx" data-a="rm" data-i="'+o.x.id+'" aria-label="Togli dalla panchina">Togli</button></div></div>'});
+  h+='<div class="bncr"><div class="bnct1"><span class="bnca">'+e(ini(o.c.n))+'</span><span class="bncq"><b>'+e((o.c.n+" "+o.c.c).trim())+'</b><small>'+e((o.c.np?'Senza profilo'+(o.x.s?' · ':''):'')+sv(o.x))+(o.x.an?' · avvisato '+hm(o.x.an):'')+'</small></span></div><div class="bnck">'+(tl?'<a class="bncp2" href="tel:'+e(tl)+'">'+CALL+'Chiama</a>':'')+''+(o.c.np?'':'<button type="button" class="bncv" data-a="av" data-i="'+o.x.id+'">Avvisa</button>')+'<button type="button" class="bncx" data-a="rm" data-i="'+o.x.id+'" aria-label="Togli dalla panchina">Togli</button></div></div>'});
  return h+'</div><div class="bncf"><button type="button" class="bncc" data-a="x">Chiudi</button></div></div>'}
+function fNew(){return{m:"p",q:"",cid:null,n:"",c:"",tel:"",d:tdy(),s:0,b:((C.barbers||[])[0]||{}).id}}
+function fOpen(){if(!BN)return;BN.f=fNew();draw()}
+function fMatch(q){q=String(q||"").trim().toLowerCase();if(!q)return[];return(C.clients||[]).filter(function(x){return x.st=="ok"&&((x.n+" "+x.c+" "+String(x.tel||"")).toLowerCase().indexOf(q)>=0)}).slice(0,5)}
+function fRes(f){var L=f.cid?[cbyid(f.cid)].filter(Boolean):fMatch(f.q),h="";
+ if(!L.length)return String(f.q||"").trim()?'<p class="bncm bnno">Nessun cliente trovato. Prova “Senza profilo”.</p>':"";
+ L.forEach(function(c){var on=f.cid==c.id;h+='<button type="button" class="bnpk'+(on?' on':'')+'" data-a="fpick" data-i="'+e(c.id)+'"><span class="bnca">'+e(ini(c.n))+'</span><span class="bncq"><b>'+e((c.n+" "+c.c).trim())+'</b><small>'+e(c.tel||"")+'</small></span>'+(on?'<span class="bntk">✓</span>':'')+'</button>'});return h}
+function fOk(){var f=BN&&BN.f;if(!f)return false;if(f.d<tdy())return false;return f.m=="p"?!!f.cid:!!String(f.n||"").trim()}
+function fv(){var o=$("#bncs"),b=o?$(".bnok",o):null;if(b)b.classList.toggle("off",!fOk())}
+function cal(f){var t=tdy(),n=new Date(),tm=iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)),p=pd(f.d),y=f.my!=null?f.my:p.getFullYear(),m=f.mm!=null?f.mm:p.getMonth(),
+ off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),cy=n.getFullYear(),cm=n.getMonth(),
+ MN=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"],
+ pv=(y*12+m)>(cy*12+cm),nx=(y*12+m)<(cy*12+cm+12),
+ h='<div class="bncal"><div class="bncmh"><button type="button" class="bncn1" data-a="fmo" data-v="-1" aria-label="Mese prima"'+(pv?'':' disabled')+'>‹</button><b>'+MN[m]+(y!=cy?' '+y:'')+'</b><button type="button" class="bncn1" data-a="fmo" data-v="1" aria-label="Mese dopo"'+(nx?'':' disabled')+'>›</button></div><div class="bncg7">';
+ ["L","M","M","G","V","S","D"].forEach(function(x){h+='<span class="bnw">'+x+'</span>'});
+ for(var i=0;i<off;i++)h+='<span></span>';
+ for(var d=1;d<=dim;d++){var ds=iso(new Date(y,m,d)),pa=ds<t;h+='<button type="button" class="bnd'+(ds==f.d?' on':'')+(ds==t?' td':'')+'"'+(pa?' disabled':' data-a="fday" data-v="'+ds+'"')+'>'+d+'</button>'}
+ return h+'</div></div><p class="bncm bnno">'+e((f.d==t||f.d==tm?dl(f.d)+" · ":"")+labY(f.d))+'</p>'}
+function form(){var f=BN.f,t=tdy(),n=new Date(),tm=iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)),mb=(C.barbers||[]).length>1,
+ seg=function(m,l){return'<button type="button" class="bnsg'+(f.m==m?' on':'')+'" data-a="fmode" data-m="'+m+'">'+l+'</button>'},
+ ch=function(a,v,l,on){return'<button type="button" class="bnch'+(on?' on':'')+'" data-a="'+a+'" data-v="'+e(v)+'">'+e(l)+'</button>'},
+ inp=function(k,ph,ty){return'<input class="bni" data-f="'+k+'" placeholder="'+ph+'" autocomplete="off" autocorrect="off" spellcheck="false"'+(ty?' type="'+ty+'" inputmode="tel"':' type="text"')+' value="'+e(f[k]||"")+'">'},
+ h='<div class="bncp"><div class="bncg"></div><h2>Aggiungi in panchina</h2><div class="bnsgs">'+seg("p","Ha un profilo")+seg("n","Senza profilo")+'</div>';
+ if(f.m=="p")h+='<label class="bnl">Cliente</label>'+inp("q","Cerca nome o telefono")+'<div id="bnres">'+fRes(f)+'</div>';
+ else h+='<label class="bnl">Nome</label>'+inp("n","Nome")+'<label class="bnl">Cognome (facoltativo)</label>'+inp("c","Cognome")+'<label class="bnl">Telefono (facoltativo)</label>'+inp("tel","Telefono","tel")+'<p class="bncm bnno">Senza profilo non si può avvisare dall’app. Con il telefono puoi chiamarlo da qui.</p>';
+ h+='<label class="bnl">Giorno</label>'+cal(f);
+ h+='<label class="bnl">Cosa deve fare?</label><div class="bnrw">';(C.services||[]).forEach(function(x,i){h+=ch("fsv",i,x.n,f.s==i)});h+='</div>';
+ if(mb){h+='<label class="bnl">Barbiere</label><div class="bnrw">';C.barbers.forEach(function(x){h+=ch("fbr",x.id,x.name,f.b==x.id)});h+='</div>'}
+ return h+'<div class="bncf"><button type="button" class="bnok'+(fOk()?'':' off')+'" data-a="fok">Aggiungi in panchina</button><button type="button" class="bncc" data-a="fb">Annulla</button></div></div>'}
+function fAdd(){if(!BN||!BN.f||!fOk())return;var f=BN.f,sv0=(C.services||[])[f.s],b=f.b!=null?f.b:((C.barbers||[])[0]||{}).id,x={id:Date.now(),d:f.d,b:b,s:sv0?sv0.n:""};
+ if(f.m=="p"){x.cid=f.cid;C.bench=(C.bench||[]).filter(function(y){return!(y.cid==f.cid&&y.d==f.d&&y.b==b)})}
+ else{x.cid=null;x.nm=(String(f.n||"").trim()+" "+String(f.c||"").trim()).trim();var tl=String(f.tel||"").trim();if(tl)x.tel=tl}
+ C.bench=(C.bench||[]);C.bench.push(x);sv2();BN.f=null;draw();up();T("Aggiunto in panchina")}
 function draw(){var o=$("#bncs");if(!BN){if(o&&o.parentNode)o.parentNode.removeChild(o);return}
  if(!o){o=D.createElement("div");o.id="bncs";o.onclick=function(ev){if(ev.target==o){close();return}var b=ev.target.closest&&ev.target.closest("[data-a]");if(!b)return;var a=b.dataset.a;
-  if(a=="x")close();else if(a=="av")av(b.dataset.i);else if(a=="rm")rm(b.dataset.i)};D.body.appendChild(o)}
+  if(a=="x")close();else if(a=="av")av(b.dataset.i);else if(a=="rm")rm(b.dataset.i);
+  else if(a=="ad")fOpen();else if(a=="fb"){BN.f=null;draw()}
+  else if(a=="fmode"){BN.f.m=b.dataset.m;draw()}
+  else if(a=="fpick"){var c=cbyid(+b.dataset.i)||cbyid(b.dataset.i);if(c){BN.f.cid=c.id;BN.f.q=(c.n+" "+c.c).trim();draw()}}
+  else if(a=="fday"){BN.f.d=b.dataset.v;BN.f.my=null;BN.f.mm=null;draw()}
+  else if(a=="fmo"){var f0=BN.f,p0=pd(f0.d),y0=f0.my!=null?f0.my:p0.getFullYear(),m0=(f0.mm!=null?f0.mm:p0.getMonth())+(+b.dataset.v),z0=new Date(y0,m0,1);f0.my=z0.getFullYear();f0.mm=z0.getMonth();draw()}
+  else if(a=="fsv"){BN.f.s=+b.dataset.v;draw()}
+  else if(a=="fbr"){BN.f.b=+b.dataset.v;draw()}
+  else if(a=="fok")fAdd()};
+ o.oninput=function(ev){var t=ev.target,k=t&&t.dataset?t.dataset.f:"";if(!k||k=="d"||!BN||!BN.f)return;BN.f[k]=t.value;if(k=="q"){BN.f.cid=null;var r=$("#bnres",o);if(r)r.innerHTML=fRes(BN.f)}fv()};
+ o.onchange=function(ev){var t=ev.target;if(!t||!t.dataset||t.dataset.f!="d"||!BN||!BN.f)return;if(t.value&&t.value>=tdy()){BN.f.d=t.value;draw()}else{draw()}};
+ D.body.appendChild(o)}
  var p=$(".bncp",o),y=p?p.scrollTop:0;o.innerHTML=html();var q=$(".bncp",o);if(q&&y)q.scrollTop=y}
 function open_(){if(!isO())return;BN={};draw();up()}
 function close(){BN=null;draw();up();try{R()}catch(x){}}
@@ -4294,5 +4367,5 @@ body[data-th="chiaro"] .go:not(:active){animation:none}
 body[data-th="chiaro"] .cs.g{--cc:#1f9d55}body[data-th="chiaro"] .cs.y{--cc:#c98a0a}body[data-th="chiaro"] .cs.r{--cc:#d6303b}body[data-th="chiaro"] .cs.v{--cc:#7a55e0}body[data-th="chiaro"] .cs.t{--cc:#1c1c1e}
 body[data-th="chiaro"] .cs .l{color:#6b665d}
 </style>
-<!--var BUILD="b2565";-->
+<!--var BUILD="b2566";-->
 </body></html>
