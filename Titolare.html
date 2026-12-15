@@ -2386,7 +2386,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2562";
+var BUILD="b2564";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -2621,15 +2621,17 @@ function dayUsed(ds,bid){var st=+C.step||20,u=0,w=pd(ds).getDay();
  (C.fixed||[]).forEach(function(y){if(y&&y.b==bid&&y.w.indexOf(w)>=0&&ds>=y.f&&(!y.u||ds<=y.u)&&fxr(y,ds))u+=Math.max(1,Math.ceil((sd(y.s,bid)||st)/st))});return u}
 function occ(ds,bids){var t=0,u=0;bids.forEach(function(b){var z=dayTot(ds,b);if(z){t+=z;u+=Math.min(z,dayUsed(ds,b))}});return{u:u,t:t}}
 var BT=0;
+function vbc(r){r=Math.max(0,Math.min(1,r/.75));return"hsl("+Math.round(r*140)+",85%,52%)"}
+function vbs(f,c){f.style.background=c;f.style.boxShadow="0 0 8px "+c}
 function barAt(host,ds,bids,i,grow,cls){
  if(!host||host.querySelector(".vbt"))return;
  var a=occ(ds,bids);if(!a.t)return;
- var r=a.u/a.t,tr=D.createElement("i"),f=D.createElement("i"),old=VS.bar[ds+"|"+bids.join()],w=Math.round(r*100);
+ var r=a.u/a.t,tr=D.createElement("i"),f=D.createElement("i"),old=VS.bar[ds+"|"+bids.join()],w=Math.round(r*100),cc=vbc(r);
  tr.className="vbt"+(cls?" "+cls:"")+(r>=1?" vb1":"");tr.setAttribute("aria-hidden","true");
- if(grow){tr.classList.add("vbg");tr.style.setProperty("--d",(Math.min(i,12)*.06)+"s");f.style.width=w+"%"}
- else if(old&&old.u!=a.u&&!RM()){var ow=old.t?Math.round(old.u/old.t*100):w;f.style.width=ow+"%";if(a.u>old.u)tr.classList.add("vbx");
-  (function(f,w){requestAnimationFrame(function(){requestAnimationFrame(function(){f.style.width=w+"%"})})})(f,w)}
- else f.style.width=w+"%";
+ if(grow){tr.classList.add("vbg");tr.style.setProperty("--d",(Math.min(i,12)*.06)+"s");f.style.width=w+"%";vbs(f,cc)}
+ else if(old&&old.u!=a.u&&!RM()){var ow=old.t?Math.round(old.u/old.t*100):w;f.style.width=ow+"%";vbs(f,vbc(old.t?old.u/old.t:r));if(a.u>old.u)tr.classList.add("vbx");
+  (function(f,w,cc){requestAnimationFrame(function(){requestAnimationFrame(function(){f.style.width=w+"%";vbs(f,cc)})})})(f,w,cc)}
+ else{f.style.width=w+"%";vbs(f,cc)}
  f.className="vbf";tr.appendChild(f);host.appendChild(tr);VS.bar[ds+"|"+bids.join()]={u:a.u,t:a.t}}
 function vbar(){
  var multi=C.barbers.length>1,all=C.barbers.map(function(b){return b.id});
@@ -2645,7 +2647,7 @@ function vtip(){var ds=VS.tip;VS.tip=null;if(!ds)return;
  var c=$("#v>.days");if(!c)return;var btn=null;[].forEach.call(c.querySelectorAll(".day"),function(b){var m=/goD='(\d{4}-\d\d-\d\d)'/.exec(b.getAttribute("onclick")||"");if(m&&m[1]==ds)btn=b});if(!btn)return;
  var a=occ(ds,C.barbers.map(function(b){return b.id}));if(!a.t)return;
  if(!tipE){tipE=D.createElement("div");tipE.id="vbtip";tipE.setAttribute("aria-hidden","true");D.body.appendChild(tipE)}
- tipE.innerHTML="";var dt=D.createElement("i");dt.className="vbtd";var tx=D.createElement("span");tx.textContent=lab(ds)+" · "+L("bt").replace("{o}",a.u).replace("{t}",a.t);
+ tipE.innerHTML="";var dt=D.createElement("i");dt.className="vbtd";dt.style.background=vbc(a.u/a.t);var tx=D.createElement("span");tx.textContent=lab(ds)+" · "+L("bt").replace("{o}",a.u).replace("{t}",a.t);
  tipE.appendChild(dt);tipE.appendChild(tx);
  var r=btn.getBoundingClientRect(),w=tipE.offsetWidth,x=Math.max(10,Math.min(innerWidth-w-10,r.left+r.width/2-w/2));
  tipE.style.left=x+"px";tipE.style.top=(r.bottom+4)+"px";
@@ -4242,7 +4244,8 @@ body[data-th="bianco"] .pg .item,body[data-th="bianco"] .pg .dc,body[data-th="bi
 body[data-th="bianco"] .col .card,body[data-th="logo"] .col .card{border-color:rgba(255,255,255,.18) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 22px -6px var(--glB),0 12px 26px -8px rgba(0,0,0,.6)}
 .col .bkd{outline:1px solid rgba(255,255,255,.24);outline-offset:-1px}
 .nowl{box-shadow:0 0 8px #3b82f6,0 0 20px rgba(59,130,246,.7)}
-.col .card .vbt i,.col .card .vbt b,.col .card .vbt span{box-shadow:0 0 10px rgba(52,211,110,.8)}
+/* barretta: colore dal JS (rosso vuoto, verde pieno) */
+@media (prefers-reduced-motion:no-preference){.vbt .vbf{transition:width .5s cubic-bezier(.3,.8,.3,1),background-color .5s,box-shadow .5s}}
 .go,.q{box-shadow:0 0 28px rgba(255,255,255,.30),0 10px 22px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4)}
 
 /* ===== TASTI (b2562+) ===== */
@@ -4276,5 +4279,5 @@ body[data-th="chiaro"] .go,body[data-th="chiaro"] .cpr{box-shadow:0 10px 20px -8
 body[data-th="chiaro"] .go:not(:active){animation:none}
 @media (prefers-reduced-motion:reduce){.go:not(:active):not(:disabled){animation:none !important}}
 </style>
-<!--var BUILD="b2562";-->
+<!--var BUILD="b2564";-->
 </body></html>
