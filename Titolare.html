@@ -2386,7 +2386,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2560";
+var BUILD="b2562";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -4194,5 +4194,87 @@ sh.addEventListener("pointerup",end);sh.addEventListener("pointercancel",end);
 if(typeof R=="function"){var R0=R;R=function(){var r=R0.apply(this,arguments);if(LW&&(pk()!=LP||tb()!=LT))upNow();return r}}
 }catch(x){}})();
 </script>
-<!--var BUILD="b2560";-->
+<style id="glx">
+/* ===== GLOW UP (b2562+) ===== */
+body[data-th="bianco"],body[data-th="logo"],body[data-th="notte"]{--glA:rgba(229,84,92,.30);--glB:rgba(77,124,255,.28)}
+body[data-th="oro"]{--glA:rgba(216,179,106,.26);--glB:rgba(216,179,106,.10)}
+body[data-th="blu"]{--glA:rgba(59,143,214,.28);--glB:rgba(59,143,214,.10)}
+body[data-th="vetro"]{--glA:rgba(39,211,230,.22);--glB:rgba(255,255,255,.12)}
+body[data-th="chiaro"]{--glA:rgba(200,85,61,.14);--glB:rgba(200,85,61,.05)}
+/* striscia del palo: piccola luce sotto */
+/* barra in alto: luce rossa e blu dietro il titolo */
+header#hd .ic{border-radius:50%;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 6px 14px rgba(0,0,0,.30)}
+body:not([data-th="chiaro"]) header#hd .ic{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+header#hd .av{border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 10px 26px rgba(0,0,0,.45)}
+/* tocco: i tasti si schiacciano un po' */
+.ic,.sl,.q,.go,.sm,.lk,.bkd,.opt{transition:transform .12s ease,filter .15s ease,box-shadow .2s ease}
+.ic:active,.sl:active,.q:active,.go:active,.sm:active,.lk:active,.bkd:active,.opt:active{transform:scale(.97)}
+/* giorni */
+.col .card{border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 12px 26px -8px rgba(0,0,0,.55)}
+.col .sl,.col .bkd{border-radius:16px !important}
+body[data-th="bianco"] .col .card,body[data-th="logo"] .col .card{border:1px solid rgba(255,255,255,.11);background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)) #121215 !important}
+body[data-th="bianco"] .col .sl,body[data-th="logo"] .col .sl{border:1px solid rgba(255,255,255,.10) !important;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02)) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 12px -3px rgba(0,0,0,.5)}
+body[data-th="bianco"] .col .sl.on,body[data-th="logo"] .col .sl.on{background:linear-gradient(#fff,#dcdcdc) !important;color:#111 !important;border-color:#fff !important;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 28px rgba(255,255,255,.45)}
+.col .bkd{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 18px -6px rgba(0,0,0,.55)}
+.col .bkd.bkc{box-shadow:none}
+/* barra in basso: vetro */
+/* pulsanti, schede, campi */
+.go,.q{border-radius:16px;box-shadow:0 10px 22px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.item,.dc,.sc{border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px -8px rgba(0,0,0,.5)}
+body:not([data-th="chiaro"]) .item,body:not([data-th="chiaro"]) .dc,body:not([data-th="chiaro"]) .sc{border:1px solid rgba(255,255,255,.10)}
+.pg input,.pg select,.pg textarea{border-radius:14px;transition:border-color .15s,box-shadow .15s}
+.pg input:focus,.pg select:focus,.pg textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+body[data-th="chiaro"] .pg input:focus,body[data-th="chiaro"] .pg select:focus,body[data-th="chiaro"] .pg textarea:focus{box-shadow:0 0 0 3px rgba(200,85,61,.22)}
+/* titoli delle pagine interne */
+
+/* pagine interne: stessa luce della Home dietro il titolo */
+/* sfondo: piccola luce in alto */
+body[data-th="bianco"],body[data-th="notte"],body[data-th="oro"],body[data-th="blu"]{background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent 360px);background-repeat:no-repeat}
+/* titoli grandi con un filo di luce */
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+
+/* ===== GLOW UP v3 (piu' forte) ===== */
+body[data-th="bianco"],body[data-th="logo"],body[data-th="notte"]{--glA:rgba(255,255,255,.16);--glB:rgba(255,255,255,.12);--glC:rgba(255,255,255,0)}
+body[data-th="oro"]{--glA:rgba(255,255,255,.16);--glB:rgba(255,255,255,.12);--glC:rgba(255,255,255,0)}
+body[data-th="blu"]{--glA:rgba(255,255,255,.16);--glB:rgba(255,255,255,.12);--glC:rgba(255,255,255,0)}
+body[data-th="vetro"]{--glA:rgba(255,255,255,.16);--glB:rgba(255,255,255,.12);--glC:rgba(255,255,255,0)}
+body[data-th="bianco"] .pg .item,body[data-th="bianco"] .pg .dc,body[data-th="bianco"] .pg .sc,body[data-th="logo"] .pg .item,body[data-th="logo"] .pg .dc,body[data-th="logo"] .pg .sc{background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.04)) !important;border:1px solid rgba(255,255,255,.16) !important}
+body[data-th="bianco"] .col .card,body[data-th="logo"] .col .card{border-color:rgba(255,255,255,.18) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 22px -6px var(--glB),0 12px 26px -8px rgba(0,0,0,.6)}
+.col .bkd{outline:1px solid rgba(255,255,255,.24);outline-offset:-1px}
+.nowl{box-shadow:0 0 8px #3b82f6,0 0 20px rgba(59,130,246,.7)}
+.col .card .vbt i,.col .card .vbt b,.col .card .vbt span{box-shadow:0 0 10px rgba(52,211,110,.8)}
+.go,.q{box-shadow:0 0 28px rgba(255,255,255,.30),0 10px 22px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* ===== TASTI (b2562+) ===== */
+.go,.q,.sm,.cpr,.cce,.q1b,.agdir,.thb,.sv,.back,.rfb,.tgl,.lk{-webkit-tap-highlight-color:transparent;transition:transform .12s cubic-bezier(.3,.7,.4,1),box-shadow .18s ease,filter .15s ease}
+.go:active,.q:active,.sm:active,.cpr:active,.cce:active,.q1b:active,.agdir:active,.thb:active,.sv:active,.back:active,.rfb:active{transform:scale(.955) translateY(1px);filter:brightness(1.12)}
+/* tasto principale: bianco lucido, pillola, alone */
+.go{border-radius:18px !important;background-image:linear-gradient(180deg,rgba(255,255,255,.75) 0,rgba(255,255,255,0) 52%,rgba(0,0,0,.12) 100%) !important;letter-spacing:.8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(0,0,0,.14),0 0 0 1px rgba(255,255,255,.5),0 0 26px rgba(255,255,255,.34),0 12px 22px -10px rgba(0,0,0,.7)}
+.go:active{box-shadow:inset 0 2px 4px rgba(0,0,0,.25),0 0 0 1px rgba(255,255,255,.5),0 0 14px rgba(255,255,255,.2)}
+@keyframes btHalo{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(0,0,0,.14),0 0 0 1px rgba(255,255,255,.5),0 0 20px rgba(255,255,255,.26),0 12px 22px -10px rgba(0,0,0,.7)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(0,0,0,.14),0 0 0 1px rgba(255,255,255,.6),0 0 34px rgba(255,255,255,.46),0 12px 22px -10px rgba(0,0,0,.7)}}
+.go:not(:active):not(:disabled){animation:btHalo 3.4s ease-in-out infinite}
+/* Prenota verde: smeraldo con luce verde */
+.cpr{border-radius:16px !important;background-image:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 55%,rgba(0,0,0,.18)) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.40),0 0 0 1px rgba(80,210,130,.55),0 0 24px rgba(46,190,100,.42),0 10px 18px -10px rgba(0,0,0,.7)}
+/* tasti secondari: vetro */
+.sm,.cce,.thb{border-radius:15px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.12),0 6px 12px -6px rgba(0,0,0,.65)}
+.q1b,.agdir{border-radius:18px !important;background-color:rgba(255,255,255,.06) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 12px -6px rgba(0,0,0,.6)}
+/* tasti rossi: vetro rosso con luce */
+.sm.rd,.rd.sm{background-image:linear-gradient(180deg,rgba(255,110,120,.18),rgba(255,110,120,0)) !important;box-shadow:inset 0 1px 0 rgba(255,150,155,.28),inset 0 0 0 1px rgba(255,90,100,.50),0 0 18px -2px rgba(255,70,85,.45),0 6px 12px -6px rgba(0,0,0,.65)}
+.sm.exb{box-shadow:inset 0 0 0 1px rgba(255,90,100,.55),0 0 20px -4px rgba(255,70,85,.55)}
+/* tasto scelto: acceso */
+.sm.q1on,.thb.on,.sl.on{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 22px rgba(255,255,255,.45) !important}
+.sm.q1on{border-radius:15px !important}
+.thb.on{background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03)) !important}
+/* interruttori */
+.tgl.on{box-shadow:0 0 18px rgba(255,255,255,.42),inset 0 1px 0 rgba(255,255,255,.9)}
+/* tasti tondi in alto */
+.back,.rfb{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.12),0 8px 16px -8px rgba(0,0,0,.7)}
+.ic.n{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.14),0 8px 16px -8px rgba(0,0,0,.7)}
+/* caselle e servizi */
+.sv{border-radius:15px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.10)}
+body[data-th="chiaro"] .go,body[data-th="chiaro"] .cpr{box-shadow:0 10px 20px -8px rgba(60,30,20,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+body[data-th="chiaro"] .go:not(:active){animation:none}
+@media (prefers-reduced-motion:reduce){.go:not(:active):not(:disabled){animation:none !important}}
+</style>
+<!--var BUILD="b2562";-->
 </body></html>
