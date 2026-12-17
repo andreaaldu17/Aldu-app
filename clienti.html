@@ -2224,7 +2224,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2584";
+var BUILD="b2586";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -3999,41 +3999,93 @@ body[data-th="chiaro"] .go:not(:active){animation:none}
 #fps .fpv{flex:none;border:0;cursor:pointer;font:700 14px Quicksand,sans-serif;padding:10px 16px;border-radius:999px;background:#25d366;color:#04210f;margin:0;box-shadow:none;text-transform:none;letter-spacing:0;width:auto}
 #fps .fpf{margin:12px 0 0}
 #fps .fpx{display:block;width:100%;box-sizing:border-box;padding:13px 10px;border-radius:14px;background:#2c2c2e;color:#fff;border:1px solid rgba(255,255,255,.2);font:700 15px Quicksand,sans-serif;cursor:pointer;margin:0;box-shadow:none;text-transform:none;letter-spacing:0}
+#fps .fpwc{margin:12px 0 8px;padding:12px 12px 10px;border-radius:16px;background:#222224;border:1px solid rgba(255,255,255,.1)}
+#fps .fpwh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px}
+#fps .fpwh b{font:700 16px Quicksand,sans-serif}
+#fps .fpwh small{color:#a9b4bf;font:600 12.5px Quicksand,sans-serif}
+#fps .fpwg{display:flex;gap:8px}
+#fps .fpwb{flex:1 1 0;min-width:0;text-align:center}
+#fps .fpcap{margin:0 0 5px;color:#a9b4bf;font:600 13px Quicksand,sans-serif}
+#fps .fpsr{display:flex;align-items:center;justify-content:center;gap:2px}
+#fps .fptm{flex:1 1 auto;min-width:0;font:700 22px Quicksand,sans-serif;letter-spacing:-.4px}
+#fps .fpsb{flex:0 0 34px;width:34px;height:42px;padding:0;border-radius:12px;border:1.5px solid rgba(255,255,255,.28);background:transparent;color:#fff;font:700 22px/1 Quicksand,sans-serif;cursor:pointer;margin:0;box-shadow:none;text-transform:none;letter-spacing:0}
+#fps .fpsb:disabled{opacity:.3;cursor:default}
+#fps .fpsb:active{transform:scale(.95)}
+#fps .fpany{display:block;margin:8px auto 0;padding:6px 4px;border:0;background:none;color:#a9b4bf;font:600 13px Quicksand,sans-serif;text-decoration:underline;cursor:pointer;box-shadow:none;text-transform:none;letter-spacing:0;width:auto}
+@media (min-width:380px){#fps .fpsb{flex-basis:40px;width:40px}#fps .fptm{font-size:25px}}
 </style>
 <script id="fp1">
-/* b2569 Clienti: primo posto disponibile (mattina / sera / entrambi) */
+/* b2586 Clienti: primo posto disponibile (mattina / sera / entrambi) con orario preferito dalle ore alle ore per mattina e per sera */
 (function(){
 var D0=document,FP=null;
+var LG={it:0,en:1,es:2,fr:3,de:4,ur:5};
+var U={
+"pr":["Preferibilmente","Preferably","Preferiblemente","De préférence","Am liebsten","ترجیحاً"],
+"cf":["Dalle ore","From","Desde las","À partir de","Ab","وقت سے"],
+"cu":["Alle ore","Until","Hasta las","Jusqu’à","Bis","وقت تک"],
+"bef":["Prima","Earlier","Antes","Plus tôt","Früher","پہلے"],
+"aft":["Dopo","Later","Después","Plus tard","Später","بعد میں"],
+"any":["Qualsiasi orario","Any time","Cualquier hora","N’importe quelle heure","Jede Uhrzeit","کوئی بھی وقت"],
+"none":["Nessun posto libero tra le % e le % nei prossimi giorni.","No free spots between % and % in the coming days.","Ningún hueco libre entre las % y las % en los próximos días.","Aucune place libre entre % et % dans les prochains jours.","Kein freier Platz zwischen % und % in den nächsten Tagen.","آنے والے دنوں میں % اور % کے درمیان کوئی خالی جگہ نہیں۔"],
+"near":["Primo posto fuori dal tuo orario","First spot outside your times","Primer hueco fuera de tu horario","Première place hors de ton horaire","Erster Platz außerhalb deiner Zeit","آپ کے وقت سے باہر پہلی جگہ"]
+};
+function li(){var l="it";try{l=localStorage.getItem("lgx")||"it"}catch(x){}return LG[l]!=null?LG[l]:0}
+function tr(k,x,y){var a=U[k];a=a?(a[li()]||a[0]):k;if(x!=null)a=a.replace("%",x);if(y!=null)a=a.replace("%",y);return a}
 function $(s,r){return(r||D0).querySelector(s)}
 function cp(x){return x.charAt(0).toUpperCase()+x.slice(1)}
 function dlb(ds){var n=new Date(),t=iso(n),tm=iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1));return ds==t?'<span>Oggi</span> · ':ds==tm?'<span>Domani</span> · ':""}
 function blist(){return(C.barbers||[]).length>1?C.barbers.map(function(x){return x.id}):[sbid!=null?sbid:((C.barbers||[])[0]||{}).id]}
-function find(part){var L=blist();
+/* primo posto libero della mattina ("m") o della sera ("s"); a e b = orario preferito (null = nessun limite) */
+function find(part,a,b2){var L=blist();
  for(var i=0;i<D.length;i++){var d=D[i],ds=iso(d),best=null;
   if(blk(ds))continue;
   L.forEach(function(b){var h=bh(b,d.getDay(),ds);if(!h||!h.o)return;
    var bs=mn(h.bs),be=mn(h.be),cut=bs<be?bs:840,l=fr(ds,b);
-   for(var k=0;k<l.length;k++){if(taken(ds,b,l[k]))continue;var m=mn(l[k]);if(part=="m"?m<cut:m>=cut){if(!best||m<best.m)best={d:ds,t:l[k],b:b,m:m};break}}});
+   for(var k=0;k<l.length;k++){if(taken(ds,b,l[k]))continue;var m=mn(l[k]);
+    if(part=="m"?m<cut:m>=cut){if(a!=null&&m<a)continue;if((b2==null||m<=b2)&&(!best||m<best.m))best={d:ds,t:l[k],b:b,m:m};break}}});
   if(best)return best}
  return null}
+/* limiti dei selettori per mattina e sera: primo e ultimo orario libero nei giorni visibili, a gradini di 30 minuti */
+function bnd(){if(FP.B)return;var lo={m:1e9,s:1e9},hi={m:0,s:0},L=blist();
+ D.forEach(function(d){var ds=iso(d);if(blk(ds))return;
+  L.forEach(function(b){var h=bh(b,d.getDay(),ds);if(!h||!h.o)return;var bs=mn(h.bs),be=mn(h.be),cut=bs<be?bs:840;
+   fr(ds,b).forEach(function(t){var m=mn(t),p=m<cut?"m":"s";if(m<lo[p])lo[p]=m;if(m>hi[p])hi[p]=m})})});
+ var B={},dv={m:[540,780],s:[900,1140]};
+ ["m","s"].forEach(function(p){var a=lo[p]>hi[p]?dv[p][0]:Math.floor(lo[p]/30)*30,z=lo[p]>hi[p]?dv[p][1]:Math.ceil(hi[p]/30)*30;if(z<=a)z=a+30;B[p]=[a,z]});
+ FP.B=B;FP.W={};
+ ["m","s"].forEach(function(p){var a=rd("fp"+p+"f",B[p][0]),z=rd("fp"+p+"u",B[p][1]);a=cl(p,a);z=cl(p,z);if(z<a)z=a;FP.W[p]=[a,z]})}
+function cl(p,v){return Math.max(FP.B[p][0],Math.min(FP.B[p][1],v))}
+function rd(k,dv){var v=0;try{v=+localStorage.getItem(k)||0}catch(x){}return v>0?Math.round(v/30)*30:dv}
+function sv(p){try{if(full(p)){localStorage.removeItem("fp"+p+"f");localStorage.removeItem("fp"+p+"u")}else{localStorage.setItem("fp"+p+"f",String(FP.W[p][0]));localStorage.setItem("fp"+p+"u",String(FP.W[p][1]))}}catch(x){}}
+function full(p){return FP.W[p][0]==FP.B[p][0]&&FP.W[p][1]==FP.B[p][1]}
+function row(r,ttl,mb){return'<div class="fpr"><span class="fpq"><b>'+ttl+(mb?'<i class="fpbn"> · '+e(bn(r.b))+'</i>':'')+'</b><small>'+dlb(r.d)+e(cp(lab(r.d)))+'</small></span><span class="fpt">'+e(r.t)+'</span><button type="button" class="fpv" data-a="go" data-d="'+r.d+'" data-b="'+r.b+'" data-t="'+r.t+'">Scegli</button></div>'}
+function stp(p,w,lbl,val,d0,d1){return'<div class="fpwb"><p class="fpcap">'+e(lbl)+'</p><div class="fpsr"><button type="button" class="fpsb" data-a="tm" data-p="'+p+'" data-w="'+w+'" data-v="-1" aria-label="'+e(tr("bef"))+'"'+(d0?' disabled':'')+'>−</button><span class="fptm">'+fm(val)+'</span><button type="button" class="fpsb" data-a="tm" data-p="'+p+'" data-w="'+w+'" data-v="1" aria-label="'+e(tr("aft"))+'"'+(d1?' disabled':'')+'>+</button></div></div>'}
+function part(p,mb){var nm=p=="m"?"Mattina":"Sera",W=FP.W[p],B=FP.B[p],h="";
+ h+='<div class="fpwc"><div class="fpwh"><b>'+nm+'</b><small>'+e(tr("pr"))+'</small></div><div class="fpwg">'
+  +stp(p,"f",tr("cf"),W[0],W[0]<=B[0],W[0]>=B[1])+stp(p,"u",tr("cu"),W[1],W[1]<=B[0],W[1]>=B[1])+'</div>'
+  +(full(p)?'':'<button type="button" class="fpany" data-a="rs" data-p="'+p+'">'+e(tr("any"))+'</button>')+'</div>';
+ var r=find(p,W[0],W[1]);
+ if(r)return h+row(r,nm,mb);
+ h+='<div class="fpr"><span class="fpq"><small>'+e(tr("none",fm(W[0]),fm(W[1])))+'</small></span></div>';
+ var n=find(p,null,null);
+ return h+(n?row(n,e(tr("near")),mb):'')}
 function res(){var P=FP.k=="m"?["m"]:FP.k=="s"?["s"]:["m","s"],h="",mb=(C.barbers||[]).length>1;
- P.forEach(function(p){var r=find(p),nm=p=="m"?"Mattina":"Sera";
-  h+=r?'<div class="fpr"><span class="fpq"><b>'+nm+(mb?'<i class="fpbn"> · '+e(bn(r.b))+'</i>':'')+'</b><small>'+dlb(r.d)+e(cp(lab(r.d)))+'</small></span><span class="fpt">'+e(r.t)+'</span><button type="button" class="fpv" data-a="go" data-d="'+r.d+'" data-b="'+r.b+'" data-t="'+r.t+'">Scegli</button></div>'
-   :'<div class="fpr"><span class="fpq"><b>'+nm+'</b><small>Nessun posto libero nei prossimi giorni</small></span></div>'});
- return h}
-function html(){var sv=(typeof si!="undefined"&&C.services[si])?C.services[si]:null,mb=(C.barbers||[]).length>1,
- t=(mb?'<span>Tutti i barbieri</span>'+(sv?' · ':''):'')+(sv?e(sv.n):'');
+ P.forEach(function(p){h+=part(p,mb)});return h}
+function html(){var sv0=(typeof si!="undefined"&&C.services[si])?C.services[si]:null,mb=(C.barbers||[]).length>1,
+ t=(mb?'<span>Tutti i barbieri</span>'+(sv0?' · ':''):'')+(sv0?e(sv0.n):'');
  var h='<div class="fpp"><div class="fpg"></div><h2>Primo posto disponibile</h2>'+(t?'<p class="fpm">'+t+'</p>':'')+'<div class="fprw">'
  +[["m","Mattina"],["s","Sera"],["b","Entrambi"]].map(function(x){return'<button type="button" class="fpc'+(FP.k==x[0]?' on':'')+'" data-a="k" data-k="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>';
  if(FP.k)h+='<div class="fpres">'+res()+'</div>';
  return h+'<div class="fpf"><button type="button" class="fpx" data-a="x">Chiudi</button></div></div>'}
 function draw(){var o=$("#fps");if(!FP){if(o&&o.parentNode)o.parentNode.removeChild(o);return}
  if(!o){o=D0.createElement("div");o.id="fps";o.onclick=function(ev){if(ev.target==o){shut();return}var b=ev.target.closest&&ev.target.closest("[data-a]");if(!b||!FP)return;var a=b.dataset.a;
-  if(a=="x")shut();else if(a=="k"){FP.k=b.dataset.k;draw()}
+  if(a=="x")shut();else if(a=="k"){FP.k=b.dataset.k;bnd();draw()}
+  else if(a=="tm"){var p=b.dataset.p,v=30*(+b.dataset.v),W=FP.W[p];if(b.dataset.w=="f"){W[0]=cl(p,W[0]+v);if(W[1]<W[0])W[1]=W[0]}else{W[1]=cl(p,W[1]+v);if(W[1]<W[0])W[0]=W[1]}sv(p);draw()}
+  else if(a=="rs"){var q=b.dataset.p;FP.W[q]=[FP.B[q][0],FP.B[q][1]];sv(q);draw()}
   else if(a=="go"){var d=b.dataset.d,bb=+b.dataset.b,t=b.dataset.t;shut();if(window.nbX&&nbX())return;sbid=bb;goD=d;pick={b:bb,d:d,t:t};R()}};D0.body.appendChild(o)}
  var p=$(".fpp",o),y=p?p.scrollTop:0;o.innerHTML=html();var q=$(".fpp",o);if(q&&y)q.scrollTop=y}
 function shut(){FP=null;draw()}
-window.fpOpen=function(){if(isO())return;FP={k:null};draw()};
+window.fpOpen=function(){if(isO())return;FP={k:null,B:null,W:null};draw()};
 D0.addEventListener("keydown",function(ev){if(ev.key=="Escape"&&FP)shut()});
 })();
 </script>
@@ -4504,5 +4556,5 @@ window.dvSetUI=function(){try{if(MODE!="client"||own()||std())return"";var v=dvx
 .dvs img.dvi{display:block;width:100%;height:auto;border-radius:12px}
 .dvs img.dvic{width:60%;margin:0 auto}
 </style>
-<!--var BUILD="b2584";-->
+<!--var BUILD="b2586";-->
 </body></html>
