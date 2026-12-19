@@ -1880,16 +1880,16 @@ function fxl(){if(isO())return"";var me0=fn().trim().toLowerCase(),fo=[],nw=new 
 var DXc=null;
 function dfx(id,ds){var x=C.fixed.filter(function(y){return y.id==id})[0];if(!x||isO()||!fmine(x))return;var k=id+"|"+ds;if(DXc!=k){DXc=k;T("Tocca di nuovo per disdire");R();clearTimeout(dfx.h);dfx.h=setTimeout(function(){DXc=null;R()},4000);return}DXc=null;x.ex=x.ex||[];if(x.ex.indexOf(ds)<0)x.ex.push(ds);(x.exw=x.exw||{})[ds]=Date.now();if(ds==iso(new Date()))addO("Disdetta appuntamento fisso: "+x.c+" · "+lab(ds)+" alle "+x.t+" con "+bn(x.b));sv2();T("Appuntamento disdetto");R()}
 function hasFx(){var m=(fn()||"").trim().toLowerCase(),t0=iso(new Date());if(!m)return false;return(C.fixed||[]).some(function(x){return x&&fmine(x)&&(!x.u||x.u>=t0)})}
-function conf(){if(!isO()&&pick&&fr(pick.d,pick.b).indexOf(pick.t)<0){pick=null;T("Questo orario non basta per il servizio scelto: scegline un altro");R();return}var nsl=+C.set.nsm||0,cc=cl1(),mxa=+C.set.maxa||0;if(nbX()){pick=null;R();return}if(!isO()&&mxa>0&&cc&&!hasFx()){var na=B.filter(function(x){return x&&x.u==cc.id&&!x.anon&&!isStarted(x)}).length;if(na>=mxa){pick=null;T("Hai già "+na+(na==1?" prenotazione attiva":" prenotazioni attive")+": puoi averne al massimo "+mxa+" alla volta. Disdicine una o aspetta di averne fatta una.");R();return}}if(!isO()&&nsl>0&&cc&&nsc(cc.id)>=nsl){pick=null;T("Prenotazione non possibile: risulti non presentato "+nsc(cc.id)+" volte. Contatta il negozio.");R();return}if(pick&&(taken(pick.d,pick.b,pick.t)||ovl(pick.d,pick.b,pick.t,(C.services[si]||{}).n))){pick=null;T("Questo orario non è più disponibile");R();return}var cl=cl1(),pk=isO()?C.clients.filter(function(x){return x.id==pc})[0]:null;if(isO()&&!pk){T("Scegli prima il cliente dal tasto Cliente");return}last={id:Date.now(),c:pk?pk.n+" "+pk.c:fn(),s:C.services[si].n,b:pick.b,d:pick.d,t:pick.t,u:pk?pk.id:(cl?cl.id:null)};B.push(last);if(cl&&last.d==iso(new Date()))addO("Nuova prenotazione per oggi: "+last.c+" · "+last.s+" · "+lab(last.d)+" alle "+last.t+" con "+bn(last.b));pick=null;sv2();go("mine");calAsk(last)}
+function conf(){if(!isO()&&pick&&fr(pick.d,pick.b).indexOf(pick.t)<0){pick=null;T("Questo orario non basta per il servizio scelto: scegline un altro");R();return}var nsl=+C.set.nsm||0,cc=cl1(),mxa=+C.set.maxa||0;if(nbX()){pick=null;R();return}if(!isO()&&mxa>0&&cc&&!hasFx()){var na=B.filter(function(x){return x&&x.u==cc.id&&!x.anon&&!isStarted(x)}).length;if(na>=mxa){pick=null;T("Hai già "+na+(na==1?" prenotazione attiva":" prenotazioni attive")+": puoi averne al massimo "+mxa+" alla volta. Disdicine una o aspetta di averne fatta una.");R();return}}if(!isO()&&nsl>0&&cc&&nsc(cc.id)>=nsl){pick=null;T("Prenotazione non possibile: risulti non presentato "+nsc(cc.id)+" volte. Contatta il negozio.");R();return}if(pick&&(taken(pick.d,pick.b,pick.t)||ovl(pick.d,pick.b,pick.t,(C.services[si]||{}).n))){pick=null;T("Questo orario non è più disponibile");R();return}var cl=cl1(),pk=isO()?C.clients.filter(function(x){return x.id==pc})[0]:null;if(isO()&&!pk){T("Scegli prima il cliente dal tasto Cliente");return}last={id:Date.now(),c:pk?pk.n+" "+pk.c:(window.famName?famName():fn()),s:C.services[si].n,b:pick.b,d:pick.d,t:pick.t,u:pk?pk.id:(cl?cl.id:null)};if(!pk&&window.famId&&famId()!=null)last.fm=famId();B.push(last);if(cl&&last.d==iso(new Date()))addO("Nuova prenotazione per oggi: "+last.c+" · "+last.s+" · "+lab(last.d)+" alle "+last.t+" con "+bn(last.b));pick=null;sv2();go("mine");calAsk(last)}
 function cxTxt(m){return m>=60&&m%60==0?(m/60)+(m==60?" ora":" ore"):m+(m==1?" minuto":" minuti")}
 function del(id){var q=B.filter(function(x){return x.id==id})[0];if(q&&cl1()){if(q.u!=cl1().id)return;var lim=+C.set.cxm||0;if(lim>0){var dd=pd(q.d),m0=mn(q.t),at=new Date(dd.getFullYear(),dd.getMonth(),dd.getDate(),Math.floor(m0/60),m0%60).getTime();if(at-Date.now()<lim*60000){T("Non puoi più disdire: serve almeno "+cxTxt(lim)+" di anticipo. Contatta il negozio.");return}}if(q.d==iso(new Date()))addO("Disdetta: "+q.c+" · "+lab(q.d)+" alle "+q.t)}if(isO()&&q&&q.u)cliNote(q.u,"Il salone ha annullato la tua prenotazione di "+lab(q.d)+" alle "+q.t+".");B=B.filter(function(x){return x.id!=id});sv2();R();setTimeout(qpushO,400)}
 function nf(id){var x=B.filter(function(y){return y.id==id})[0];F=x?Object.assign({},x):{id:null,c:fn(),s:(C.services[0]||{n:""}).n,b:(C.barbers[0]||{id:0}).id,d:iso(new Date()),t:C.hours[1].s};F.err="";go("form")}
 function fs(){if(!F.c.trim()||!F.d||!F.t){F.err="Compila cliente, data e ora.";return R()}
- if(!isO()){var cl=cl1();if(cl){F.c=fn();F.u=cl.id}}else{var mk=C.clients.filter(function(x){return(x.n+" "+x.c).toLowerCase()==F.c.trim().toLowerCase()})[0];F.u=mk?mk.id:null}var od=F.id?(B.filter(function(y){return y.id==F.id})[0]||{}).d:null;
+ var _fo=F.id?B.filter(function(y){return y.id==F.id})[0]:null;if(!isO()){var cl=cl1();if(cl){if(_fo&&_fo.fm!=null){F.c=_fo.c;F.fm=_fo.fm}else if(!F.id&&window.famId&&famId()!=null){F.c=famName();F.fm=famId()}else{F.c=fn();delete F.fm}F.u=cl.id}}else{var mk=C.clients.filter(function(x){return(x.n+" "+x.c).toLowerCase()==F.c.trim().toLowerCase()})[0];if(_fo&&_fo.fm!=null&&String(_fo.c).toLowerCase()==F.c.trim().toLowerCase()){F.u=_fo.u;F.fm=_fo.fm}else{F.u=mk?mk.id:null;delete F.fm}}var od=F.id?(B.filter(function(y){return y.id==F.id})[0]||{}).d:null;
  if(!C.hours[pd(F.d).getDay()].o){F.err="Il salone è chiuso in quel giorno.";return R()}
  var bk=blk(F.d);if(bk){F.err="Il salone è chiuso quel giorno"+(bk.m?" ("+e(bk.m)+")":"")+".";return R()}
  var ob0=F.id?B.filter(function(y){return y.id==F.id})[0]:null;if(!ob0||ob0.d!=F.d||ob0.b!=F.b||ob0.t!=F.t||ob0.s!=F.s){var ov0=ovl(F.d,F.b,F.t,F.s,F.id);if(ov0){F.err=isO()?e(ovT(ov0,F.b)):"Questo orario è già occupato per "+e(bn(F.b))+".";return R()}}
- if(F.id){last={id:F.id,c:F.c,s:F.s,b:F.b,d:F.d,t:F.t,u:F.u||null};B=B.map(function(x){return x.id==F.id?last:x})}else{last={id:Date.now(),c:F.c,s:F.s,b:F.b,d:F.d,t:F.t,u:F.u||null};B.push(last);if(isO()&&last.u)cliNote(last.u,"Il salone ti ha prenotato: "+lab(last.d)+" alle "+last.t+" con "+bn(last.b)+".")}if(!isO()){var td=iso(new Date()),dt=F.c+" · "+F.s+" · "+lab(F.d)+" alle "+F.t+" con "+bn(F.b);if(F.d==td)addO((F.id?"Prenotazione modificata per oggi: ":"Nuova prenotazione per oggi: ")+dt);else if(od==td)addO("Disdetta (spostata ad altro giorno): "+dt)}sv2();go("mine");calAsk(last)}
+ if(F.id){last={id:F.id,c:F.c,s:F.s,b:F.b,d:F.d,t:F.t,u:F.u||null};if(F.fm!=null)last.fm=F.fm;B=B.map(function(x){return x.id==F.id?last:x})}else{last={id:Date.now(),c:F.c,s:F.s,b:F.b,d:F.d,t:F.t,u:F.u||null};if(F.fm!=null)last.fm=F.fm;B.push(last);if(isO()&&last.u)cliNote(last.u,"Il salone ti ha prenotato: "+lab(last.d)+" alle "+last.t+" con "+bn(last.b)+".")}if(!isO()){var td=iso(new Date()),dt=F.c+" · "+F.s+" · "+lab(F.d)+" alle "+F.t+" con "+bn(F.b);if(F.d==td)addO((F.id?"Prenotazione modificata per oggi: ":"Nuova prenotazione per oggi: ")+dt);else if(od==td)addO("Disdetta (spostata ad altro giorno): "+dt)}sv2();go("mine");calAsk(last)}
 function rb(i){var id=C.barbers[i].id;C.barbers.splice(i,1);B=B.filter(function(x){return x.b!=id});sv2();R()}
 function cp(){var a=C.hours[1];C.hours.forEach(function(h){h.s=a.s;h.e=a.e;h.bs=a.bs;h.be=a.be});sv2();R()}
 function nff(id){if(!isO())return;var x=C.fixed.filter(function(y){return y.id==id})[0];G=x?JSON.parse(JSON.stringify(x)):{id:null,c:"",s:(C.services[0]||{n:""}).n,b:(C.barbers[0]||{id:0}).id,w:[],t:"17:00",f:iso(new Date()),u:""};G.u=G.u||"";G.err="";go("fform")}
@@ -2088,7 +2088,7 @@ function ec(id){CE=JSON.parse(JSON.stringify(C.clients.filter(function(x){return
 function cs(){var t=CE.tel.replace(/[\s\-().]/g,"");CE.n=CE.n.trim();CE.c=CE.c.trim();
  CE.err=!CE.n?"Inserisci il nome.":!CE.c?"Inserisci il cognome.":!/^\+?\d{8,15}$/.test(t)?"Numero di telefono non valido.":(CE.em&&!/^\S+@\S+\.\S+$/.test(CE.em.trim()))?"L’email non sembra corretta.":C.clients.some(function(x){return x.id!=CE.id&&x.tel.replace(/[\s\-().]/g,"")==t})?"Questo numero è già usato da un altro cliente.":(function(){var o=cbyid(CE.id)||{};return(String(CE.pin||"")!==String(o.pin||"")&&!/^\d{6}$/.test(String(CE.pin||"")))?"Il PIN deve avere 6 cifre.":""})();
  if(CE.err)return R();delete CE.err;C.clients=C.clients.map(function(x){return x.id==CE.id?CE:x});
- B.forEach(function(x){if(x.u==CE.id)x.c=CE.n+" "+CE.c});sv2();go("clients");T("Cliente aggiornato")}
+ B.forEach(function(x){if(x.u==CE.id&&x.fm==null)x.c=CE.n+" "+CE.c});sv2();go("clients");T("Cliente aggiornato")}
 function lg(){if(LF.busy)return;var t=ntel(LF.tel);if(!/^\+?\d{8,15}$/.test(t)){GE="Telefono o PIN non corretti.";return gate()}
  var k=ckey(LF.tel,LF.pin);LF.busy=1;
  fetch(SY.url+"/u/"+k+"/cl.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){LF.busy=0;var c=null;if(m)Object.keys(m).forEach(function(i){if(m[i]&&m[i].id!=null)c=m[i]});
@@ -2224,7 +2224,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2599";
+var BUILD="b2602";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -3319,7 +3319,7 @@ function vkKey(x){return x.d+" "+x.t}
 function vkD(d){var n=new Date();if(d==td())return"Oggi";n.setDate(n.getDate()+1);if(d==iso(n))return"Domani";return lab(d)}
 function vkFind(){var out=[];try{if(isO()||!cl1())return out;var t=td(),L=myB().filter(function(x){return x&&!x.anon&&!x.ns&&x.d&&x.t&&x.d>=t&&!(typeof VP!="undefined"&&VP&&VP[x.id])});
  L.sort(function(a,b){return(a.d+a.t)<(b.d+b.t)?-1:1});
- for(var i=1;i<L.length;i++){var a=L[i-1],b=L[i],g=Math.round((pd(b.d)-pd(a.d))/864e5);if(g>=1&&g<=6&&b.ck!=vkKey(b))out.push({a:a,b:b})}}catch(x){}
+ var G={};L.forEach(function(x){var k=x.fm==null?"me":String(x.fm);(G[k]=G[k]||[]).push(x)});Object.keys(G).forEach(function(k){var M=G[k];for(var i=1;i<M.length;i++){var a=M[i-1],b=M[i],g=Math.round((pd(b.d)-pd(a.d))/864e5);if(g>=1&&g<=6&&b.ck!=vkKey(b))out.push({a:a,b:b})}})}catch(x){}
  return out}
 function vkSeen(){var o={};try{o=JSON.parse(localStorage.getItem("q1vks")||"{}")||{}}catch(x){}return o}
 function vkSave(o){var t=td(),n={};for(var k in o)if(o[k]==t)n[k]=t;try{localStorage.setItem("q1vks",JSON.stringify(n))}catch(x){}}
@@ -4764,5 +4764,112 @@ setTimeout(function(){try{put()}catch(x){}},0);
 #bncs .bncd .bnd{min-width:74px}
 #bncs .bncal{display:block;margin:2px 0 14px;padding:10px 4px;border:0;background:none;color:#ffd24d;font:700 15px Quicksand,sans-serif;text-decoration:underline;cursor:pointer}
 </style>
-<!--var BUILD="b2599";-->
+<style id="fa1css">
+/* b2602 Clienti: la mia famiglia (prenotare per i figli) */
+#fawho{display:flex;align-items:center;gap:8px;margin:0 0 10px;min-width:0}
+#fawho .fal{flex:none;font-size:15px;font-weight:700;opacity:.8}
+#fawho .fac{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0}
+#fawho .fac::-webkit-scrollbar{display:none}
+#fawho button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font:700 15px Quicksand,sans-serif;cursor:pointer;white-space:nowrap}
+#fawho button.on{background:#fff;color:#0b0b0c;border-color:#fff}
+#fawho button.fadd{min-width:38px;padding:0;border-style:dashed;font-size:20px;line-height:1}
+#fams .fac button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:700 16px Quicksand,sans-serif;cursor:pointer}
+.fmch{display:inline-block;margin:0 0 6px;padding:4px 10px;border-radius:999px;background:rgba(47,123,255,.22);color:#9cc0ff;font:700 13px Quicksand,sans-serif}
+#fams{position:fixed;inset:0;z-index:99985;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.62)}
+#fams .fap{width:100%;max-width:520px;max-height:88vh;overflow:auto;box-sizing:border-box;padding:12px 18px calc(18px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:#151413;border:1px solid #333;border-bottom:0;color:#fff;font-family:Quicksand,-apple-system,sans-serif}
+#fams .fag{width:40px;height:5px;margin:0 auto 12px;border-radius:3px;background:rgba(255,255,255,.3)}
+#fams h2{margin:0 0 4px;font-size:22px}
+#fams .fas{margin:0 0 14px;font-size:14px;opacity:.75;line-height:1.4}
+#fams .far{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:0 0 8px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid #333}
+#fams .far span{flex:1;min-width:0;font-weight:700;font-size:17px;overflow-wrap:anywhere}
+#fams .far button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #6b2a30;background:#2a1416;color:#ff8b92;font:700 14px Quicksand,sans-serif;cursor:pointer}
+#fams .far button.cf{background:#e5545c;color:#fff;border-color:#e5545c}
+#fams .fan{padding:6px 2px 12px;opacity:.7}
+#fams label{display:block;margin:12px 0 6px;font-size:14px;font-weight:700;opacity:.8}
+#fams input{display:block;width:100%;box-sizing:border-box;height:50px;padding:0 14px;border-radius:14px;border:1px solid #3a3a3a;background:#1d1c1b;color:#fff;font:600 17px Quicksand,sans-serif;outline:none}
+#fams input:focus{border-color:#fff}
+#fams .fae{margin:8px 2px 0;color:#ff8b92;font-weight:700;font-size:14px}
+#fams .fago{display:block;width:100%;min-height:54px;margin:16px 0 0;border:0;border-radius:999px;background:#fff;color:#0b0b0c;font:800 17px Quicksand,sans-serif;cursor:pointer}
+#fams .fax{display:block;width:100%;min-height:48px;margin:10px 0 0;border:1px solid #333;border-radius:14px;background:none;color:#fff;font:700 16px Quicksand,sans-serif;cursor:pointer}
+</style>
+<script id="fa1">
+/* b2602 Clienti: "La mia famiglia". Il cliente aggiunge i figli (solo nome e cognome) e prenota per loro col loro nome.
+   Le prenotazioni restano nel suo account (u = il genitore), con fm = id del familiare. */
+(function(){
+var D0=document,FAM=null,FE=null,RMK=null,LG={it:0,en:1,es:2,fr:3,de:4,ur:5};
+var U={
+fam:["La mia famiglia","My family","Mi familia","Ma famille","Meine Familie","میرا خاندان"],
+fsub:["Figli o familiari per cui prenoti tu","Children or family members you book for","Hijos o familiares para los que reservas","Enfants ou proches pour qui tu réserves","Kinder oder Angehörige, für die du buchst","بچے یا گھر والے جن کے لیے آپ بکنگ کرتے ہیں"],
+fhow:["Aggiungi i tuoi figli: potrai prenotare anche per loro, con il loro nome. Le prenotazioni restano nel tuo account e le gestisci tu.","Add your children: you can book for them too, with their name. The bookings stay in your account and you manage them.","Añade a tus hijos: podrás reservar también para ellos, con su nombre. Las reservas quedan en tu cuenta y las gestionas tú.","Ajoute tes enfants : tu pourras aussi réserver pour eux, à leur nom. Les réservations restent dans ton compte et c’est toi qui les gères.","Füge deine Kinder hinzu: Du kannst auch für sie buchen, mit ihrem Namen. Die Buchungen bleiben in deinem Konto und du verwaltest sie.","اپنے بچوں کو شامل کریں: آپ ان کے نام سے ان کے لیے بھی بکنگ کر سکیں گے۔ بکنگ آپ کے اکاؤنٹ میں رہتی ہے اور آپ ہی سنبھالتے ہیں۔"],
+none:["Non hai ancora aggiunto nessuno.","You haven’t added anyone yet.","Aún no has añadido a nadie.","Tu n’as encore ajouté personne.","Du hast noch niemanden hinzugefügt.","آپ نے ابھی کسی کو شامل نہیں کیا۔"],
+add:["Aggiungi un figlio o familiare","Add a child or family member","Añadir un hijo o familiar","Ajouter un enfant ou un proche","Kind oder Angehörigen hinzufügen","بچہ یا گھر والا شامل کریں"],
+nm:["Nome","First name","Nombre","Prénom","Vorname","نام"],
+cg:["Cognome","Last name","Apellido","Nom","Nachname","خاندانی نام"],
+sv:["Aggiungi","Add","Añadir","Ajouter","Hinzufügen","شامل کریں"],
+rm:["Togli","Remove","Quitar","Retirer","Entfernen","ہٹائیں"],
+rmc:["Sicuro?","Sure?","¿Seguro?","Sûr ?","Sicher?","پکا؟"],
+rmt:["Tocca di nuovo per togliere. Le sue prenotazioni restano.","Tap again to remove. Their bookings stay.","Toca otra vez para quitar. Sus reservas se quedan.","Touche encore pour retirer. Ses réservations restent.","Nochmal tippen zum Entfernen. Die Buchungen bleiben.","ہٹانے کے لیے دوبارہ چھوئیں۔ اس کی بکنگ باقی رہیں گی۔"],
+en:["Scrivi il nome.","Write the first name.","Escribe el nombre.","Écris le prénom.","Schreib den Vornamen.","نام لکھیں۔"],
+mx:["Puoi aggiungere al massimo 8 persone.","You can add up to 8 people.","Puedes añadir hasta 8 personas.","Tu peux ajouter jusqu’à 8 personnes.","Du kannst bis zu 8 Personen hinzufügen.","آپ زیادہ سے زیادہ 8 لوگ شامل کر سکتے ہیں۔"],
+ok:["Aggiunto","Added","Añadido","Ajouté","Hinzugefügt","شامل ہو گیا"],
+cl:["Chiudi","Close","Cerrar","Fermer","Schließen","بند کریں"],
+whos:["Per:","For:","Para:","Pour :","Für:","کے لیے:"],
+who:["Per chi è l’appuntamento?","Who is the appointment for?","¿Para quién es la cita?","Pour qui est le rendez-vous ?","Für wen ist der Termin?","ملاقات کس کے لیے ہے؟"],
+me:["Per me","For me","Para mí","Pour moi","Für mich","میرے لیے"],
+plus:["+ Aggiungi","+ Add","+ Añadir","+ Ajouter","+ Hinzufügen","+ شامل کریں"],
+per:["Per %","For %","Para %","Pour %","Für %","% کے لیے"]
+};
+function li(){var l="it";try{l=localStorage.getItem("lgx")||"it"}catch(x){}return LG[l]!=null?LG[l]:0}
+function tr(k){var a=U[k];a=a?(a[li()]||a[0]):k;for(var i=1;i<arguments.length;i++)a=a.replace("%",arguments[i]);return a}
+function $(s,r){return(r||D0).querySelector(s)}
+function me(){try{if(isO())return null;var c=cl1();return c&&c.st=="ok"?c:null}catch(x){return null}}
+function fl(){var c=me();return c&&Array.isArray(c.fam)?c.fam.filter(function(m){return m&&m.id!=null&&m.n}):[]}
+function mem(id){var r=null;fl().forEach(function(m){if(String(m.id)==String(id))r=m});return r}
+function full(m){return(String(m.n||"")+" "+String(m.c||"")).trim()}
+window.famName=function(){var m=FAM!=null?mem(FAM):null;return m?full(m):fn()};
+window.famId=function(){var m=FAM!=null?mem(FAM):null;return m?m.id:undefined};
+/* --- scelta "Per chi?" sopra la prenotazione --- */
+function who(){var o=$("#fawho");if(o&&o.parentNode)o.parentNode.removeChild(o);var c=me();if(!c)return;var L=fl();if(!L.length)return;
+ var btn=null;if(tab=="home")btn=$('#sh button.go[onclick="conf()"]')||$('button.go[onclick="wzConf()"]');
+ else if(tab=="form"&&typeof F!="undefined"&&F&&!F.id)btn=$('#v button.go[onclick="fs()"]');
+ if(!btn||!btn.parentNode)return;if(FAM!=null&&!mem(FAM))FAM=null;
+ var w=D0.createElement("div");w.id="fawho";
+ w.innerHTML='<span class="fal">'+e(tr("whos"))+'</span><div class="fac"><button type="button" data-f=""'+(FAM==null?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+e(tr("me"))+'</button>'+L.map(function(m){var on=String(FAM)==String(m.id);return'<button type="button" data-f="'+e(String(m.id))+'"'+(on?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+e(m.n)+'</button>'}).join("")+'<button type="button" class="fadd" data-f="+" aria-label="'+e(tr("add"))+'">+</button></div>';
+ w.onclick=function(ev){var b=ev.target.closest&&ev.target.closest("[data-f]");if(!b)return;ev.stopPropagation();var f=b.getAttribute("data-f");if(f=="+"){famOpen();return}FAM=f===""?null:f;R()};
+ btn.parentNode.insertBefore(w,btn)}
+function perBtn(){if(tab!="home"||FAM==null)return;var m=mem(FAM);if(!m)return;var b=$('#sh button.go[onclick="conf()"]');if(!b||$(".faper",b))return;var s=D0.createElement("span");s.className="faper";s.textContent=" · "+tr("per",m.n);b.appendChild(s)}
+/* --- voce nelle impostazioni --- */
+function setRow(){var a=$("#fasr");if(a&&a.parentNode)a.parentNode.removeChild(a);if(tab!="set"||!me())return;
+ var p=$('.sc.tp[onclick*="pers"]');if(!p)return;var r=D0.createElement("div");r.id="fasr";r.className="sc tp";r.onclick=function(){famOpen()};
+ var n=fl().length;r.innerHTML='<span><b>'+e(tr("fam"))+(n?' ('+n+')':'')+'</b><small>'+e(tr("fsub"))+'</small></span>';p.parentNode.insertBefore(r,p.nextSibling)}
+/* --- etichetta "Per Luca" sulle prenotazioni dei figli --- */
+if(typeof agCard=="function"){var _ag=agCard;agCard=function(x,f){var h=_ag.apply(this,arguments);try{if(x&&x.fm!=null&&h.indexOf('<div class="agrow">')>=0)h=h.replace('<div class="agrow">','<span class="fmch">'+e(tr("per",String(x.c||"").split(" ")[0]||x.c))+'</span><div class="agrow">')}catch(z){}return h}}
+/* --- finestra "La mia famiglia" --- */
+function shut(){var o=$("#fams");if(o&&o.parentNode)o.parentNode.removeChild(o);FE=null;RMK=null}
+function draw(){var o=$("#fams"),c=me();if(!c){shut();return}if(!o){o=D0.createElement("div");o.id="fams";D0.body.appendChild(o);
+  o.onclick=function(ev){if(ev.target===o){shut();return}var b=ev.target.closest&&ev.target.closest("[data-a]");if(!b)return;var a=b.dataset.a;
+   if(a=="x")shut();else if(a=="rm")rmM(b.dataset.i);else if(a=="sv")addM()};
+  o.addEventListener("input",function(ev){if(!FE)FE={n:"",c:""};if(ev.target.id=="fan")FE.n=ev.target.value;if(ev.target.id=="fac")FE.c=ev.target.value})}
+ if(!FE)FE={n:"",c:c.c||"",err:""};var L=fl();
+ o.innerHTML='<div class="fap" role="dialog" aria-modal="true"><div class="fag"></div><h2>'+e(tr("fam"))+'</h2><p class="fas">'+e(tr("fhow"))+'</p>'
+  +(L.length?L.map(function(m){var k=RMK==String(m.id);return'<div class="far"><span>'+e(full(m))+'</span><button type="button" data-a="rm" data-i="'+e(String(m.id))+'"'+(k?' class="cf"':'')+'>'+e(k?tr("rmc"):tr("rm"))+'</button></div>'}).join(""):'<div class="fan">'+e(tr("none"))+'</div>')
+  +(L.length<8?'<h2 style="font-size:18px;margin-top:18px">'+e(tr("add"))+'</h2><label for="fan">'+e(tr("nm"))+'</label><input id="fan" maxlength="30" autocomplete="off" autocapitalize="words" value="'+e(FE.n)+'"><label for="fac">'+e(tr("cg"))+'</label><input id="fac" maxlength="30" autocomplete="off" autocapitalize="words" value="'+e(FE.c)+'">'+(FE.err?'<div class="fae">'+e(FE.err)+'</div>':'')+'<button type="button" class="fago" data-a="sv">'+e(tr("sv"))+'</button>':'<div class="fan">'+e(tr("mx"))+'</div>')
+  +'<button type="button" class="fax" data-a="x">'+e(tr("cl"))+'</button></div>'}
+function addM(){var c=me();if(!c)return;var n=String(FE&&FE.n||"").trim().replace(/\s+/g," "),cg=String(FE&&FE.c||"").trim().replace(/\s+/g," ");
+ if(!n){FE.err=tr("en");draw();var i=$("#fan");if(i)i.focus();return}if(fl().length>=8){FE.err=tr("mx");draw();return}
+ c.fam=fl().concat([{id:Date.now(),n:n.slice(0,30),c:cg.slice(0,30)}]);sv2();FE={n:"",c:c.c||"",err:""};try{T(tr("ok"))}catch(x){}draw();try{R()}catch(x){}}
+function rmM(id){var c=me();if(!c)return;if(RMK!==String(id)){RMK=String(id);try{T(tr("rmt"))}catch(x){}draw();clearTimeout(rmM.h);rmM.h=setTimeout(function(){RMK=null;if($("#fams"))draw()},4000);return}
+ RMK=null;c.fam=fl().filter(function(m){return String(m.id)!=String(id)});if(String(FAM)==String(id))FAM=null;sv2();draw();try{R()}catch(x){}}
+window.famOpen=function(){if(!me())return;FE=null;RMK=null;draw();setTimeout(function(){var i=$("#fan");if(i&&!fl().length)try{i.focus()}catch(x){}},60)};
+D0.addEventListener("keydown",function(ev){if(ev.key=="Escape"&&$("#fams"))shut()});
+/* dopo una prenotazione si torna a "Per me" */
+if(typeof conf=="function"){var _cf=conf;conf=function(){var n0=B.length;var r=_cf.apply(this,arguments);try{if(B.length>n0){FAM=null}}catch(x){}return r}}
+if(typeof fs=="function"){var _fs=fs;fs=function(){var n0=B.length;var r=_fs.apply(this,arguments);try{if(B.length>n0){FAM=null}}catch(x){}return r}}
+var _Rfa=R;R=function(){var r=_Rfa.apply(this,arguments);try{who();setRow();perBtn()}catch(x){}return r};
+setTimeout(function(){try{who();setRow()}catch(x){}},0);
+/* il passo "Controlla e conferma" della prenotazione facile si disegna da solo: rimetto la scelta quando serve */
+var MQ=0;try{new MutationObserver(function(){if(MQ||$("#fawho")||!fl().length)return;MQ=1;setTimeout(function(){MQ=0;try{who();perBtn()}catch(x){}},30)}).observe(D0.body,{childList:true,subtree:true})}catch(x){}
+})();
+</script>
+<!--var BUILD="b2602";-->
 </body></html>
