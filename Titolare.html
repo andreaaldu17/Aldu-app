@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2596";
+var BUILD="b2600";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -4950,5 +4950,74 @@ setTimeout(function(){try{put()}catch(x){}},0);
 .qdays .qdc{position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:10px;background:#e5545c;color:#fff;font:700 12px/20px Quicksand,sans-serif;font-style:normal;text-align:center;border:2px solid #121212}
 .qdh small{font-size:14px;opacity:.7;font-weight:600}
 </style>
-<!--var BUILD="b2596";-->
+<style id="tb3css">
+/* b2600 Titolare: il fulmine sui buoni liberi dell'agenda non si vede piu: Offerta lampo e Chiusura lampo stanno nel fulmine in alto. b2598: panchina e lampo nella riga di "Vai al mese"; la lista d'attesa si apre dal tasto "in attesa" del giorno */
+#qwb,#bncb,#q1cb{display:none !important}
+#tb3{display:flex;align-items:center;gap:6px;margin-left:10px;flex:none}
+#tb3 button{position:relative;width:36px;height:36px;border-radius:50%;padding:0;margin:0;border:2px solid #ffd24d !important;background:linear-gradient(180deg,#2a2412,#120f06) !important;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tb3 button:active{transform:scale(.94)}
+#tb3 svg{width:19px;height:19px;fill:none;stroke:#ffd24d;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#tb3 .tbl svg{fill:#ffd24d;stroke-width:1.2}
+#v .vfl{display:none !important}
+#lzs{position:fixed;inset:0;z-index:99990;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.62)}
+#lzs .lzp{width:100%;max-width:520px;max-height:86vh;overflow:auto;box-sizing:border-box;padding:12px 18px calc(18px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:#151413;border:1px solid #333;border-bottom:0;color:#fff;font-family:Quicksand,-apple-system,sans-serif}
+#lzs .lzg{width:40px;height:5px;margin:0 auto 12px;border-radius:3px;background:rgba(255,255,255,.3)}
+#lzs h2{margin:0 0 4px;font-size:22px}
+#lzs h3{margin:16px 0 8px;font-size:16px;color:#ffd24d}
+#lzs .lzs{margin:0 0 8px;font-size:14px;opacity:.7}
+#lzs .lzr{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:0 0 8px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,196,64,.35)}
+#lzs .lzr span{flex:1;min-width:0;font-weight:700;font-size:16px}
+#lzs .lzr small{display:block;font-weight:600;font-size:13px;opacity:.7}
+#lzs .lzo{flex:none;min-height:42px;padding:0 16px;border:0;border-radius:999px;background:#ffc440;color:#3a2600;font:700 15px Quicksand,sans-serif;cursor:pointer}
+#lzs .lzo.sn{background:#35d07f;color:#04210f}
+#lzs .lzn{padding:12px 4px;opacity:.75;font-size:15px}
+#lzs .lzc{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 0;padding:14px;border-radius:16px;border:1px solid #6b2a30;background:#2a1416;color:#ff8b92;text-align:left;cursor:pointer;font-family:inherit}
+#lzs .lzc b{display:block;font-size:16px}
+#lzs .lzc small{display:block;font-size:13px;font-weight:600;opacity:.85}
+#lzs .lzx{display:block;width:100%;min-height:48px;margin:14px 0 0;border:1px solid #333;border-radius:14px;background:none;color:#fff;font:700 16px Quicksand,sans-serif;cursor:pointer}
+@media (max-width:389px){#tb3{gap:5px;margin-left:8px}#tb3 button{width:34px;height:34px}#tb3 svg{width:18px;height:18px}}
+#tb3 i{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;box-sizing:border-box;padding:0 4px;border-radius:9px;background:#e5545c;color:#fff;font:700 11px/14px Quicksand,sans-serif;font-style:normal;text-align:center;border:2px solid #121212}
+</style>
+<script id="tb3">
+/* b2598 Titolare: tasti Panchina e Chiusura lampo nella riga in alto (fanno le stesse cose dei tasti tondi di prima). Il tasto "in attesa" del giorno apre la Lista d'attesa a calendario su quel giorno. */
+(function(){
+var D=document;
+function $(s,r){return(r||D).querySelector(s)}
+var IC={q:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11M8 3v2.5c0 2.3 4 3.8 4 6.5s-4 4.2-4 6.5V21M16 3v2.5c0 2.3-4 3.8-4 6.5s4 4.2 4 6.5V21"/></svg>',
+ l:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></svg>'};
+function badge(id,cls){var p=$("#"+id);if(!p)return"";var b=$("."+cls,p);if(!b||b.style.display=="none")return"";return b.textContent||""}
+function put(){var on=false;try{on=isO()&&tab=="home"}catch(x){}var w=$("#tb3");
+ if(!on){if(w&&w.parentNode)w.parentNode.removeChild(w);return}
+ var sn=$("#v .sin");if(!sn||!sn.parentNode)return;
+ if(!w||w.parentNode!==sn.parentNode){if(w&&w.parentNode)w.parentNode.removeChild(w);w=D.createElement("div");w.id="tb3";
+  var bi=$("#bncb svg");
+  w.innerHTML='<button type="button" class="tbb" aria-label="Panchina">'+(bi?bi.outerHTML:'')+'<i></i></button><button type="button" class="tbl" aria-label="Chiusura lampo">'+IC.l+'</button>';
+  $(".tbb",w).onclick=function(){var b=$("#bncb");if(b)b.click()};
+  $(".tbl",w).innerHTML+='<i></i>';$(".tbl",w).onclick=function(){lzOpen()};
+  sn.parentNode.insertBefore(w,sn.nextSibling)}
+ var bb=$(".tbb",w);if(bb&&!$("svg",bb)){var bi2=$("#bncb svg");if(bi2)bb.insertAdjacentHTML("afterbegin",bi2.outerHTML)}
+ [["tbb","bncb","bncn"]].forEach(function(z){var b=$("."+z[0]+" i",w),t=badge(z[1],z[2]);b.textContent=t;b.style.display=t?"block":"none"});
+ var li=$(".tbl i",w),gn=gaps().filter(function(g){return!g.sn}).length;if(li){li.textContent=gn?String(gn):"";li.style.display=gn?"block":"none"}}
+function gaps(){return[].map.call(D.querySelectorAll("#v .vfl"),function(z){return{t:z.getAttribute("data-t"),z:z.getAttribute("data-z"),sn:z.classList.contains("vsn")}}).sort(function(a,b){return a.t<b.t?-1:1})}
+function lzShut(){var o=$("#lzs");if(o&&o.parentNode)o.parentNode.removeChild(o)}
+window.lzOpen=function(){lzShut();var G=gaps(),o=D.createElement("div");o.id="lzs";
+ var h='<div class="lzp" role="dialog" aria-modal="true"><div class="lzg"></div><h2>Lampo</h2><h3>Offerta lampo</h3><p class="lzs">Hai un buco libero oggi? Offrilo ai clienti.</p>';
+ if(!G.length)h+='<div class="lzn">Nessun buco libero oggi.</div>';
+ G.forEach(function(g,i){var m=mn(g.z)-mn(g.t);h+='<div class="lzr"><span>'+e(g.t)+' – '+e(g.z)+'<small>Libero oggi · '+m+' min</small></span><button type="button" class="lzo'+(g.sn?' sn':'')+'" data-g="'+i+'">'+(g.sn?'Inviata ✓':'Offri')+'</button></div>'});
+ h+='<h3>Chiusura lampo</h3><button type="button" class="lzc" data-a="cl"><span><b>Chiusura lampo</b><small>Avvisa tutte le prenotazioni di oggi e chiudi</small></span></button><button type="button" class="lzx" data-a="x">Annulla</button></div>';
+ o.innerHTML=h;o.onclick=function(ev){if(ev.target==o){lzShut();return}var b=ev.target.closest&&ev.target.closest("[data-g],[data-a]");if(!b)return;
+  if(b.dataset.g!=null){var g=G[+b.dataset.g];lzShut();if(g)try{vOf(g.t,g.z)}catch(x){}}
+  else if(b.dataset.a=="cl"){lzShut();var q=$("#q1cb");if(q)q.click();else try{clOpen(0)}catch(x){}}
+  else lzShut()};
+ D.body.appendChild(o)};
+D.addEventListener("keydown",function(ev){if(ev.key=="Escape"&&$("#lzs"))lzShut()});
+var QH=0;
+window.queShow=function(ds){try{QD=ds}catch(x){}QH=1;go("que")};
+function back(){try{if(tab=="que"&&QH){var bk=$(".pg .bar .back");if(bk)bk.setAttribute("onclick","go('home')")}else if(tab!="que")QH=0}catch(x){}}
+var _Rtb=R;R=function(){var r=_Rtb.apply(this,arguments);try{put();back()}catch(x){}return r};
+setInterval(function(){try{put()}catch(x){}},1500);
+setTimeout(function(){try{put()}catch(x){}},0);
+})();
+</script>
+<!--var BUILD="b2600";-->
 </body></html>
