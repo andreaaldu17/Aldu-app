@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2603";
+var BUILD="b2604";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -5065,5 +5065,22 @@ window.vApt=function(st,mode,f,txt){
  pillShow(false);var p=$("#vis");if(p){var r=bd.getBoundingClientRect();p.style.left=Math.round(r.left)+"px";p.style.top=Math.round(r.top)+"px"}};
 })();
 </script>
-<!--var BUILD="b2603";-->
+<style id="svi1css">
+/* b2604 Titolare: icona forbici / rasoio sugli appuntamenti dell'agenda */
+.bkd .bsv .svi{display:inline-block;width:14px;height:14px;margin:0 4px 0 0;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bkd .bsv .svi+.svi{margin-left:-1px}
+.bkd .bsv .svi .rzg{display:none}
+</style>
+<script id="svi1">
+/* b2604 Titolare: davanti al nome del servizio, forbici per i tagli e rasoio per la barba (tutti e due se c'e tutto) */
+(function(){
+var SC='<svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>';
+var RZ='<svg class="svi" viewBox="0 0 24 24" aria-hidden="true">'+'<g class="rzb"><g transform="translate(15.39 11.15) rotate(218)"><path d="M3.6 -2.0 H11.6 Q12.5 -2.0 12.5 -1.1 V1.1 Q12.5 2.0 11.6 2.0 H3.6 Z"/><path d="M0 0 H3.6"/></g></g><g transform="translate(1.09 0.65)"><path d="M12.7 11.3 A1.55 1.55 0 0 1 15.8 10.8 Q14.1 16.8 7.8 20.6 A1.95 1.95 0 0 1 4.3 19.0 Q10.2 15.2 12.7 11.3Z"/><path d="M15.8 11.7 Q16.2 13.4 18.6 13.6"/></g><circle cx="15.39" cy="11.15" r=".45" fill="currentColor"/><path class="rzg" d="M3.89 -0.74V5.06M0.99 2.16H6.79"/>'+'</svg>';
+function ic(n){n=String(n||"");var b=/barba|rasat|rasoi|baff/i.test(n),t=/tagli|capell|sfum|shampoo|colore|piega/i.test(n);if(!b&&!t)t=true;return(t?SC:"")+(b?RZ:"")}
+function put(){[].forEach.call(document.querySelectorAll("#v .bkd .bsv"),function(sp){if(sp.querySelector(".svi"))return;var n=(sp.textContent||"").trim();if(!n||n.charAt(0)=="\u26a0")return;sp.insertAdjacentHTML("afterbegin",ic(n))})}
+var _Rsv=R;R=function(){var r=_Rsv.apply(this,arguments);try{put()}catch(x){}return r};
+setTimeout(function(){try{put()}catch(x){}},0);
+})();
+</script>
+<!--var BUILD="b2604";-->
 </body></html>
