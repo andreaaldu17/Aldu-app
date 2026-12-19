@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2600";
+var BUILD="b2601";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -3004,19 +3004,19 @@ function buildPill(st,mode){
 function updPill(st,mode){var el=D.getElementById("vis");if(!el)return;
  el.className="vis vm-"+mode+(S2.pp?" vpp":"");
  var t=pillTxt(st,mode);el.querySelector(".vit").textContent=t[0];el.querySelector(".vim").textContent=t[1];
- setRing(el,frac(st,mode))}
+ setRing(el,frac(st,mode));try{if(window.vApt)vApt(st,mode,frac(st,mode),pillTxt(st,mode))}catch(x){}}
 
 /* ---------- aggiorna tutto (dopo ogni disegno dell'app e ogni secondo) ---------- */
 function refresh(full){
  var ok=isO()&&tab=="home"&&(typeof CFGOK=="undefined"||CFGOK)&&C.barbers&&C.barbers.length;
  var z=D.getElementById("vzp"),old=D.getElementById("vis");
- if(!ok){if(old&&old.parentNode)old.parentNode.removeChild(old);if(z)z.style.display="";closeCard(true);S2.known=null;return}
+ if(!ok){if(old&&old.parentNode)old.parentNode.removeChild(old);if(z)z.style.display="";closeCard(true);S2.known=null;try{if(window.vApt)vApt(null)}catch(x){}return}
  var st=state(),mode=modeOf(st);S2.st=st;
  /* fine di un appuntamento: si completa l'anello e sale la cassa */
  var cb=st.cur?st.cur.id:null;
  if(S2.lastB&&S2.lastB.id!==cb&&S2.lastB.z*60<=st.s&&st.s-S2.lastB.z*60<=20&&!(S2.hold&&S2.hold.b.id==S2.lastB.id)){endFx(S2.lastB,st);st=state();mode=modeOf(st);S2.st=st}
  S2.lastB=st.cur||null;
- if(!mode){if(old&&old.parentNode)old.parentNode.removeChild(old);if(z)z.style.display="";closeCard(true);gapMarks(st);newMarks();return}
+ if(!mode){if(old&&old.parentNode)old.parentNode.removeChild(old);if(z)z.style.display="";closeCard(true);gapMarks(st);newMarks();try{if(window.vApt)vApt(null)}catch(x){}return}
  var row=$("#v>.rw"),lb=row&&row.querySelector("label");
  if(!lb){return}
  if(!old||old.parentNode!==row||old.className.indexOf("vm-"+mode)<0||full){if(old&&old.parentNode)old.parentNode.removeChild(old);old=buildPill(st,mode);row.insertBefore(old,lb.nextSibling);
@@ -5019,5 +5019,51 @@ setInterval(function(){try{put()}catch(x){}},1500);
 setTimeout(function(){try{put()}catch(x){}},0);
 })();
 </script>
-<!--var BUILD="b2600";-->
+<style id="vap1css">
+/* b2601 Titolare: il timer sta sopra l'appuntamento e l'anello gira attorno all'appuntamento */
+#vis.vapon{position:fixed !important;opacity:0 !important;pointer-events:none !important;margin:0 !important}
+.vapr{position:absolute;left:-3px;top:-3px;pointer-events:none;overflow:visible;z-index:2}
+.vapr .vrr2,.vapr .vrb2{animation:vapg 2.2s linear infinite}
+@keyframes vapg{to{stroke-dashoffset:var(--pp)}}
+@media (prefers-reduced-motion:reduce){.vapr .vrr2,.vapr .vrb2{animation:none}}
+.vapb{position:absolute;top:-12px;right:-2px;left:auto !important;z-index:3;display:flex !important;flex-direction:row !important;align-items:center;gap:4px;height:22px;width:auto !important;padding:0 7px 0 6px;border-radius:11px;background:#0d0f14;border:1.5px solid rgba(255,255,255,.8);color:#fff;font:800 12.5px/1 Quicksand,-apple-system,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 4px 12px rgba(0,0,0,.5);cursor:pointer;white-space:nowrap}
+.vapb i{flex:none;display:block;width:8px;height:8px;border-radius:50%;background:#ff4d5a}
+.vapb.nx i{background:#2f7bff}
+.vapb b{font:inherit}
+</style>
+<script id="vap1">
+/* b2601 Titolare: timer sull'appuntamento in corso (o sul prossimo). Tocca il tempo per aprire la scheda di sempre. */
+(function(){
+var D=document,KEY="",NS="http://www.w3.org/2000/svg";
+function $(s,r){return(r||D).querySelector(s)}
+function clear(){[].forEach.call(D.querySelectorAll("#v .vapr,#v .vapb"),function(z){if(z.parentNode)z.parentNode.removeChild(z)});KEY=""}
+function pillShow(on){var p=$("#vis");if(!p)return;if(on)p.classList.remove("vapon");else p.classList.add("vapon")}
+function findBlk(ds,x){var col=$('#v .cols>.col[data-d="'+ds+'"]');if(!col)return null;var b=col.querySelector('.bkd[data-id="'+String(x.id).replace(/"/g,"")+'"]');
+ if(b)return b;var L=col.querySelectorAll(".bkd:not(.bkc)");for(var i=0;i<L.length;i++){if((L[i].innerText||"").trim().indexOf(x.t)==0)return L[i]}return null}
+function ring(w,h){var sw=3.5,W=w+6,H=h+6,r=Math.min(18,(H-sw)/2),x=sw/2,y=sw/2,rw=W-sw,rh=H-sw;
+ var per=2*(rw+rh-4*r)+2*Math.PI*r,seg=sw*4.2,id="vam"+Date.now();
+ var rect='x="'+x+'" y="'+y+'" width="'+rw.toFixed(1)+'" height="'+rh.toFixed(1)+'" rx="'+r.toFixed(1)+'" fill="none"';
+ return{per:per,h:'<svg class="vapr" xmlns="'+NS+'" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true" style="--pp:-'+(seg*4).toFixed(1)+'px;width:'+W+'px !important;height:'+H+'px !important;max-width:none !important;max-height:none !important"><defs><mask id="'+id+'"><rect class="vam" '+rect+' stroke="#fff" stroke-width="'+(sw+2)+'" pathLength="1000" stroke-dasharray="1000 1000" style="stroke-dashoffset:0"/></mask></defs>'
+  +'<rect '+rect+' stroke="rgba(255,255,255,.14)" stroke-width="'+sw+'"/><g mask="url(#'+id+')"><rect '+rect+' stroke="#f4f6fa" stroke-width="'+sw+'"/>'
+  +'<rect class="vrr2" '+rect+' stroke="#ff4d5a" stroke-width="'+sw+'" stroke-dasharray="'+seg.toFixed(1)+' '+(seg*3).toFixed(1)+'"/>'
+  +'<rect class="vrb2" '+rect+' stroke="#2f7bff" stroke-width="'+sw+'" stroke-dasharray="0 '+(seg*2).toFixed(1)+' '+seg.toFixed(1)+' '+seg.toFixed(1)+'"/></g></svg>'}}
+window.vApt=function(st,mode,f,txt){
+ if(!st||!(mode=="live"||mode=="next")){clear();pillShow(true);return}
+ var x=mode=="live"?st.cur:st.nx;if(!x){clear();pillShow(true);return}
+ var blk=findBlk(st.ds,x);if(!blk){clear();pillShow(true);return}
+ var w=blk.offsetWidth,h=blk.offsetHeight,k=mode+"|"+x.id+"|"+w+"x"+h;
+ var rg=$(".vapr",blk),bd=$(".vapb",blk);
+ if(k!==KEY||!rg||!bd){clear();if(getComputedStyle(blk).position=="static")blk.style.position="relative";blk.style.overflow="visible";
+  var R0=ring(w,h);blk.insertAdjacentHTML("beforeend",R0.h);rg=$(".vapr",blk);
+  bd=D.createElement("span");bd.className="vapb"+(mode=="next"?" nx":"");bd.setAttribute("role","button");bd.tabIndex=0;bd.setAttribute("aria-label",mode=="live"?"In poltrona: tempo che resta":"Prossimo appuntamento");
+  bd.onclick=function(ev){ev.stopPropagation();ev.preventDefault();try{vIsOpen()}catch(e2){}};
+  ["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","contextmenu"].forEach(function(t){bd.addEventListener(t,function(ev){ev.stopPropagation()})});
+  bd.onkeydown=function(ev){if(ev.key=="Enter"||ev.key==" "){ev.preventDefault();try{vIsOpen()}catch(e2){}}};
+  blk.appendChild(bd);KEY=k}
+ var m=rg.querySelector(".vam");if(m)m.style.strokeDashoffset=String(Math.round(1000*(1-Math.max(0,Math.min(1,f)))));
+ var tv=txt&&txt[1]?txt[1]:"";if(bd.getAttribute("data-v")!==tv){bd.innerHTML="<i></i><b></b>";bd.querySelector("b").textContent=tv;bd.setAttribute("data-v",tv)}
+ pillShow(false);var p=$("#vis");if(p){var r=bd.getBoundingClientRect();p.style.left=Math.round(r.left)+"px";p.style.top=Math.round(r.top)+"px"}};
+})();
+</script>
+<!--var BUILD="b2601";-->
 </body></html>
