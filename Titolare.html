@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2621";
+var BUILD="b2622";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -5098,6 +5098,7 @@ setTimeout(function(){try{put()}catch(x){}},0);
 #tgzv span{color:#fff;opacity:.7;font:600 15px Quicksand,sans-serif}
 #tgms{position:fixed;inset:0;z-index:99985;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.62);font-family:Quicksand,sans-serif}
 #tgms .tmp{width:100%;max-width:520px;max-height:90vh;overflow:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:12px 18px calc(18px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:#151413;border:1px solid rgba(255,255,255,.12);color:#fff}
+#tgms .tmx{position:sticky;top:0;float:right;z-index:3;width:44px;height:44px;margin:-2px -4px 0 8px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);background:#262422;color:#fff;font:400 28px/40px sans-serif;cursor:pointer;padding:0}
 #tgms .tmg{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 12px}
 #tgms h2{margin:0 0 6px;font:700 22px Quicksand,sans-serif}
 #tgms .tms{margin:0 0 14px;font:600 15px/1.4 Quicksand,sans-serif;opacity:.75}
@@ -5153,7 +5154,7 @@ function sub(c){var h=String(c.h||"").split("").map(function(x){return HN[x]}).f
 function draw(){var o=$("#tgms");if(!o){o=D0.createElement("div");o.id="tgms";D0.body.appendChild(o);
   o.onclick=function(ev){if(ev.target===o){shut();return}var b=ev.target.closest&&ev.target.closest("[data-a]");if(!b)return;act(b.dataset.a,b.dataset.v)};
   o.addEventListener("input",function(ev){if(V&&ev.target.id=="tgmn")V.n=ev.target.value})}
- var h='<div class="tmp" role="dialog" aria-modal="true"><div class="tmg"></div>';
+ var h='<div class="tmp" role="dialog" aria-modal="true"><button type="button" class="tmx" data-a="'+(V?'bk':'x')+'" aria-label="'+(V?'Annulla':'Chiudi')+'">×</button><div class="tmg"></div>';
  if(!V){var L=cuts();h+='<h2>Tagli consigliati</h2><p class="tms">Sono le foto che i clienti vedono nel tasto "Taglio", dopo la foto del viso. I tagli aggiunti da te escono per primi. Da '+MIN+' a '+MAX+' tagli.</p>'
    +L.map(function(c){var k=RMK==String(c.id);return'<div class="tmr"><img src="'+cimg(c)+'" alt=""><div class="tmt"><b>'+e(c.n)+'</b><small>'+e(sub(c))+'</small></div><button type="button" data-a="ed" data-v="'+e(String(c.id))+'">Modifica</button><button type="button" data-a="rm" data-v="'+e(String(c.id))+'"'+(k?' class="cf"':'')+'>'+(k?'Sicuro?':'Togli')+'</button></div>'}).join("")
    +'<button type="button" class="tmb" data-a="add"'+(L.length>=MAX?' disabled':'')+'>+ Aggiungi taglio</button>'
@@ -5358,5 +5359,20 @@ body:has(#shw) #v3tb{display:none !important}
 var _c=shClose;shClose=function(){var r=_c.apply(this,arguments);try{var tb=document.getElementById("v3tb");if(tb)tb.style.visibility=""}catch(x){}return r};
 document.addEventListener("keydown",function(ev){if(ev.key=="Escape"&&document.getElementById("shw"))shClose()})})();
 </script>
-<!--var BUILD="b2621";-->
+<style id="edg1css">
+/* b2622 Titolare: ogni finestra ha il suo Chiudi, niente tasti sotto l'orologio o sui bordi */
+#dxw{padding:0 16px calc(20px + env(safe-area-inset-bottom,0px)) !important}
+#dxw>div>div:first-child{position:sticky;top:0;z-index:5;margin:0 -16px 12px !important;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:rgba(6,6,6,.97);border-bottom:1px solid rgba(255,255,255,.1)}
+#dxw>div>div:first-child .sm{min-height:44px;padding:0 18px;font-size:16px}
+/* torneo: niente tasti sotto la barra di iPhone, X più grande */
+.v3full{padding-bottom:env(safe-area-inset-bottom,0px) !important}
+.v3x{width:44px !important;height:44px !important}
+/* foto ingrandite: X per chiudere, lontana dai bordi e dall'orologio */
+.zx{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:16px;z-index:2;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font:400 30px/44px sans-serif;cursor:pointer;padding:0}
+</style>
+<script id="edg1">
+(function(){function zxAdd(){["tgzv","pzzv"].forEach(function(id){var o=document.getElementById(id);if(o&&!o.querySelector(".zx")){var b=document.createElement("button");b.type="button";b.className="zx";b.setAttribute("aria-label","Chiudi");b.textContent="×";o.appendChild(b)}})}
+try{new MutationObserver(function(){zxAdd()}).observe(document.body,{childList:true})}catch(x){}})();
+</script>
+<!--var BUILD="b2622";-->
 </body></html>
