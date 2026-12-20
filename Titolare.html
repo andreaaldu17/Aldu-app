@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2616";
+var BUILD="b2618";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -3410,8 +3410,12 @@ function trFab(){var f=$("#v3tb"),on=typeof isO=="function"&&isO()&&tab=="home"&
   if(!RM())f.animate([{transform:"translateY(60px) scale(.2) rotate(-30deg)",opacity:0},{transform:"translateY(-10px) scale(1.14)",opacity:1,offset:.6},{transform:"none",opacity:1}],{duration:640,easing:"cubic-bezier(.3,.8,.3,1)"})}
  var sh=$(".sheet");f.style.bottom=(sh?Math.max(70,innerHeight-sh.getBoundingClientRect().top+12):100)+"px"}
 /* la bozza (t.ed) non va ai clienti */
-function trPub(){var t=C.trn,body=t&&t.ps&&!t.ed?JSON.stringify({n:t.name,m:2,ps:t.ps,w:t.w,v:Date.now()}):"null";
- try{agetTok().catch(function(){return""}).then(function(tk){return fetch(SY.url+"/pub/trn.json"+(tk?"?auth="+tk:""),{method:"PUT",body:body})}).catch(function(){})}catch(x){}}
+function trPub(n){n=+n||0;var t=C.trn,pz=t&&t.pz&&(t.pz.t||t.pz.img)?{t:t.pz.t||"",pv:t.pz.img?(t.pz.pv||1):0}:null,body=t&&t.ps&&!t.ed?JSON.stringify({n:t.name,m:2,ps:t.ps,w:t.w,pz:pz,v:Date.now()}):"null";
+ try{agetTok().catch(function(){return""}).then(function(tk){return fetch(SY.url+"/pub/trn.json"+(tk?"?auth="+tk:""),{method:"PUT",body:body})}).then(function(r){if(!r||!r.ok)throw 0}).catch(function(){if(n<3)setTimeout(function(){trPub(n+1)},4000*(n+1))})}catch(x){}}
+window.v3TrPub=trPub;
+/* b2617: se il torneo è in corso, lo rimando ai clienti quando apri l'app (se un invio era fallito, si sistema da solo) */
+function trRe2(){try{var t=C.trn;if(t&&t.ps&&!t.ed&&isO())trPub()}catch(x){}}
+setTimeout(trRe2,6000);document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(trRe2,1500)});
 /* riga "Torneo FIFA" nelle Impostazioni del titolare */
 function trSet(){if(typeof isO!="function"||!isO()||tab!="set"||$("#v3sr"))return;
  var row=$('.sc[onclick*="\'tor\'"]');if(!row)return;
@@ -3479,7 +3483,7 @@ function toSetup(init){var f=$("#v3f");if(!f)return;PLS=init?init.slice():[];var
  bd.innerHTML='<p class="v3sub">Scrivi i giocatori, anche un numero dispari. Fino a '+MAXP+'.</p><div class="v3ad"><input id="v3nm" type="text" placeholder="Nome del giocatore" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="v3add">Aggiungi</button></div><div class="v3sx" id="v3sx"></div><div class="v3pl3" id="v3pl3"></div><div class="v3cn" id="v3cn"></div><div class="v3bar2"><button type="button" class="v3go" id="v3mk">Sorteggio a caso</button><button type="button" class="v3go v3go2" id="v3mn">Scelgo io i posti</button></div>';
  var inp=$("#v3nm",bd);function go(){if(add(inp.value))inp.value=""}
  $("#v3add",bd).onclick=go;inp.onkeydown=function(ev){if(ev.key=="Enter")go()};
- $("#v3mk",bd).onclick=function(){if(PLS.length<2||PLS.length>MAXP)return;trNew(shuf(PLS));toView(false,true)};
+ $("#v3mk",bd).onclick=function(){if(PLS.length<2||PLS.length>MAXP)return;trNew(shuf(PLS));trPub();toView(false,true)};
  $("#v3mn",bd).onclick=function(){if(PLS.length<2||PLS.length>MAXP)return;trNew(PLS,true);toEdit(false)};
  paint()}
 
@@ -5275,5 +5279,71 @@ function mark(){[].forEach.call(D0.querySelectorAll("#v .bkr .bkrt"),function(h)
 var _R=R;R=function(){var r=_R.apply(this,arguments);try{mark()}catch(x){}return r};setTimeout(function(){try{mark()}catch(x){}},0);
 })();
 </script>
-<!--var BUILD="b2616";-->
+<style id="pz1css">
+/* b2618 Titolare: premio del torneo (foto o testo) */
+.pzc{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,rgba(255,176,32,.18),rgba(255,176,32,.06));border:1.5px solid rgba(255,176,32,.45);color:#fff;text-align:left;font-family:Quicksand,sans-serif}
+.pzc .pzi{flex:none;width:58px;height:58px;border-radius:12px;object-fit:cover;background:#000;cursor:zoom-in;border:0;padding:0}
+.pzc .pzi img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
+.pzc .pzt{flex:1;min-width:0}
+.pzc .pzt small{display:block;font:700 13px Quicksand,sans-serif;color:#ffcf73}
+.pzc .pzt b{display:block;font:700 16px/1.3 Quicksand,sans-serif;word-break:break-word}
+.pzc .pzk{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:24px}
+#pzzv{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:rgba(0,0,0,.92);cursor:zoom-out;font-family:Quicksand,sans-serif}
+#pzzv img{max-width:100%;max-height:72vh;border-radius:18px}
+#pzzv b{color:#ffcf73;font:700 19px Quicksand,sans-serif;text-align:center}
+#pzzv span{color:#fff;opacity:.7;font:600 15px Quicksand,sans-serif}
+
+.pzc button.pze{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:700 14px Quicksand,sans-serif;cursor:pointer}
+.pzc.pzn{cursor:pointer;justify-content:center}
+#pzs{position:fixed;inset:0;z-index:99998;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.62);font-family:Quicksand,sans-serif}
+#pzs .pzp{width:100%;max-width:520px;max-height:90vh;overflow:auto;box-sizing:border-box;padding:12px 18px calc(18px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:#151413;border:1px solid rgba(255,255,255,.12);color:#fff}
+#pzs .pzg{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 12px}
+#pzs h2{margin:0 0 6px;font:700 22px Quicksand,sans-serif}
+#pzs p{margin:0 0 12px;font:600 15px/1.4 Quicksand,sans-serif;opacity:.72}
+#pzs label{display:block;margin:14px 0 6px;font:700 15px Quicksand,sans-serif;opacity:.85}
+#pzs input[type=text]{width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font:600 17px Quicksand,sans-serif}
+#pzs .pzf{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#pzs .pzf .pzv{flex:none;width:110px;height:110px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06);border:1.5px dashed rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font:600 13px Quicksand,sans-serif;text-align:center}
+#pzs .pzf .pzv img{width:100%;height:100%;object-fit:cover}
+#pzs .pzf button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:700 15px Quicksand,sans-serif;cursor:pointer}
+#pzs button.pzb{display:block;width:100%;min-height:52px;margin:16px 0 0;border-radius:16px;border:0;background:#fff;color:#0b0b0c;font:700 17px Quicksand,sans-serif;cursor:pointer}
+#pzs button.pzl{display:block;margin:10px auto 0;padding:10px;border:0;background:none;color:#fff;opacity:.75;font:700 15px Quicksand,sans-serif;text-decoration:underline;cursor:pointer}
+#pzs .pzer{margin:10px 0 0;color:#ffb4b4;font:600 14px Quicksand,sans-serif}
+</style>
+<script id="pz1">
+(function(){var D0=document;function $(s,r){return(r||D0).querySelector(s)}
+function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var P=null;
+function bar(){if(typeof isO!="function"||!isO())return;var f=$("#v3f"),bd=f&&$(".v3bd",f);if(!bd||bd.classList.contains("v3su")||!C.trn||!C.trn.ps)return;var old=$("#pzb",bd),z=C.trn.pz||{},k=(z.t||"")+"|"+(z.pv||0)+"|"+(z.img?1:0);if(old&&old.dataset.k==k)return;if(old)old.remove();
+ var d=D0.createElement("div");d.id="pzb";d.dataset.k=k;
+ if(z.t||z.img){d.className="pzc";d.innerHTML=(z.img?'<button type="button" class="pzi" aria-label="Vedi la foto del premio"><img alt=""></button>':'<span class="pzk">🏆</span>')+'<span class="pzt"><small>Si vince</small><b>'+e(z.t||"Guarda la foto")+'</b></span><button type="button" class="pze">Modifica</button>';if(z.img){$("img",d).src=z.img;$(".pzi",d).onclick=function(){zoom(z.img,z.t)}}$(".pze",d).onclick=edit}
+ else{d.className="pzc pzn";d.setAttribute("role","button");d.setAttribute("tabindex","0");d.innerHTML='<span class="pzk">🏆</span><span class="pzt"><b>Aggiungi il premio</b><small style="color:#fff;opacity:.7">Una foto o cosa si vince: lo vedono i clienti</small></span>';d.onclick=edit}
+ bd.insertBefore(d,bd.firstChild)}
+function zoom(src,t){var o=D0.createElement("div");o.id="pzzv";o.innerHTML='<img alt=""><b></b><span>Tocca per chiudere</span>';$("img",o).src=src;$("b",o).textContent=t||"";o.onclick=function(){o.remove()};D0.body.appendChild(o)}
+function shut(){var o=$("#pzs");if(o)o.remove();P=null}
+function edit(){var z=(C.trn&&C.trn.pz)||{};P={t:z.t||"",img:z.img||"",ch:0,err:""};draw()}
+function draw(){var o=$("#pzs");if(!o){o=D0.createElement("div");o.id="pzs";D0.body.appendChild(o);o.onclick=function(ev){if(ev.target===o){shut();return}var b=ev.target.closest&&ev.target.closest("[data-a]");if(b)act(b.dataset.a)};o.addEventListener("input",function(ev){if(P&&ev.target.id=="pzti")P.t=ev.target.value})}
+ o.innerHTML='<div class="pzp" role="dialog" aria-modal="true" aria-label="Premio del torneo"><div class="pzg"></div><h2>🏆 Premio del torneo</h2><p>Metti una foto del premio, oppure scrivi cosa si vince. Anche tutti e due.</p><label for="pzti">Cosa si vince?</label><input type="text" id="pzti" maxlength="80" placeholder="Es. taglio gratis e una cera" value="'+e(P.t)+'"><label>Foto del premio</label><div class="pzf"><div class="pzv">'+(P.img?'<img alt="">':'Nessuna foto')+'</div><button type="button" data-a="ph">'+(P.img?'Cambia foto':'Scegli foto')+'</button>'+(P.img?'<button type="button" data-a="rmph">Togli foto</button>':'')+'</div>'+(P.err?'<div class="pzer">'+e(P.err)+'</div>':'')+'<button type="button" class="pzb" data-a="sv">Salva</button>'+((C.trn&&C.trn.pz&&(C.trn.pz.t||C.trn.pz.img))?'<button type="button" class="pzl" data-a="del">Togli il premio</button>':'')+'<button type="button" class="pzl" data-a="x">Annulla</button></div>';
+ if(P.img)$(".pzv img",o).src=P.img}
+function act(a){if(!P)return;
+ if(a=="x")return shut();
+ if(a=="ph")return pick();
+ if(a=="rmph"){P.img="";P.ch=1;draw();return}
+ if(a=="del"){if(!C.trn)return shut();delete C.trn.pz;save(0);shut();try{T("Premio tolto")}catch(x){}return}
+ if(a=="sv"){var t=String(P.t||"").trim().slice(0,80);if(!C.trn)return shut();var z=C.trn.pz||{};
+  if(!t&&!P.img){delete C.trn.pz;save(0);shut();return}
+  var pv=P.ch?Date.now():(z.pv||Date.now());C.trn.pz={t:t,img:P.img||"",pv:P.img?pv:0};save(P.ch&&P.img);shut();try{T(C.trn.ed?"Premio salvato: i clienti lo vedono quando avvii il torneo":"Premio salvato: lo vedono anche i clienti")}catch(x){}}}
+function save(img){try{sv2()}catch(x){}var z=C.trn&&C.trn.pz;
+ if(img&&z&&z.img){var body=JSON.stringify({img:z.img,pv:z.pv});try{agetTok().catch(function(){return""}).then(function(tk){return fetch(SY.url+"/pub/trnp.json"+(tk?"?auth="+tk:""),{method:"PUT",body:body})}).then(function(r){if(!r||!r.ok)throw 0;if(window.v3TrPub)window.v3TrPub()}).catch(function(){try{T("La foto del premio non è arrivata ai clienti: controlla internet e salva di nuovo")}catch(x){}})}catch(x){}}
+ else if(window.v3TrPub)window.v3TrPub();
+ try{bar()}catch(x){}}
+function pick(){var i=D0.createElement("input");i.type="file";i.accept="image/*";i.style.display="none";D0.body.appendChild(i);
+ i.onchange=function(){var f=i.files&&i.files[0];i.remove();if(!f||!P)return;var u=URL.createObjectURL(f),im=new Image();
+  im.onload=function(){try{var w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,560/Math.max(w,h)),c=D0.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);P.img=c.toDataURL("image/jpeg",.74);P.ch=1;P.err=""}catch(x){P.err="Questa foto non si apre. Provane un'altra."}URL.revokeObjectURL(u);draw()};
+  im.onerror=function(){URL.revokeObjectURL(u);if(P){P.err="Questa foto non si apre. Provane un'altra.";draw()}};im.src=u};i.click()}
+D0.addEventListener("keydown",function(ev){if(ev.key=="Escape"){var z=$("#pzzv");if(z){z.remove();return}if($("#pzs"))shut()}});
+var MQ=0;try{new MutationObserver(function(){if(MQ)return;MQ=1;setTimeout(function(){MQ=0;try{bar()}catch(x){}},60)}).observe(D0.body,{childList:true,subtree:true})}catch(x){}
+})();
+</script>
+<!--var BUILD="b2618";-->
 </body></html>
