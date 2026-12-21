@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2628";
+var BUILD="b2629";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -5446,6 +5446,8 @@ html body .tgl.on i,html body .pg .tgl.on i{background:#1b1b1b !important;box-sh
 #srhw .srr:not(:empty){padding:6px 8px 2px}
 #srhw .srr button{min-height:38px;padding:0 16px;border-radius:19px;border:2px solid #ffd24d;background:#ffd24d;color:#1b1b1b;font:700 14px Quicksand,sans-serif;cursor:pointer}
 body.srhop #v{padding-top:var(--srhh,76px)}
+html body #v .cols>:is(.col,.dg):first-child{margin-left:var(--srhpl,0px) !important}
+html body #v .cols>:is(.col,.dg):last-child{margin-right:var(--srhpr,0px) !important}
 #srhw .srl{display:flex;flex-direction:column;gap:6px;width:100%;max-height:min(46vh,340px);overflow:auto;-webkit-overflow-scrolling:touch;margin-top:4px}
 #srhw .srw{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border-radius:14px;background:rgba(255,255,255,.07)}
 #srhw .srw div{flex:1;min-width:0}
@@ -5462,7 +5464,7 @@ body.srhop #v{padding-top:var(--srhh,76px)}
 @media (prefers-reduced-motion:reduce){#v.srhon .col>*{transition:none}}
 </style>
 <script id="srh1">
-/* b2628 Titolare: ricerca cliente nel calendario (lente). X = chiude e toglie il grigio. Sotto la barra la lista dei suoi prossimi appuntamenti: "Trova" porta dritto a quel giorno. */
+/* b2628 Titolare: ricerca cliente nel calendario (lente). X = chiude e toglie il grigio. Sotto la barra la lista dei suoi prossimi appuntamenti: "Trova" fa scorrere il calendario fino a mettere l appuntamento al centro. */
 (function(){
 var D=document,Q="",OP=false,K=-1,busy=false;
 var IC='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg>';
@@ -5485,12 +5487,42 @@ function lab(b){try{var d=pd(b.d);return d.toLocaleDateString("it-IT",{weekday:"
 var SEL=null,EXP=true;
 function fut(){var t=new Date(),td=iso(t),hm=("0"+t.getHours()).slice(-2)+":"+("0"+t.getMinutes()).slice(-2);return B.filter(function(b){return b&&b.d&&(b.d>td||(b.d==td&&String(b.t||"")>=hm))&&hit(b)}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:String(a.t)<String(b.t)?-1:1})}
 function nm(b){var c=cli(b);return b.c||(c?((c.n||"")+" "+(c.c||"")).trim():"Cliente")}
-function hgt(){var w=$("#srhw");if(w)D.body.style.setProperty("--srhh",(w.offsetHeight+16)+"px")}
+var BASE=0;
+function hgt(){var w=$("#srhw");if(w)D.body.style.setProperty("--srhh",Math.max(0,w.offsetHeight+18-BASE)+"px")}
+function base(){try{var v=$("#v"),r=$("#v .bc")||$("#v .sin");BASE=r?Math.max(0,r.getBoundingClientRect().top-v.getBoundingClientRect().top-(parseFloat(getComputedStyle(v).paddingTop)||0)):0}catch(x){BASE=0}}
+function scx(el,ax){for(var p=el.parentElement;p&&p!==D.body;p=p.parentElement){var s=getComputedStyle(p),o=ax=="x"?s.overflowX:s.overflowY;if((o=="auto"||o=="scroll")&&(ax=="x"?p.scrollWidth>p.clientWidth+1:p.scrollHeight>p.clientHeight+1))return p}return ax=="y"?(D.scrollingElement||D.documentElement):null}
+function vis(el,hx,vy){var t=0,b=innerHeight,l=0,r=innerWidth;
+ if(vy&&vy!==D.scrollingElement&&vy!==D.documentElement){var q=vy.getBoundingClientRect();t=q.top+vy.clientTop;b=t+vy.clientHeight}
+ if(hx){var h=hx.getBoundingClientRect();l=Math.max(l,h.left+hx.clientLeft);r=Math.min(r,h.left+hx.clientLeft+hx.clientWidth)}
+ var w=$("#srhw");if(w){var wb=w.getBoundingClientRect().bottom+6;if(wb>t)t=wb}
+ var col=el.closest(".col"),cd=col&&col.querySelector(".card");if(cd&&vy&&vy.getBoundingClientRect){var st=getComputedStyle(cd).position;if(st=="sticky"){var ct=(vy===D.scrollingElement?0:vy.getBoundingClientRect().top)+cd.offsetHeight;if(ct>t)t=ct}}
+ [].forEach.call(D.body.children,function(x){if(x===w)return;var s=getComputedStyle(x);if(s.position!="fixed"||s.display=="none"||s.visibility=="hidden")return;var q=x.getBoundingClientRect();if(q.height>0&&q.height<innerHeight*.5&&q.top>innerHeight*.55&&q.top<b&&q.left<innerWidth/2&&q.right>innerWidth/2)b=q.top});
+ return{t:t,b:b,l:l,r:r}}
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+var PL=0,PR=0;
+function setPad(l,r,hx){var dl=l-PL;PL=l;PR=r;D.body.style.setProperty("--srhpl",PL+"px");D.body.style.setProperty("--srhpr",PR+"px");if(hx&&dl){void hx.offsetWidth;hx.scrollLeft=Math.max(0,hx.scrollLeft+dl)}}
+function glide(el,cb){var hx=scx(el,"x"),vy=scx(el,"y"),n=0,red=false;try{red=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(x){}
+ [hx,vy].forEach(function(c){if(c&&c.style)c.style.scrollBehavior="auto"});
+ function one(){if(!el.isConnected){var e2=D.querySelector('#v [data-id="'+SEL+'"]');if(!e2){cb&&cb();return}el=e2;hx=scx(el,"x");vy=scx(el,"y")}
+  var r=el.getBoundingClientRect(),a=vis(el,hx,vy),dx=hx?(r.left+r.width/2)-(a.l+a.r)/2:0,dy=(r.top+r.height/2)-(a.t+a.b)/2;
+  if(hx&&hx.classList.contains("cols")&&n==0){var raw=hx.scrollLeft+dx,mx=hx.scrollWidth-hx.clientWidth;if(raw<0||raw>mx){setPad(PL+(raw<0?Math.ceil(-raw):0),PR+(raw>mx?Math.ceil(raw-mx):0),hx);r=el.getBoundingClientRect();a=vis(el,hx,vy);dx=(r.left+r.width/2)-(a.l+a.r)/2}}
+  var x0=hx?hx.scrollLeft:0,y0=vy.scrollTop,x1=hx?cl(x0+dx,0,hx.scrollWidth-hx.clientWidth):0,y1=cl(y0+dy,0,vy.scrollHeight-vy.clientHeight),dist=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));
+  if(dist<1.5||n>=4){cb&&cb();return}
+  var T=(red||n>0)?(red?0:160):Math.min(1800,700+dist*.15),t0=null;
+  function f(now){if(t0==null)t0=now;var k=T?Math.min(1,(now-t0)/T):1,e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;if(hx)hx.scrollLeft=x0+(x1-x0)*e;vy.scrollTop=y0+(y1-y0)*e;if(k<1)requestAnimationFrame(f);else{n++;setTimeout(one,70)}}
+  requestAnimationFrame(f)}
+ one()}
+function flash(){var el=D.querySelector('#v [data-id="'+SEL+'"]');if(!el)return;el.classList.remove("srhf");void el.offsetWidth;el.classList.add("srhf")}
 function trova(id){var b=byId(id);if(!b)return;SEL=String(id);EXP=false;var i=$("#srhw input");if(i)i.blur();
+ if(PL||PR){var hc=$("#v .cols");setPad(0,0,hc)}
+ run();
+ var el=D.querySelector('#v [data-id="'+SEL+'"]');
+ if(el){setTimeout(function(){glide(D.querySelector('#v [data-id="'+SEL+'"]')||el,flash)},60);return}
+ var c0=D.querySelector("#v .col"),hx=c0&&scx(c0.querySelector(".card")||c0,"x"),vy=c0&&scx(c0.querySelector(".card")||c0,"y"),ox=hx?hx.scrollLeft:0,oy=vy?vy.scrollTop:0;
  try{jd(b.d)}catch(x){}
- setTimeout(function(){run();var el=D.querySelector('#v [data-id="'+SEL+'"]');if(!el){T("Non riesco a mostrare quel giorno nel calendario");return}
-  try{el.scrollIntoView({block:"center",inline:"center"})}catch(x){el.scrollIntoView()}
-  el.classList.remove("srhf");void el.offsetWidth;el.classList.add("srhf")},380)}
+ setTimeout(function(){run();var e2=D.querySelector('#v [data-id="'+SEL+'"]');if(!e2){T("Non riesco a mostrare quel giorno nel calendario");return}
+  var h2=scx(e2,"x"),v2=scx(e2,"y");if(h2)h2.scrollLeft=ox;if(v2)v2.scrollTop=oy;
+  glide(e2,flash)},120)}
 function res(n){var r=$("#srhw .srr");if(!r)return;
  if(!Q.trim()){r.innerHTML="";hgt();return}
  var l=fut(),h="";
@@ -5502,10 +5534,10 @@ function res(n){var r=$("#srhw .srr");if(!r)return;
  if(l.length>30)h+='<small style="padding:4px 8px">…e altri '+(l.length-30)+'. Scrivi più lettere del nome.</small>';
  r.innerHTML=h+'</div>';hgt()}
 function run(){var n=mark();res(n)}
-function shut(){OP=false;Q="";K=-1;SEL=null;EXP=true;D.body.style.removeProperty("--srhh");var w=$("#srhw");if(w&&w.parentNode)w.parentNode.removeChild(w);D.body.classList.remove("srhop");clr();btn()}
+function shut(){var hc=$("#v .cols");if(PL||PR)setPad(0,0,hc);D.body.style.removeProperty("--srhpl");D.body.style.removeProperty("--srhpr");OP=false;Q="";K=-1;SEL=null;EXP=true;D.body.style.removeProperty("--srhh");var w=$("#srhw");if(w&&w.parentNode)w.parentNode.removeChild(w);D.body.classList.remove("srhop");clr();btn()}
 function open(){if(OP){var i=$("#srhw input");if(i)i.focus();return}OP=true;K=-1;var w=D.createElement("div");w.id="srhw";w.setAttribute("role","search");
  w.innerHTML='<div class="sri">'+IC+'<input type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Cerca un cliente" aria-label="Cerca un cliente"><button type="button" class="srx" aria-label="Chiudi la ricerca"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="srr" aria-live="polite"></div>';
- D.body.appendChild(w);D.body.classList.add("srhop");hgt();var i=$("input",w);
+ base();D.body.appendChild(w);D.body.classList.add("srhop");hgt();var i=$("input",w);
  i.addEventListener("input",function(){Q=i.value;K=-1;SEL=null;EXP=true;run()});i.addEventListener("focus",function(){if(!EXP){EXP=true;run()}});
  i.addEventListener("keydown",function(ev){if(ev.key=="Enter"){ev.preventDefault();var b=$("#srhw [data-s=tr]");if(b)b.click();else i.blur()}if(ev.key=="Escape")shut()});
  $(".srx",w).onclick=shut;
@@ -5513,7 +5545,7 @@ function open(){if(OP){var i=$("#srhw input");if(i)i.focus();return}OP=true;K=-1
   var k=t.getAttribute("data-s");if(k=="tr")trova(t.getAttribute("data-id"));else if(k=="ls"){EXP=true;run()}});
  btn();setTimeout(function(){try{i.focus()}catch(x){}},30)}
 function btn(){var w=$("#tb3");if(!w)return;var b=$(".tbs",w);if(!b){b=D.createElement("button");b.type="button";b.className="tbs";b.setAttribute("aria-label","Cerca un cliente");b.innerHTML=IC;b.onclick=function(){if(OP)shut();else open()};w.appendChild(b)}b.classList.toggle("on",OP)}
-function tick(){if(busy)return;busy=true;try{if(!home()){if(OP)shut()}else{btn();if(OP)run()}}catch(x){}busy=false}
+function tick(){if(busy)return;busy=true;try{if(!home()){if(OP)shut()}else{btn();if(OP){if(!D.body.classList.contains("srhop"))D.body.classList.add("srhop");run()}}}catch(x){}busy=false}
 var pend=false;function sch(){if(pend)return;pend=true;(window.requestAnimationFrame||setTimeout)(function(){pend=false;tick()})}
 try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.closest&&t.closest("#srhw"))continue;sch();return}}).observe(D.body,{childList:true,subtree:true})}catch(x){}
 var _R=R;R=function(){var r=_R.apply(this,arguments);sch();return r};
@@ -5521,5 +5553,5 @@ window.srhOpen=open;window.srhShut=shut;
 sch();
 })();
 </script>
-<!--var BUILD="b2628";-->
+<!--var BUILD="b2629";-->
 </body></html>
