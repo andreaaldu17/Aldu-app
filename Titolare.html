@@ -1826,8 +1826,8 @@ function del(id){var q=B.filter(function(x){return x.id==id})[0];if(q&&cl1()){if
 function nf(id){var x=B.filter(function(y){return y.id==id})[0];F=x?Object.assign({},x):{id:null,c:fn(),s:(C.services[0]||{n:""}).n,b:(C.barbers[0]||{id:0}).id,d:iso(new Date()),t:C.hours[1].s,tel:""};F.err="";go("form")}
 function fs(){if(!F.c.trim()||!F.d||!F.t){F.err="Compila cliente, data e ora.";return R()}
  if(!isO()){var cl=cl1();if(cl){F.c=fn();F.u=cl.id}}else{var mk=C.clients.filter(function(x){return(x.n+" "+x.c).toLowerCase()==F.c.trim().toLowerCase()})[0]||cmatch(F.c,F.tel,1);var _fo=F.id?B.filter(function(y){return y.id==F.id})[0]:null,_fk=!!(_fo&&_fo.fm!=null&&String(_fo.c).toLowerCase()==F.c.trim().toLowerCase());if(_fk){mk=cbyid(_fo.u)||mk;F.fm=_fo.fm}else delete F.fm;F.u=_fk?_fo.u:(mk?mk.id:null);if(mk&&!F.tel)F.tel=mk.tel;if(!mk&&!F.id&&!(F.tel||"").trim()){F.err="Inserisci il numero di telefono del cliente.";return R()}}var od=F.id?(B.filter(function(y){return y.id==F.id})[0]||{}).d:null;
- if(!bh(F.b,pd(F.d).getDay(),F.d).o){F.err="Quel giorno non c’è disponibilità con questo barbiere.";return R()}
- var bk=blk(F.d);if(bk){F.err="Il salone è chiuso quel giorno"+(bk.m?" ("+e(bk.m)+")":"")+".";return R()}
+ if(!bh(F.b,pd(F.d).getDay(),F.d).o&&!(isO()&&F.bz)){F.err="Quel giorno non c’è disponibilità con questo barbiere.";return R()}
+ var bk=blk(F.d);if(bk&&!(isO()&&F.bz)){F.err="Il salone è chiuso quel giorno"+(bk.m?" ("+e(bk.m)+")":"")+".";return R()}
  var ob0=F.id?B.filter(function(y){return y.id==F.id})[0]:null;if(!ob0||ob0.d!=F.d||ob0.b!=F.b||ob0.t!=F.t||ob0.s!=F.s){var ov0=ovl(F.d,F.b,F.t,F.s,F.id);if(ov0&&!(isO()&&(F.ovok||F.ovpre))){F.err=isO()?e(ovT(ov0,F.b)):"Questo orario è già occupato per "+e(bn(F.b))+".";F.ovq=isO()?1:0;F.ovok=0;return R()}}F.ovok=0;F.ovq=0;
  var ob0=F.id?B.filter(function(y){return y.id==F.id})[0]:null;if(isO()&&ob0&&F.u&&(ob0.d!=F.d||ob0.t!=F.t||ob0.b!=F.b))cliNote(F.u,"Il salone ha spostato la tua prenotazione: ora è "+lab(F.d)+" alle "+F.t+" con "+bn(F.b)+".");if(F.id){B=B.map(function(x){if(x.id!=F.id)return x;var o={id:F.id,c:F.c,s:F.s,b:F.b,d:F.d,t:F.t,u:F.u||null,tel:F.tel||null};if(F.fm!=null)o.fm=F.fm;if(F.tg){o.tg=F.tg;if(F.tgi)o.tgi=F.tgi}if(F.oi!=null&&F.d==x.d&&F.t==x.t&&F.b==x.b)o.oi=F.oi;return o})}else{last={id:Date.now(),c:F.c,s:F.s,b:F.b,d:F.d,t:F.t,u:F.u||null,tel:F.tel||null};B.push(last);if(isO()&&last.u)cliNote(last.u,"Il salone ti ha prenotato: "+lab(last.d)+" alle "+last.t+" con "+bn(last.b)+".")}if(!isO()){var td=iso(new Date()),dt=F.c+" · "+F.s+" · "+lab(F.d)+" alle "+F.t+" con "+bn(F.b);if(F.d==td)addO((F.id?"Prenotazione modificata per oggi: ":"Nuova prenotazione per oggi: ")+dt);else if(od==td)addO("Disdetta (spostata ad altro giorno): "+dt)}sv2();go(isO()?"home":"mine")}
 function rb(i){var id=C.barbers[i].id;C.barbers.splice(i,1);B=B.filter(function(x){return x.b!=id});sv2();R()}
@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2622";
+var BUILD="b2628";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -5374,5 +5374,152 @@ document.addEventListener("keydown",function(ev){if(ev.key=="Escape"&&document.g
 (function(){function zxAdd(){["tgzv","pzzv"].forEach(function(id){var o=document.getElementById(id);if(o&&!o.querySelector(".zx")){var b=document.createElement("button");b.type="button";b.className="zx";b.setAttribute("aria-label","Chiudi");b.textContent="×";o.appendChild(b)}})}
 try{new MutationObserver(function(){zxAdd()}).observe(document.body,{childList:true})}catch(x){}})();
 </script>
-<!--var BUILD="b2622";-->
+<style id="obz1css">
+/* b2624 Titolare: ore bloccate visibili (pausa, chiusura, giorni chiusi) a righe rosa */
+.obz{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px 8px;border-radius:14px;border:1.5px dashed rgba(255,120,150,.5);background:repeating-linear-gradient(135deg,rgba(255,92,128,.20) 0 7px,rgba(255,92,128,.06) 7px 14px);color:#ffb3c4;font:700 13px/1.3 Quicksand,sans-serif;text-align:center;cursor:pointer}
+.obz small{display:block;font:600 11px Quicksand,sans-serif;opacity:.8;margin-top:2px}
+.obz:active{filter:brightness(1.2)}
+.col.obzd .obz{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:15px}
+#obzs{position:fixed;inset:0;z-index:99980;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.62);font-family:Quicksand,sans-serif}
+#obzs .obp{width:100%;max-width:520px;box-sizing:border-box;padding:12px 18px calc(18px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:#151413;border:1px solid rgba(255,255,255,.12);color:#fff}
+#obzs .obg{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 12px}
+#obzs h2{margin:0 0 4px;font:700 22px Quicksand,sans-serif;color:#ffb3c4}
+#obzs p{margin:0 0 14px;font:600 15px/1.4 Quicksand,sans-serif;opacity:.75}
+#obzs button.obb{display:block;width:100%;min-height:52px;margin:10px 0 0;border-radius:16px;border:0;background:#fff;color:#0b0b0c;font:700 17px Quicksand,sans-serif;cursor:pointer}
+#obzs button.obl{display:block;margin:10px auto 0;padding:10px;border:0;background:none;color:#fff;opacity:.75;font:700 15px Quicksand,sans-serif;text-decoration:underline;cursor:pointer}
+</style>
+<script id="obz1">
+(function(){var D0=document;function $(s,r){return(r||D0).querySelector(s)}
+function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function tm(el){var a=el.getAttribute&&el.getAttribute("data-t");if(a)return mn(a);var m=/(\d{1,2}):(\d{2})/.exec(el.textContent||"");return m?(+m[1])*60+(+m[2]):null}
+function band(cls,ds,bid,t0,t1,lab,sub){var d=D0.createElement("div");d.className="obz "+cls;d.setAttribute("role","button");d.setAttribute("tabindex","0");d.dataset.d=ds;d.dataset.b=bid;d.dataset.t=t0;d.innerHTML=e(lab)+(sub?'<small>'+e(sub)+'</small>':'');return d}
+function why(ds,bid){var k=blk(ds);if(k)return"Salone chiuso"+(k.m?": "+k.m:"");try{if(typeof boff=="function"&&boff(bid,ds))return"In ferie"}catch(x){}return"Giorno di chiusura"}
+function dayCol(col,ds,bid){if(col.querySelector(".obz"))return;var h=bh(bid,pd(ds).getDay(),ds);
+ if(!h||!h.o){col.appendChild(band("",ds,bid,"09:00","","Chiuso",why(ds,bid)+" · tocca per prenotare comunque"));return}
+ var kids=[].filter.call(col.children,function(c){return !c.classList.contains("card")&&!c.classList.contains("nowl")});
+ // pausa
+ if(h.bs&&h.be&&mn(h.be)>mn(h.bs)){var be=mn(h.be),bs=mn(h.bs),ref=null;for(var i=0;i<kids.length;i++){var v=tm(kids[i]);if(v!=null&&v>=be){ref=kids[i];break}}
+  var bd=band("",ds,bid,h.bs,h.be,"Pausa "+h.bs+" – "+h.be,"Tocca per prenotare comunque");if(ref)col.insertBefore(bd,ref);else if(kids.length&&tm(kids[kids.length-1])!=null&&tm(kids[kids.length-1])<bs)col.appendChild(bd)}
+ // chiusura serale
+ if(h.e)col.appendChild(band("",ds,bid,h.e,"","Chiuso dalle "+h.e,"Tocca per prenotare comunque"))}
+function lay(){if(typeof tab=="undefined"||tab!="home"||!isO()||(C.set&&C.set.obzoff))return;var cols=$("#v .cols");if(!cols)return;
+ var single=!cols.querySelector(".dg");
+ // giorni chiusi tra un giorno e l'altro
+ if(!cols.dataset.obz){cols.dataset.obz=1;var list=[].filter.call(cols.children,function(c){return c.dataset&&c.dataset.d});
+  for(var i=0;i<list.length-1;i++){var a=pd(list[i].dataset.d),b=pd(list[i+1].dataset.d);for(var d=new Date(a.getFullYear(),a.getMonth(),a.getDate()+1);d<b;d.setDate(d.getDate()+1)){var ds=iso(d),c=D0.createElement("div");
+    if(single){c.className="col obzd";c.dataset.d=ds;c.innerHTML='<div class="card"><div class="dt">'+e(lab(ds))+'</div><div class="lp">Chiuso</div></div>';c.appendChild(band("",ds,sbid,"09:00","","Chiuso",why(ds,sbid)+" · tocca per prenotare comunque"))}
+    else{c.className="dg obzd";c.dataset.d=ds;c.innerHTML='<div class="dt dgh"><span class="dgn">'+e(lab(ds))+'</span></div><div class="dgc"></div>';var g=c.querySelector(".dgc");C.barbers.forEach(function(br){var cc=D0.createElement("div");cc.className="col obzd";cc.appendChild(band("",ds,br.id,"09:00","","Chiuso",why(ds,br.id)));g.appendChild(cc)})}
+    cols.insertBefore(c,list[i+1])}}}
+ if(single)[].forEach.call(cols.querySelectorAll(":scope>.col:not(.obzd)"),function(c){dayCol(c,c.dataset.d,sbid)});
+ else[].forEach.call(cols.querySelectorAll(":scope>.dg:not(.obzd)"),function(g){[].forEach.call(g.querySelectorAll(".dgc>.col"),function(c,i){var br=C.barbers[i];if(br)dayCol(c,g.dataset.d,br.id)})})}
+function shut(){var o=$("#obzs");if(o)o.remove()}
+function open(el){var ds=el.dataset.d,bid=+el.dataset.b||el.dataset.b,t=el.dataset.t||"09:00";shut();var o=D0.createElement("div");o.id="obzs";
+ o.innerHTML='<div class="obp" role="dialog" aria-modal="true"><div class="obg"></div><h2></h2><p></p><button type="button" class="obb">Prenota comunque</button><button type="button" class="obl">Chiudi</button></div>';
+ $("h2",o).textContent=el.firstChild.textContent;$("p",o).textContent=lab(ds)+" con "+bn(bid)+". "+(/^Chiuso$/.test(el.firstChild.textContent)?"È un giorno chiuso":"Sono ore bloccate")+": i clienti non possono prenotare. Tu sì, se vuoi.";
+ o.onclick=function(ev){if(ev.target===o)shut()};$(".obl",o).onclick=shut;
+ $(".obb",o).onclick=function(){shut();nf();F.d=ds;F.b=bid;F.t=t;F.c="";F.ovpre=1;F.bz=1;R()};D0.body.appendChild(o)}
+D0.addEventListener("click",function(ev){var el=ev.target.closest&&ev.target.closest("#v .obz");if(el){ev.preventDefault();open(el)}});
+D0.addEventListener("keydown",function(ev){if(ev.key=="Escape"&&$("#obzs"))shut();var el=ev.target.closest&&ev.target.closest("#v .obz");if(el&&(ev.key=="Enter"||ev.key==" ")){ev.preventDefault();open(el)}});
+function row(){if(typeof tab=="undefined"||tab!="set"||!isO()||$("#obzr"))return;var g=[].filter.call(D0.querySelectorAll("#v .sc.tp"),function(x){return/Chiudi oggi in anticipo/.test(x.textContent)})[0];if(!g)return;var on=!(C.set&&C.set.obzoff);
+ var r=D0.createElement("div");r.id="obzr";r.className="sc";r.innerHTML='<span><b>Ore bloccate nel calendario</b><small>Pausa, chiusura e giorni chiusi a righe rosa, per prenotare comunque</small></span><button class="tgl'+(on?' on':'')+'" role="switch" aria-checked="'+on+'" aria-label="Ore bloccate nel calendario"><i></i></button>';
+ r.querySelector("button").onclick=function(){C.set=C.set||{};C.set.obzoff=on?1:0;try{sv2()}catch(x){}try{T(on?"Ore bloccate nascoste":"Ore bloccate visibili nel calendario")}catch(x){}R()};g.parentNode.insertBefore(r,g.nextSibling)}
+var _R=R;R=function(){var r=_R.apply(this,arguments);try{lay();row()}catch(x){}return r};setTimeout(function(){try{lay()}catch(x){}},0);
+})();
+</script>
+<style id="tgk1css">
+/* b2626: interruttori - il pallino nero si vede quando è acceso */
+html body .tgl.on i,html body .pg .tgl.on i{background:#1b1b1b !important;box-shadow:0 0 0 2px rgba(255,255,255,.9) inset,0 1px 4px rgba(0,0,0,.4) !important}
+.tgl i{box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media (prefers-reduced-motion:no-preference){.tgl i{transition:left .18s ease,top .18s ease,width .18s ease,height .18s ease}}
+</style>
+<style id="srh1css">
+/* b2628 Titolare: lente nella riga di "Vai al mese". Cerchi un nome: il suo appuntamento resta acceso, gli altri diventano grigi. */
+#srhw{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:40;max-width:520px;margin:0 auto;padding:8px;border-radius:20px;background:#151413;border:2px solid #ffd24d;box-shadow:0 10px 30px rgba(0,0,0,.55);box-sizing:border-box;font-family:Quicksand,-apple-system,sans-serif}
+#srhw .sri{display:flex;align-items:center;gap:8px;padding-left:8px}
+#srhw .sri>svg{width:22px;height:22px;flex:none;fill:none;stroke:#ffd24d;stroke-width:2.2;stroke-linecap:round}
+#srhw input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:600 17px Quicksand,-apple-system,sans-serif;padding:10px 0;-webkit-appearance:none}
+#srhw input::-webkit-search-cancel-button{display:none}
+#srhw input::placeholder{color:rgba(255,255,255,.45)}
+#srhw .srx{flex:none;width:44px;height:44px;border-radius:14px;border:0;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+#srhw .srx svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+#srhw .srr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:0;padding:0 8px;color:#e9e9e9;font-size:14px;font-weight:600}
+#srhw .srr:not(:empty){padding:6px 8px 2px}
+#srhw .srr button{min-height:38px;padding:0 16px;border-radius:19px;border:2px solid #ffd24d;background:#ffd24d;color:#1b1b1b;font:700 14px Quicksand,sans-serif;cursor:pointer}
+body.srhop #v{padding-top:var(--srhh,76px)}
+#srhw .srl{display:flex;flex-direction:column;gap:6px;width:100%;max-height:min(46vh,340px);overflow:auto;-webkit-overflow-scrolling:touch;margin-top:4px}
+#srhw .srw{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border-radius:14px;background:rgba(255,255,255,.07)}
+#srhw .srw div{flex:1;min-width:0}
+#srhw .srw b{display:block;color:#fff;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#srhw .srw small{display:block;color:#cfcfcf;font-size:13px;font-weight:600}
+#srhw .srr .srg{background:transparent;color:#ffd24d}
+#v .srhf{animation:srhf 1.1s ease 2}
+@keyframes srhf{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#v .srhf{animation:none}}
+#tb3 .tbs.on{background:#ffd24d !important}
+#tb3 .tbs.on svg{stroke:#1b1b1b}
+#v.srhon .col>*:not(.card):not(.srhy),#v.srhon .srhn{opacity:.16 !important;filter:grayscale(1);transition:opacity .2s}
+#v.srhon .srhk{box-shadow:0 0 0 3px #ffd24d,0 0 20px rgba(255,210,77,.6) !important;position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){#v.srhon .col>*{transition:none}}
+</style>
+<script id="srh1">
+/* b2628 Titolare: ricerca cliente nel calendario (lente). X = chiude e toglie il grigio. Sotto la barra la lista dei suoi prossimi appuntamenti: "Trova" porta dritto a quel giorno. */
+(function(){
+var D=document,Q="",OP=false,K=-1,busy=false;
+var IC='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg>';
+function $(s,r){return(r||D).querySelector(s)}
+function nz(s){s=String(s||"").toLowerCase();try{s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"")}catch(x){}return s.replace(/\s+/g," ").trim()}
+function cli(b){try{if(b.u==null)return null;return (C.clients||[]).filter(function(c){return c.id==b.u})[0]||null}catch(x){return null}}
+function hit(b){if(!b||!Q)return false;var q=nz(Q),c=cli(b),t=nz(b.c)+" | "+(c?nz((c.n||"")+" "+(c.c||""))+" | "+nz((c.c||"")+" "+(c.n||"")):"");if(t.indexOf(q)>=0)return true;var dq=Q.replace(/\D/g,"");if(dq.length>=4){var tl=String((b.tel||"")+" "+(c&&c.tel||"")).replace(/\D/g,"");if(tl.indexOf(dq)>=0)return true}return false}
+function byId(id){for(var i=0;i<B.length;i++)if(String(B[i].id)===String(id))return B[i];return null}
+function home(){try{return isO()&&tab=="home"}catch(x){return false}}
+function clr(){var v=$("#v");if(v)v.classList.remove("srhon");[].forEach.call(D.querySelectorAll("#v .srhy,#v .srhn,#v .srhk"),function(e){e.classList.remove("srhy","srhn","srhk")})}
+function mark(){clr();if(!OP||!Q.trim())return 0;var v=$("#v");if(!v)return 0;v.classList.add("srhon");var n=0;
+ [].forEach.call(D.querySelectorAll("#v .col"),function(col){var prev=false;[].forEach.call(col.children,function(ch){if(ch.classList.contains("card"))return;
+  if(ch.classList.contains("bkc")){if(prev)ch.classList.add("srhy");return}
+  var ids=ch.hasAttribute("data-id")?[ch]:[].slice.call(ch.querySelectorAll("[data-id]"));prev=false;if(!ids.length)return;
+  var any=false;ids.forEach(function(el){var ok=hit(byId(el.getAttribute("data-id")));if(ok){any=true;el.classList.add("srhk");n++}else if(el!==ch)el.classList.add("srhn")});
+  if(any){ch.classList.add("srhy");prev=true}})});
+ return n}
+function nxt(){var t=new Date(),td=iso(t),hm=("0"+t.getHours()).slice(-2)+":"+("0"+t.getMinutes()).slice(-2);var l=B.filter(function(b){return b&&b.d&&(b.d>td||(b.d==td&&String(b.t||"")>=hm))&&hit(b)}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:String(a.t)<String(b.t)?-1:1});return l[0]||null}
+function lab(b){try{var d=pd(b.d);return d.toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"})+" alle "+b.t}catch(x){return b.d+" "+b.t}}
+var SEL=null,EXP=true;
+function fut(){var t=new Date(),td=iso(t),hm=("0"+t.getHours()).slice(-2)+":"+("0"+t.getMinutes()).slice(-2);return B.filter(function(b){return b&&b.d&&(b.d>td||(b.d==td&&String(b.t||"")>=hm))&&hit(b)}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:String(a.t)<String(b.t)?-1:1})}
+function nm(b){var c=cli(b);return b.c||(c?((c.n||"")+" "+(c.c||"")).trim():"Cliente")}
+function hgt(){var w=$("#srhw");if(w)D.body.style.setProperty("--srhh",(w.offsetHeight+16)+"px")}
+function trova(id){var b=byId(id);if(!b)return;SEL=String(id);EXP=false;var i=$("#srhw input");if(i)i.blur();
+ try{jd(b.d)}catch(x){}
+ setTimeout(function(){run();var el=D.querySelector('#v [data-id="'+SEL+'"]');if(!el){T("Non riesco a mostrare quel giorno nel calendario");return}
+  try{el.scrollIntoView({block:"center",inline:"center"})}catch(x){el.scrollIntoView()}
+  el.classList.remove("srhf");void el.offsetWidth;el.classList.add("srhf")},380)}
+function res(n){var r=$("#srhw .srr");if(!r)return;
+ if(!Q.trim()){r.innerHTML="";hgt();return}
+ var l=fut(),h="";
+ if(!l.length){r.innerHTML='<span>'+(n?"Nessun appuntamento in arrivo (solo passati)":"Nessun appuntamento in arrivo con questo nome")+'</span>';hgt();return}
+ var sb=SEL&&byId(SEL);
+ if(!EXP&&sb){r.innerHTML='<span>Trovato: '+e(nm(sb))+' · '+e(lab(sb))+'</span><button type="button" class="srg" data-s="ls">Lista ('+l.length+')</button>';hgt();return}
+ h='<span>'+(l.length==1?"1 appuntamento in arrivo":l.length+" appuntamenti in arrivo")+'</span><div class="srl">';
+ l.slice(0,30).forEach(function(b){h+='<div class="srw"><div><b>'+e(nm(b))+'</b><small>'+e(lab(b))+'</small></div><button type="button" data-s="tr" data-id="'+e(String(b.id))+'">Trova</button></div>'});
+ if(l.length>30)h+='<small style="padding:4px 8px">…e altri '+(l.length-30)+'. Scrivi più lettere del nome.</small>';
+ r.innerHTML=h+'</div>';hgt()}
+function run(){var n=mark();res(n)}
+function shut(){OP=false;Q="";K=-1;SEL=null;EXP=true;D.body.style.removeProperty("--srhh");var w=$("#srhw");if(w&&w.parentNode)w.parentNode.removeChild(w);D.body.classList.remove("srhop");clr();btn()}
+function open(){if(OP){var i=$("#srhw input");if(i)i.focus();return}OP=true;K=-1;var w=D.createElement("div");w.id="srhw";w.setAttribute("role","search");
+ w.innerHTML='<div class="sri">'+IC+'<input type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Cerca un cliente" aria-label="Cerca un cliente"><button type="button" class="srx" aria-label="Chiudi la ricerca"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="srr" aria-live="polite"></div>';
+ D.body.appendChild(w);D.body.classList.add("srhop");hgt();var i=$("input",w);
+ i.addEventListener("input",function(){Q=i.value;K=-1;SEL=null;EXP=true;run()});i.addEventListener("focus",function(){if(!EXP){EXP=true;run()}});
+ i.addEventListener("keydown",function(ev){if(ev.key=="Enter"){ev.preventDefault();var b=$("#srhw [data-s=tr]");if(b)b.click();else i.blur()}if(ev.key=="Escape")shut()});
+ $(".srx",w).onclick=shut;
+ w.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("[data-s]");if(!t)return;
+  var k=t.getAttribute("data-s");if(k=="tr")trova(t.getAttribute("data-id"));else if(k=="ls"){EXP=true;run()}});
+ btn();setTimeout(function(){try{i.focus()}catch(x){}},30)}
+function btn(){var w=$("#tb3");if(!w)return;var b=$(".tbs",w);if(!b){b=D.createElement("button");b.type="button";b.className="tbs";b.setAttribute("aria-label","Cerca un cliente");b.innerHTML=IC;b.onclick=function(){if(OP)shut();else open()};w.appendChild(b)}b.classList.toggle("on",OP)}
+function tick(){if(busy)return;busy=true;try{if(!home()){if(OP)shut()}else{btn();if(OP)run()}}catch(x){}busy=false}
+var pend=false;function sch(){if(pend)return;pend=true;(window.requestAnimationFrame||setTimeout)(function(){pend=false;tick()})}
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.closest&&t.closest("#srhw"))continue;sch();return}}).observe(D.body,{childList:true,subtree:true})}catch(x){}
+var _R=R;R=function(){var r=_R.apply(this,arguments);sch();return r};
+window.srhOpen=open;window.srhShut=shut;
+sch();
+})();
+</script>
+<!--var BUILD="b2628";-->
 </body></html>
