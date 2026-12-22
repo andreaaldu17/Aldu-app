@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2630";
+var BUILD="b2631";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -5557,5 +5557,45 @@ window.srhOpen=open;window.srhShut=shut;
 sch();
 })();
 </script>
-<!--var BUILD="b2630";-->
+<style id="fng1css">
+/* b2631 Titolare: gli interruttori delle Impostazioni riuniti in una griglia 2x2 come la Lingua */
+#v .fng{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 10px}
+#v .fng .sc.fnt{margin:0 !important;display:flex !important;flex-direction:column !important;align-items:stretch !important;justify-content:space-between;gap:12px;padding:14px 14px 12px !important;cursor:pointer;min-width:0;box-sizing:border-box;height:100%}
+#v .fng .sc.fnt>:first-child{display:block;min-width:0;flex:1 1 auto}
+#v .fng .sc.fnt>:first-child b{display:block;font-size:16px;line-height:1.2}
+#v .fng .sc.fnt>:first-child small{display:block;font-size:12.5px;line-height:1.3;margin-top:5px}
+#v .fng .sc.fnt>.tgl{align-self:flex-start;margin:0}
+#v .fng .sc.fnt.sefh{display:none !important}
+#v .fng .sc.fnt.fon{box-shadow:0 0 0 2px currentColor,0 0 16px rgba(255,255,255,.22)}
+@media (max-width:330px){#v .fng{grid-template-columns:1fr}}
+</style>
+<script id="fng1">
+/* b2631 Titolare: sposta in una griglia "Accendi e spegni" tutte le righe delle Impostazioni con l'interruttore. Si tocca tutto il riquadro. */
+(function(){
+var D=document,busy=false,pend=false;
+function prevH(el){var q=el&&el.previousElementSibling;while(q){if(q.tagName=="H3")return q;q=q.previousElementSibling}return null}
+function lay(){var pg=D.querySelector("#v .pg");if(!pg||!D.getElementById("sefw"))return;
+ var rows=[].filter.call(pg.querySelectorAll(".sc"),function(r){if(r.closest(".fng"))return false;for(var i=0;i<r.children.length;i++)if(r.children[i].classList&&r.children[i].classList.contains("tgl"))return true;return false});
+ var g=pg.querySelector(".fng");if(!rows.length&&!g)return;
+ if(!g){var th=pg.querySelector(".thg"),hL=th&&prevH(th),hA=hL&&prevH(hL),ref=hA||hL||null;
+  var h=D.createElement("h3");h.className=((ref&&ref.className||"")+" fnh").trim();if(ref)h.style.cssText=ref.style.cssText;h.textContent="Accendi e spegni";g=D.createElement("div");g.className="fng";
+  if(ref&&ref.parentNode===pg){pg.insertBefore(h,ref);pg.insertBefore(g,ref)}else{pg.appendChild(h);pg.appendChild(g)}
+  g.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest(".fnt");if(!t||ev.target.closest(".tgl"))return;var b=null;for(var i=0;i<t.children.length;i++)if(t.children[i].classList.contains("tgl"))b=t.children[i];if(b)b.click()})}
+ rows.forEach(function(r){r.classList.add("fnt");g.appendChild(r)});
+ var ob=D.getElementById("obzr");if(ob&&ob.parentNode===g&&g.firstElementChild!==ob)g.insertBefore(ob,g.firstElementChild);
+ [].forEach.call(g.children,function(t){var b=t.querySelector(".tgl");t.classList.toggle("fon",!!(b&&b.classList.contains("on")))});
+ [].forEach.call(pg.querySelectorAll(":scope>h3"),function(x){if(x.classList.contains("fnh"))return;var n=x.nextElementSibling;var empty=!n||n.tagName=="H3";if(empty&&x.style.display!="none")x.style.display="none";else if(!empty&&x.style.display=="none"&&x.hasAttribute("data-fnh"))x.style.display="";if(empty)x.setAttribute("data-fnh","1")})}
+function nz(t){t=String(t||"").toLowerCase();try{t=t.normalize("NFD").replace(/[\u0300-\u036f]/g,"")}catch(x){}return t.replace(/[’']/g," ").replace(/\s+/g," ")}
+function flt(){var g=D.querySelector("#v .fng");if(!g)return;var i=D.querySelector("#sefw input"),q=nz(i&&i.value||"").trim(),ws=q?q.split(/\s+/):[];
+ var h=g.previousElementSibling,hh=ws.length&&h&&ws.every(function(w){return nz(h.textContent).indexOf(w)>=0});
+ [].forEach.call(g.children,function(t){var ok=!ws.length||hh||ws.every(function(w){return nz(t.innerText||t.textContent).indexOf(w)>=0});t.classList.toggle("sefh",!ok)})}
+function tick(){if(busy)return;busy=true;try{lay();flt()}catch(x){}busy=false}
+D.addEventListener("input",function(ev){if(ev.target&&ev.target.closest&&ev.target.closest("#sefw"))setTimeout(flt,0)},true);
+function sch(){if(pend)return;pend=true;(window.requestAnimationFrame||setTimeout)(function(){pend=false;tick()})}
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.closest&&t.closest("#v")){sch();return}}}).observe(D.body,{childList:true,subtree:true})}catch(x){}
+var _R=R;R=function(){var r=_R.apply(this,arguments);sch();return r};
+sch();
+})();
+</script>
+<!--var BUILD="b2631";-->
 </body></html>
