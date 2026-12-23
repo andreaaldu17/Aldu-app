@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2637";
+var BUILD="b2641";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -5861,5 +5861,41 @@ body[data-tab=set] .sc.tp[onclick*="'dlog'"]::before{background-color:#6f7d8c !i
 body[data-tab=set] .sc.tp[onclick*="'sfondi'"]::before{background-color:#d46fc4 !important}
 </style>
 <!-- b2637: meno lavoro inutile nella pagina principale (panchina, lista d attesa, buchi in agenda): meno batteria -->
-<!--var BUILD="b2637";-->
+<style id="tod1css">
+/* b2641 Titolare: tasto "Oggi" in basso a sinistra: compare solo quando scorri lontano da oggi */
+#tbo{position:fixed;left:14px;z-index:99978;display:none;align-items:center;gap:4px;height:46px;padding:0 16px 0 10px;border-radius:23px;border:2px solid #ffd24d;background:linear-gradient(180deg,#2a2412,#120f06);color:#ffd24d;font:800 16px Quicksand,-apple-system,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent}
+#tbo svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#tbo.on{display:inline-flex}
+#tbo:active{transform:scale(.95)}
+@media (prefers-reduced-motion:no-preference){#tbo.on{animation:tbo1 .22s ease-out}}
+@keyframes tbo1{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+</style>
+<script id="tod1">
+/* b2641 Titolare: "Oggi" riporta il calendario al giorno di oggi. Si vede solo se oggi non e piu sullo schermo. */
+(function(){
+var D=document,busy=false,pend=false,SC=null;
+function td(){try{return iso(new Date())}catch(x){return""}}
+function cols(){return D.querySelector("#v .cols")}
+function tcol(){var c=D.querySelector('#v .cols .col[data-d="'+td()+'"]');return c?(c.closest(".dg")||c):null}
+function away(){var s=cols(),c=tcol();if(!s)return false;if(!c)return s.scrollLeft>40;var a=s.getBoundingClientRect(),b=c.getBoundingClientRect();return b.right<a.left+30||b.left>a.right-30}
+function btn(){var b=D.getElementById("tbo");
+ if(!b){b=D.createElement("button");b.type="button";b.id="tbo";b.setAttribute("aria-label","Torna a oggi");b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Oggi';b.onclick=back;D.body.appendChild(b)}
+ return b}
+function upd(){var b=btn();if(!b)return;var on=isO()&&tab=="home"&&!D.querySelector("#shw,#ad1o,#srhw,#dxw")&&away();if(b.classList.contains("on")!==on)b.classList.toggle("on",on);
+ if(on){var sh=D.querySelector(".sheet"),bt=(sh?Math.max(70,innerHeight-sh.getBoundingClientRect().top+12):100)+"px";if(b.style.bottom!==bt)b.style.bottom=bt}}
+function back(){var s=cols(),c=tcol();if(!s)return;var red=false;try{red=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(x){}
+ var to=0;if(c){var a=s.getBoundingClientRect(),b=c.getBoundingClientRect(),pl=parseFloat(getComputedStyle(s).paddingLeft)||0;to=Math.max(0,s.scrollLeft+(b.left-a.left)-pl)}
+ if(c&&!c.previousElementSibling)to=0;
+ var x0=s.scrollLeft,dist=to-x0;if(red||Math.abs(dist)<2){s.scrollLeft=to;upd();return}
+ var T=Math.min(900,350+Math.abs(dist)*.08),t0=null;s.style.scrollBehavior="auto";
+ (function f(now){if(t0==null)t0=now;var k=Math.min(1,(now-t0)/T),e=1-Math.pow(1-k,3);s.scrollLeft=x0+dist*e;if(k<1)requestAnimationFrame(f);else{s.scrollLeft=to;upd()}})(performance.now())}
+function hook(){var s=cols();if(s&&s!==SC){SC=s;s.addEventListener("scroll",function(){if(!pend){pend=true;(window.requestAnimationFrame||setTimeout)(function(){pend=false;upd()})}},{passive:true})}upd()}
+function tick(){if(busy)return;busy=true;try{if(isO())hook()}catch(x){}busy=false}
+var p2=false;function sch(){if(p2)return;p2=true;(window.requestAnimationFrame||setTimeout)(function(){p2=false;tick()})}
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.id=="tbo")continue;if(t&&t.closest&&t.closest("#v")){sch();return}}}).observe(D.body,{childList:true,subtree:true})}catch(x){}
+var _R=R;R=function(){var r=_R.apply(this,arguments);sch();return r};
+sch();
+})();
+</script>
+<!--var BUILD="b2641";-->
 </body></html>
