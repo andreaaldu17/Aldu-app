@@ -1143,7 +1143,9 @@ function ntgShow(){var c=cl1();if(!c||!wpWeb())return;
  var wb=document.getElementById("ntgwb");if(wb)wb.onclick=ntgW;
  document.getElementById("ntgwy").onclick=function(){var c=cl1();if(c){c.ntok=1;sv2()}ntgClose()};
  document.getElementById("ntgwn").onclick=function(){var b=document.getElementById("ntgwb"),m=document.getElementById("ntgwm"),q=document.getElementById("ntgwq");if(q)q.style.display="none";if(b)b.style.display="";if(m)m.textContent="Se non è arrivata: controlla che le notifiche siano consentite nelle Impostazioni dell’iPhone, poi riprova."}}
-function ntgCheck(){try{if(MODE=="owner"||isO())return;if(document.getElementById("nbm")&&!nbSelf(cl1()))nbClose();try{if(!wpDen()){var hs=document.querySelectorAll(".wph");for(var hi=0;hi<hs.length;hi++)hs[hi].parentNode.removeChild(hs[hi])}}catch(x){}var c=cl1(),o=document.getElementById("ntgm");if(c&&c.nt&&wpIs(c.nt)&&wpWeb()){var lv=wpAct()?1:0;if(c.ntl!==lv){c.ntl=lv;sv2()}}if(!c||c.nx||(window.dvAnd&&dvAnd())||(c.st!="ok"&&c.st!="pending")||!wpWeb()){if(o)ntgClose();return}if(c.nt&&c.ntok&&wpIs(c.nt)&&wpAct()){if(o)ntgClose();return}if(o)return;if(!(window.LGX&&LGX.set))return;ntgShow()}catch(x){}}
+/* b2659: sul computer (Mac, Windows) le notifiche non sono obbligatorie */
+function dvPc(){try{var u=navigator.userAgent||"";if(wpIos())return false;if(/Android|iPhone|iPad|iPod|Mobile/i.test(u))return false;return true}catch(x){return false}}
+function ntgCheck(){try{if(MODE=="owner"||isO())return;if(document.getElementById("nbm")&&!nbSelf(cl1()))nbClose();try{if(!wpDen()){var hs=document.querySelectorAll(".wph");for(var hi=0;hi<hs.length;hi++)hs[hi].parentNode.removeChild(hs[hi])}}catch(x){}var c=cl1(),o=document.getElementById("ntgm");if(c&&c.nt&&wpIs(c.nt)&&wpWeb()){var lv=wpAct()?1:0;if(c.ntl!==lv){c.ntl=lv;sv2()}}if(!c||c.nx||(window.dvAnd&&dvAnd())||dvPc()||(c.st!="ok"&&c.st!="pending")||!wpWeb()){if(o)ntgClose();return}if(c.nt&&c.ntok&&wpIs(c.nt)&&wpAct()){if(o)ntgClose();return}if(o)return;if(!(window.LGX&&LGX.set))return;ntgShow()}catch(x){}}
 setInterval(ntgCheck,1500);
 /*CANCELLA PRENOTAZIONI VECCHIE (oltre 2 mesi)*/
 function purOld(){try{if(MODE!="owner"||!isO()||!SY||!SY.init||!PRL)return;var t=new Date();t.setMonth(t.getMonth()-2);var cut=iso(t),n=B.length;
@@ -2053,7 +2055,7 @@ function ntBadge(x){if(x.st=="no")return"";var on=ntAct(x);return'<small style="
 function nbSelf(c){return!!(c&&c.st=="ok"&&!c.nx&&!(window.dvAnd&&dvAnd())&&wpWeb()&&!(c.nt&&c.ntok&&wpIs(c.nt)&&wpAct()))}
 function nbLine(x){return x.st=="ok"&&!x.nx&&x.dv!="a"&&!ntAct(x)?'<small style="font-weight:600;color:#ff6b6b">Appuntamenti bloccati: deve attivare le notifiche</small>':''}
 function nbClose(){var o=document.getElementById("nbm");if(o&&o.parentNode)o.parentNode.removeChild(o)}
-function nbX(){try{if(isO())return false;if(!nbSelf(cl1()))return false;nbShow();return true}catch(x){return false}}
+function nbX(){try{if(isO())return false;if(typeof dvPc=="function"&&dvPc())return false;if(!nbSelf(cl1()))return false;nbShow();return true}catch(x){return false}}
 function nbShow(){if(document.getElementById("nbm"))return;var o=document.createElement("div");o.id="nbm";o.style.cssText="position:fixed;left:0;right:0;top:0;bottom:0;z-index:10000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;font-family:Quicksand,-apple-system,sans-serif";
  var bt="width:100%;padding:14px;border-radius:14px;border:1px solid #555;background:transparent;color:#fff;font:700 16px sans-serif;cursor:pointer;margin-top:10px",wt=bt+";background:#fff;color:#111;border-color:#fff";
  o.innerHTML='<div style="max-width:420px;width:100%;background:#17181b;border:1px solid #333;border-radius:18px;padding:20px;color:#fff"><div style="font:700 22px/1.25 sans-serif;margin-bottom:8px">Appuntamenti bloccati</div>'
@@ -2224,7 +2226,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2658";
+var BUILD="b2659";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -5352,5 +5354,5 @@ sch();
 #bncw .bncall{display:block;width:100%;margin:0 0 10px;min-height:44px}
 #bncw .bncall.on{background:#d9443e!important;color:#fff!important;border-color:#d9443e!important}
 </style>
-<!--var BUILD="b2658";-->
+<!--var BUILD="b2659";-->
 </body></html>
