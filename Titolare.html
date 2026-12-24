@@ -1539,7 +1539,7 @@ function applyPull(z){prStrip(z);try{if(!DLF0)dlBaseB();dlIn(z);if(DLCT)dlCfgNow
    if(ow){Object.keys(U||{}).forEach(function(k){take("u/"+k+"/",U[k])});take("own/",O);
     if(M){SY.mig=true;SK.forEach(function(k){var m=M[k];if(m)Object.keys(m).forEach(function(i){var x=m[i];if(x&&typeof x=="object"&&x.id!=null)rem[k].push(x)})})}}
    else{if(k0)take("u/"+k0+"/",ud);
-    var ids={};rem.bk.forEach(function(x){ids[x.id]=1});Object.keys(d.slots||{}).forEach(function(i){var s=d.slots[i];if(s&&s.id!=null&&!ids[s.id])rem.bk.push({id:s.id,b:s.b,d:s.d,t:s.t,s:s.s,c:"",u:null,anon:1})});
+    var ids={};rem.bk.forEach(function(x){ids[x.id]=1});Object.keys(d.slots||{}).forEach(function(i){var s=d.slots[i];if(s&&s.id!=null&&!ids[s.id])rem.bk.push({id:s.id,b:s.b,d:s.d,t:s.t,s:s.s,c:"",u:null,anon:1,vi:s.vi})});
     var fi={};rem.fx.forEach(function(x){fi[x.id]=1});Object.keys(d.fx||{}).forEach(function(i){var s=d.fx[i];if(s&&s.id!=null&&!fi[s.id]){s.c="";s.anon=1;rem.fx.push(s)}})}
    SK.forEach(function(k){var arr=rem[k];
     if(ow&&first&&!seen)(sget(k)||[]).forEach(function(x){if(x&&x.id!=null&&!arr.some(function(y){return y.id==x.id}))arr.push(x)});
@@ -1548,7 +1548,7 @@ function applyPull(z){prStrip(z);try{if(!DLF0)dlBaseB();dlIn(z);if(DLCT)dlCfgNow
    SY.snap=snap;if(ow)chK=ensK();
   }
   CFGOK=true;var c=d.cfg||(M&&M.cfg);
-  if(c){if(c.logo)C.logo=c.logo;if(c.theme)C.theme=c.theme;try{applyTheme()}catch(x){}try{applyLogo()}catch(x){}if(c.shop!=null)C.shop=c.shop;if(c.promo!=null)C.promo=c.promo;if(c.step!=null)C.step=c.step;if(c.nid!=null)C.nid=c.nid;if(c.hours)C.hours=c.hours;C.barbers=c.barbers||[];C.services=c.services||[];C.blocked=c.blocked||[];if(c.vd)C.set.viewDays=c.vd;C.set.cxm=+c.cx||0;C.gurl=c.gu||"";C.ig=igClean(c.ig||"");C.dx=dxClean(c.dx);C.addr=c.ad||"";C.set.nsm=+c.ns||0;C.set.maxa=+c.ma||0;C.cl=c.cl||null;if(c.nto)C.nto=c.nto;if(c.wpu)C.wpu=c.wpu;C.fe=c.fe||null;if(c.ez!=null)C.ez=+c.ez?1:0;if(c.wr!=null)C.wr=+c.wr?1:0;C.tc=Array.isArray(c.tc)&&c.tc.length?c.tc:null;if(c.ao!=null){C.ao=c.ao?1:0;C.au=c.au||[]}try{applyTheme()}catch(x){}try{fixSv()}catch(x){}SY.cfs=JSON.stringify(cfgObj())}else SY.cfs="";
+  if(c){if(c.logo)C.logo=c.logo;if(c.theme)C.theme=c.theme;try{applyTheme()}catch(x){}try{applyLogo()}catch(x){}if(c.shop!=null)C.shop=c.shop;if(c.promo!=null)C.promo=c.promo;if(c.step!=null)C.step=c.step;if(c.nid!=null)C.nid=c.nid;if(c.hours)C.hours=c.hours;C.barbers=c.barbers||[];C.services=c.services||[];C.blocked=c.blocked||[];if(c.vd)C.set.viewDays=c.vd;C.set.cxm=+c.cx||0;C.gurl=c.gu||"";C.ig=igClean(c.ig||"");C.dx=dxClean(c.dx);C.addr=c.ad||"";C.set.nsm=+c.ns||0;C.set.maxa=+c.ma||0;C.cl=c.cl||null;if(c.nto)C.nto=c.nto;if(c.wpu)C.wpu=c.wpu;C.fe=c.fe||null;if(c.ez!=null)C.ez=+c.ez?1:0;if(c.wr!=null)C.wr=+c.wr?1:0;C.tc=Array.isArray(c.tc)&&c.tc.length?c.tc:null;C.vip=Array.isArray(c.vip)?c.vip.filter(function(i){return i!=null}):[];C.vw=Array.isArray(c.vw)?c.vw.filter(function(p){return p&&p.f&&p.u}):[];if(c.ao!=null){C.ao=c.ao?1:0;C.au=c.au||[]}try{applyTheme()}catch(x){}try{fixSv()}catch(x){}SY.cfs=JSON.stringify(cfgObj())}else SY.cfs="";
   if(hasP){var pa=Object.keys(P||{}).map(function(i){return P[i]}).filter(function(x){return x&&typeof x=="object"}).sort(function(a,b){return ordp(a)-ordp(b)});SY.psn=smap(pa);spv(d.pv||0);C.products=pa;C.cover=(P&&typeof P.cover=="string")?P.cover:"";SY.cvs=C.cover}
   else if(first){var kp=d.pv&&d.pv==SY.pv&&C.products&&C.products.length;SY.psn=kp?smap(C.products):{};if(kp)SY.cvs=C.cover||""}
   lsave();try{dlDet()}catch(x){}try{dlBaseB();dlBaseC()}catch(x){}
@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2651";
+var BUILD="b2653";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -5979,5 +5979,208 @@ if(typeof dlItem=="function"){var _i=dlItem;dlItem=function(en){var h=_i.apply(t
 .dbkh b{display:block;color:#ff8a8a;font:800 14px/1.3 Quicksand,sans-serif;margin-bottom:4px}
 .dbkh small{display:block;color:#f1d0d0;font:600 13.5px/1.45 Quicksand,sans-serif}
 </style>
-<!--var BUILD="b2651";-->
+<script id="vip1">
+/* b2653/b2654 Amici: giorni riservati agli amici, che si sbloccano al giorno e all'ora decisi dal titolare */
+(function(){
+var D0=document,OFF=0;
+if(typeof cfgObj=="function"){var _co=cfgObj;cfgObj=function(){var o=_co.apply(this,arguments);try{var v=(C.vip||[]);if(isO()&&C.clients&&C.clients.length){var ok={};C.clients.forEach(function(c){if(c&&c.st=="ok")ok[String(c.id)]=1});v=v.filter(function(i){return ok[String(i)]})}o.vip=v.slice(0,800);o.vw=(C.vw||[]).slice(0,40)}catch(x){}return o}}
+/* nei posti pubblici si segna se l'appuntamento e' di un amico (solo il numero, niente nome), cosi' gli altri sanno quando tutti hanno prenotato */
+if(typeof slotOf=="function"){var _so=slotOf;slotOf=function(x){var o=_so.apply(this,arguments);try{if(x&&x.u!=null&&(C.vip||[]).some(function(i){return String(i)==String(x.u)}))o.vi=x.u}catch(e){}return o}}
+function now(){return Date.now()+OFF}
+function pms(s){var m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(s||"");return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]).getTime():0}
+function me(){try{return(!isO()&&typeof cl1=="function")?cl1():null}catch(x){return null}}
+function fri(){var c=me();if(!c)return false;return(C.vip||[]).some(function(i){return String(i)==String(c.id)})}
+function per(ds){var a=C.vw||[];for(var i=0;i<a.length;i++){var p=a[i];if(p&&p.f&&p.u&&ds>=p.f&&ds<=p.u)return p}return null}
+function vok(){var ids=(C.vip||[]).map(String);return ids}
+function done(p){var ids=vok();if(!ids.length)return true;var got={};(B||[]).forEach(function(x){if(!x||!x.d||x.d<p.f||x.d>p.u)return;var u=x.anon?x.vi:x.u;if(u!=null)got[String(u)]=1});return ids.every(function(i){return got[i]})}
+function lock(ds){try{if(isO())return null;var p=per(ds);if(!p)return null;var f=fri();
+ if(f&&!p.fa)return null;if(!f&&!p.oa)return{nv:1,p:p};
+ if(!f&&p.wa&&done(p))return null;
+ var t=pms(f?p.fa:p.oa);if(!t||now()>=t)return null;return{at:t,s:f?p.fa:p.oa,p:p,wa:!f&&p.wa?1:0}}catch(x){return null}}
+function early(ds){try{if(isO()||!fri())return null;var p=per(ds);if(!p||lock(ds))return null;if(!p.oa)return p;if(p.wa&&done(p))return null;if(now()<pms(p.oa))return p;return null}catch(x){return null}}
+window.vipDone=done;
+window.vipLock=lock;window.vipEarly=early;window.vipNow=now;
+if(typeof frd=="function"){var _f=frd;frd=function(ds){if(lock(ds))return[];return _f.apply(this,arguments)}}
+function fix(){var have={},t0=iso(new Date());
+ D=D.filter(function(d){var l=lock(iso(d));return!(l&&l.nv)});D.forEach(function(d){have[iso(d)]=1});
+ (C.vw||[]).forEach(function(p){if(!p||!p.f||!p.u||p.u<t0)return;var d=pd(p.f>t0?p.f:t0),n=0;
+  while(iso(d)<=p.u&&n<70){var ds=iso(d);n++;if(!have[ds]&&!lock(ds)&&!blk(ds)&&anyO(d.getDay(),ds)){D.push(new Date(d.getFullYear(),d.getMonth(),d.getDate()));have[ds]=1}d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)}});
+ D.sort(function(a,b){return a-b});if(di>=D.length)di=0}
+if(typeof days=="function"){var _d=days;days=function(){var r=_d.apply(this,arguments);try{if(!isO())fix()}catch(x){}return r}}
+var MSG="Questo giorno non è ancora prenotabile";
+if(typeof conf=="function"){var _c=conf;conf=function(){try{if(!isO()&&pick&&lock(pick.d)){pick=null;T(MSG);R();return}}catch(x){}return _c.apply(this,arguments)}}
+if(typeof window.wzConf=="function"){var _w=window.wzConf;window.wzConf=function(){try{var W=window.WZ;if(!isO()&&W&&W.d&&lock(W.d)){W.t=null;W.tb=null;T(MSG);R();return}}catch(x){}return _w.apply(this,arguments)}}
+function hm(t){var d=new Date(t);return("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function rg(p){return p.f==p.u?lab(p.f):lab(p.f)+" – "+lab(p.u)}
+/* disegno: lucchetto sui giorni chiusi, stellina sui giorni in anticipo, avviso in alto per gli amici */
+var rq=0;
+function tick(){rq=0;if(isO())return;
+ [].forEach.call(D0.querySelectorAll("#v .col[data-d]"),function(cl){var ds=cl.getAttribute("data-d"),l=lock(ds),ea=early(ds),sg=l?("L"+l.at):ea?"E":"",k;
+  if(cl.__vs===sg)return;cl.__vs=sg;
+  cl.classList.toggle("vlk",!!l);cl.classList.toggle("vipd",!!ea);
+  k=cl.querySelector(".vlkb");if(k)k.remove();k=cl.querySelector(".vipe");if(k)k.remove();
+  if(l){var b=D0.createElement("div");b.className="vlkb";var dd=new Date(l.at),ids=iso(dd);b.innerHTML='<i aria-hidden="true">🔒</i><b>'+(l.wa?'Si apre entro':'Si apre')+'</b><span>'+e(lab(ids))+'</span> <span>alle</span> <span>'+e(hm(l.at))+'</span>';var cd=cl.querySelector(".card");if(cd&&cd.nextSibling)cl.insertBefore(b,cd.nextSibling);else cl.appendChild(b)}
+  if(ea){var dt=cl.querySelector(".card .dt");if(dt){var s=D0.createElement("span");s.className="vipe";s.textContent="★ in anticipo";dt.parentNode.insertBefore(s,dt.nextSibling)}}});
+ var bs=D0.querySelector("#v .bs"),bn0=D0.getElementById("vipban"),ps=[],t0=iso(new Date());
+ if(bs&&fri())(C.vw||[]).forEach(function(p){if(p&&p.u>=t0&&early(p.f>t0?p.f:t0))ps.push(p)});
+ var sig=ps.map(rg).join("|");
+ if(!ps.length){if(bn0)bn0.remove()}
+ else if(!bn0||bn0.__s!==sig||bn0.nextSibling!==bs){if(bn0)bn0.remove();bn0=D0.createElement("div");bn0.id="vipban";bn0.__s=sig;bn0.innerHTML='<b>★ Hai la precedenza</b><span>Puoi già prenotare questi giorni, prima degli altri clienti:</span><span class="vipr">'+ps.map(function(p){return e(rg(p))}).join(" · ")+'</span>';bs.parentNode.insertBefore(bn0,bs)}}
+function sch(){if(!rq)rq=requestAnimationFrame(tick)}
+if(typeof R=="function"){var _R=R;R=function(){var r=_R.apply(this,arguments);sch();return r}}
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.closest&&t.closest("#v")){sch();return}}}).observe(D0.body,{childList:true,subtree:true})}catch(x){}
+/* quando arriva l'ora, si sblocca da solo */
+var LS="";function st(){try{if(isO())return"";var f=fri();return(f?"F":"N")+(C.vw||[]).map(function(p){var l=lock(p.f);return p.f+p.u+(l?(l.nv?"n":"l"):"o")}).join(",")}catch(x){return""}}
+setInterval(function(){var s=st();if(s!==LS){LS=s;try{days();R()}catch(x){}}},10000);
+/* ora del server, cosi' cambiare l'ora del telefono non sblocca prima */
+function srv(){try{var k=typeof myK=="function"&&myK();if(!k||!SY||!SY.url)return;var t0=Date.now();
+ fetch(SY.url+"/u/"+k+"/dl/tz0.json",{method:"PUT",body:JSON.stringify({".sv":"timestamp"})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(v){var t1=Date.now();v=+v;if(v>1e12){var o=v-(t0+t1)/2;var old=OFF;OFF=Math.abs(o)<60000?0:o;if(OFF!==old){try{days();R()}catch(x){}}}}).catch(function(){})}catch(x){}}
+setTimeout(srv,2500);setInterval(srv,600000);D0.addEventListener("visibilitychange",function(){if(!D0.hidden)setTimeout(srv,800)});
+sch();
+})();
+</script>
+<style id="vip1css">
+#v .col.vlk .sl,#v .col.vlk .none,#v .col.vlk .bncsl,#v .col.vlk .lp{display:none!important}
+#v .col.vlk>.card>*:not(.dt){display:none!important}
+#v .vlkb{margin:8px 0;padding:22px 8px;border-radius:14px;border:1.5px dashed rgba(127,127,127,.55);text-align:center;opacity:.9;font:700 14px/1.45 Quicksand,sans-serif}
+#v .vlkb i{display:block;font-style:normal;font-size:24px;margin-bottom:4px}
+#v .vlkb b{display:block}
+#v .vipe{display:block;margin-top:2px;color:#d9a030;font:800 11.5px Quicksand,sans-serif}
+#v .col.vipd>.card{box-shadow:inset 0 0 0 1.5px rgba(217,160,48,.85)}
+#vipban{margin:0 0 12px;padding:12px 14px;border-radius:16px;background:rgba(217,160,48,.13);border:1px solid rgba(217,160,48,.6);font:600 14px/1.4 Quicksand,sans-serif}
+#vipban b{display:block;color:#d9a030;font-size:16px;font-weight:800;margin-bottom:2px}
+#vipban span{display:block}#vipban .vipr{font-weight:800;margin-top:2px}
+</style>
+<script id="vip1o">
+/* b2653 Titolare: pagina "Amici" (lista con stelle + giorni riservati con giorno e ora di sblocco) */
+(function(){
+var D0=document,FM=null,ED=null,QQ="",DEL=null,busy=0,pend=0;
+function $(s,r){return(r||D0).querySelector(s)}
+var BK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+function t0(){return iso(new Date())}
+function add(ds,n){var d=pd(ds);return iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n))}
+function blank(){return{f:"",u:"",fm:"now",fd:t0(),ft:"10:00",om:"at",od:"",ot:"10:00",odm:0}}
+function dod(){if(!FM.f||FM.odm||FM.om=="never")return;var d=add(FM.f,FM.om=="all"?-1:-7),tm=add(t0(),1);FM.od=d<tm?tm:d}
+function at(s){var m=/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})$/.exec(s||"");return m?lab(m[1])+" alle "+m[2]:""}
+function rg(p){return p.f==p.u?lab(p.f):lab(p.f)+" – "+lab(p.u)}
+function isF(id){return(C.vip||[]).some(function(i){return String(i)==String(id)})}
+function cls(){var o=$("#vipo");if(o)o.remove();D0.body.classList.remove("vipop")}
+function list(){var q=QQ.toLowerCase().trim(),a=(C.clients||[]).filter(function(c){return c&&c.st=="ok"});
+ if(q)a=a.filter(function(c){return((c.n||"")+" "+(c.c||"")+" "+(c.tel||"")).toLowerCase().indexOf(q)>=0});
+ a.sort(function(x,y){var fx=isF(x.id),fy=isF(y.id);if(fx!=fy)return fx?-1:1;return((x.n||"")+(x.c||"")).localeCompare((y.n||"")+(y.c||""))});
+ var h=a.slice(0,200).map(function(c){var on=isF(c.id),nm=((c.n||"")+" "+(c.c||"")).trim()||"—";
+  return'<div class="vipc"><span class="vipa">'+e(nm.charAt(0).toUpperCase())+'</span><span class="vipn"><b>'+e(nm)+'</b><small>'+e(c.tel||"")+'</small></span><button type="button" class="vips'+(on?' on':'')+'" data-a="st" data-id="'+e(c.id)+'" aria-pressed="'+(on?'true':'false')+'" aria-label="'+(on?'Togli dagli amici':'Aggiungi agli amici')+'">'+(on?'★':'☆')+'</button></div>'}).join("");
+ return h||'<p class="vipm">Nessun cliente trovato.</p>'}
+function stat(p){var ids=(C.vip||[]).filter(function(i){return(C.clients||[]).some(function(c){return c&&c.st=="ok"&&String(c.id)==String(i)})}),got={};
+ (B||[]).forEach(function(x){if(x&&x.u!=null&&x.d>=p.f&&x.d<=p.u)got[String(x.u)]=1});
+ var miss=ids.filter(function(i){return!got[String(i)]}).map(function(i){var c=cbyid(i);return c?((c.n||"")+" "+(c.c||"")).trim():""}).filter(Boolean);
+ if(!ids.length)return'<small class="vipok">Nessun amico nella lista: i giorni sono aperti a tutti.</small>';
+ if(!miss.length)return'<small class="vipok">✓ Tutti gli amici hanno prenotato: ora è aperto a tutti.</small>';
+ return'<small class="vipwt"><span>Hanno prenotato</span> '+(ids.length-miss.length)+' <span>su</span> '+ids.length+' · <span>Mancano</span>: '+e(miss.join(", "))+'</small>'}
+function cnt(){var n=(C.vip||[]).filter(function(i){return(C.clients||[]).some(function(c){return c&&String(c.id)==String(i)})}).length;return n}
+function pers(){var t=t0(),a=(C.vw||[]).filter(function(p){return p&&p.u>=t});
+ if(!a.length)return'<p class="vipm">Nessun periodo per ora.</p>';
+ return a.map(function(p){var dz=DEL===p.id;return'<div class="vipp"><span class="vipst">★</span><span class="vipn"><b>'+e(rg(p))+'</b><small><span>Amici</span>: '+(p.fa?'<span>dal</span> '+e(at(p.fa)):'<span>da subito</span>')+'</small><small><span>Altri clienti</span>: '+(p.oa?(p.wa?'<span>quando hanno prenotato tutti gli amici, al più tardi dal</span> '+e(at(p.oa)):'<span>dal</span> '+e(at(p.oa))):'<span>mai, solo amici</span>')+'</small>'+(p.wa?stat(p):'')+'</span>'
+  +'<span class="vipbt"><button type="button" class="vipg" data-a="ed" data-id="'+p.id+'">Modifica</button><button type="button" class="vipg vipdl'+(dz?' on':'')+'" data-a="dl" data-id="'+p.id+'">'+(dz?'Tocca ancora per eliminare':'Elimina')+'</button></span></div>'}).join("")}
+function chip(k,v,t){return'<button type="button" class="vipk'+(FM[k]==v?' on':'')+'" data-a="ch" data-k="'+k+'" data-v="'+v+'">'+t+'</button>'}
+function form(){var f=FM;return'<div class="vipf"><h4>'+(ED?'Modifica periodo':'Nuovo periodo')+'</h4>'
+ +'<div class="vip2"><label><small>Dal</small><input type="date" data-k="f" value="'+e(f.f)+'"></label><label><small>Al</small><input type="date" data-k="u" value="'+e(f.u)+'"></label></div>'
+ +'<p class="vipq">Gli amici possono prenotare</p><div class="vipks">'+chip("fm","now","Da subito")+chip("fm","at","Da un giorno e un’ora")+'</div>'
+ +(f.fm=="at"?'<div class="vip2"><label><small>Giorno</small><input type="date" data-k="fd" value="'+e(f.fd)+'"></label><label><small>Ora</small><input type="time" data-k="ft" value="'+e(f.ft)+'"></label></div>':'')
+ +'<p class="vipq">Tutti gli altri clienti</p><div class="vipks">'+chip("om","at","Da un giorno e un’ora")+chip("om","all","Quando hanno prenotato tutti gli amici")+chip("om","never","Mai, solo amici")+'</div>'
+ +(f.om=="all"?'<p class="vipm" style="margin-bottom:8px">Se qualche amico non prenota, i giorni si aprono comunque a tutti:</p>':'')
+ +(f.om=="at"||f.om=="all"?'<div class="vip2"><label><small>Giorno</small><input type="date" data-k="od" value="'+e(f.od)+'"></label><label><small>Ora</small><input type="time" data-k="ot" value="'+e(f.ot)+'"></label></div>':'')
+ +'<p class="viper" id="viper" role="alert"></p><button type="button" class="vipsv" data-a="sv">'+(ED?'Salva le modifiche':'Salva il periodo')+'</button>'+(ED?'<button type="button" class="vipg vipcn" data-a="cn">Annulla modifica</button>':'')+'</div>'}
+function draw(keep){var o=$("#vipo"),sy=o?o.scrollTop:0;if(!o){o=D0.createElement("div");o.id="vipo";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Amici");D0.body.appendChild(o);D0.body.classList.add("vipop");wire(o)}
+ o.innerHTML='<div class="viph"><button type="button" class="vipx" data-a="x" aria-label="Indietro">'+BK+'</button><h2>Amici</h2></div><div class="vipb">'
+ +'<div class="vipcd"><h3>Giorni per gli amici</h3><p class="vipm">Scegli dei giorni che gli amici possono prenotare prima degli altri. Decidi tu il giorno e l’ora in cui si sbloccano.</p>'+pers()+form()+'</div>'
+ +'<div class="vipcd"><h3>Amici <span class="vipnum">'+cnt()+'</span></h3><p class="vipm">Tocca la stella per dare la precedenza a un cliente. Vale anche per i familiari che prenota lui. Gli amici non vedono chi altro è nella lista.</p><input type="search" class="vipq2" placeholder="Cerca nome o telefono" value="'+e(QQ)+'" data-k="q"><div id="vipl">'+list()+'</div></div>'
+ +'</div>';if(keep)o.scrollTop=sy}
+function err(t){var p=$("#viper");if(p){p.textContent=t;p.scrollIntoView({block:"center",behavior:"smooth"})}}
+function save(){var f=FM,t=t0();
+ if(!f.f||!f.u)return err("Scegli il primo e l’ultimo giorno.");
+ if(f.u<f.f)return err("L’ultimo giorno viene prima del primo.");
+ if(f.u<t)return err("Questi giorni sono già passati.");
+ if((pd(f.u)-pd(f.f))/864e5>62)return err("Al massimo due mesi per periodo.");
+ if(f.fm=="at"&&(!f.fd||!f.ft))return err("Scegli giorno e ora per gli amici.");
+ if((f.om=="at"||f.om=="all")&&(!f.od||!f.ot))return err(f.om=="all"?"Scegli giorno e ora in cui si apre comunque a tutti.":"Scegli giorno e ora per gli altri clienti.");
+ var fa=f.fm=="at"?f.fd+"T"+f.ft:"",oa=(f.om=="at"||f.om=="all")?f.od+"T"+f.ot:"";
+ if(fa&&oa&&fa>=oa)return err("Gli amici devono poter prenotare prima degli altri clienti.");
+ var nw=new Date(),ns=iso(nw)+"T"+("0"+nw.getHours()).slice(-2)+":"+("0"+nw.getMinutes()).slice(-2);
+ if(oa&&oa<=ns&&!(ED&&(C.vw||[]).some(function(x){return x.id===ED&&x.oa===oa})))return err("Il giorno e l’ora per gli altri clienti sono già passati: scegline di futuri.");
+ var clash=(C.vw||[]).filter(function(p){return p&&p.id!==ED&&p.u>=t&&!(f.u<p.f||f.f>p.u)})[0];
+ if(clash)return err("Questi giorni sono già in un altro periodo ("+rg(clash)+").");
+ var p={id:ED||Date.now(),f:f.f,u:f.u,fa:fa,oa:oa};if(f.om=="all")p.wa=1;
+ C.vw=(C.vw||[]).filter(function(x){return x&&x.id!==p.id&&x.u>=t});C.vw.push(p);C.vw.sort(function(a,b){return a.f<b.f?-1:1});
+ sv2();T(ED?"Periodo modificato":"Periodo salvato");ED=null;FM=blank();DEL=null;draw(1)}
+function wire(o){
+ o.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-a]");if(!b)return;var a=b.getAttribute("data-a"),id=b.getAttribute("data-id");
+  if(a=="x"){cls();return}
+  if(a=="ch"){FM[b.getAttribute("data-k")]=b.getAttribute("data-v");dod();draw(1);return}
+  if(a=="sv"){save();return}
+  if(a=="cn"){ED=null;FM=blank();draw(1);return}
+  if(a=="ed"){var p=(C.vw||[]).filter(function(x){return String(x.id)==id})[0];if(!p)return;ED=p.id;DEL=null;
+   FM={f:p.f,u:p.u,fm:p.fa?"at":"now",fd:p.fa?p.fa.slice(0,10):t0(),ft:p.fa?p.fa.slice(11):"10:00",om:p.oa?(p.wa?"all":"at"):"never",od:p.oa?p.oa.slice(0,10):add(p.f,-7),ot:p.oa?p.oa.slice(11):"10:00",odm:1};draw(1);var fm=$("#vipo .vipf");if(fm)fm.scrollIntoView({block:"start",behavior:"smooth"});return}
+  if(a=="dl"){if(DEL!==+id&&String(DEL)!==id){DEL=+id;draw(1);setTimeout(function(){if(String(DEL)===id){DEL=null;if($("#vipo"))draw(1)}},4000);return}
+   C.vw=(C.vw||[]).filter(function(x){return String(x.id)!==id});if(String(ED)===id){ED=null;FM=blank()}DEL=null;sv2();T("Periodo eliminato");draw(1);return}
+  if(a=="st"){var v=C.vip||[],on=v.some(function(i){return String(i)==id});
+   var c=(C.clients||[]).filter(function(x){return x&&String(x.id)==id})[0];if(!c)return;
+   C.vip=on?v.filter(function(i){return String(i)!=id}):v.concat([c.id]);sv2();
+   var l=$("#vipl"),sy=o.scrollTop;if(l)l.innerHTML=list();var nn=$("#vipo .vipnum");if(nn)nn.textContent=cnt();o.scrollTop=sy;
+   T(on?"Tolto dagli amici":"Aggiunto agli amici");return}});
+ o.addEventListener("input",function(ev){var k=ev.target.getAttribute&&ev.target.getAttribute("data-k");if(!k)return;
+  if(k=="q"){QQ=ev.target.value;var l=$("#vipl");if(l)l.innerHTML=list();return}
+  FM[k]=ev.target.value;if(k=="od"||k=="ot")FM.odm=1;if(k=="f"){if(!FM.u||FM.u<FM.f)FM.u=FM.f;dod();draw(1)}})}
+D0.addEventListener("keydown",function(ev){if(ev.key=="Escape"&&$("#vipo"))cls()});
+window.vipOpen=function(){if(!isO())return;FM=blank();ED=null;QQ="";DEL=null;draw()};
+/* voce nelle Impostazioni */
+function row(){var d=D0.createElement("div");d.className="sc tp";d.id="vipr";d.setAttribute("role","button");d.tabIndex=0;d.innerHTML='<span><b>Amici</b><small>Dai la precedenza ad alcuni clienti nei giorni di festa</small></span>';d.onclick=window.vipOpen;d.onkeydown=function(ev){if(ev.key=="Enter"||ev.key==" "){ev.preventDefault();window.vipOpen()}};return d}
+function lay(){var pg=$("#v .pg");if(!pg||!$("#sefw")||$("#vipr",pg))return;var a=$("#cdvr",pg)||pg.querySelector('.sc.tp[onclick*="\'fid\'"]');if(a)a.parentNode.insertBefore(row(),a.nextSibling)}
+function tick(){if(busy)return;busy=1;try{if(isO())lay();else if($("#vipo"))cls()}catch(x){}busy=0}
+function sch(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;tick()})}
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.closest&&t.closest("#v")){sch();return}}}).observe(D0.body,{childList:true,subtree:true})}catch(x){}
+if(typeof R=="function"){var _R=R;R=function(){var r=_R.apply(this,arguments);sch();return r}}
+sch();
+})();
+</script>
+<style id="vip1ocss">
+.sc.tp#vipr::before{display:block;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dedede' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/%3E%3C/svg%3E")}
+body .sc.tp#vipr::before{background-color:#d9a030!important}
+body.vipop #v3tb{visibility:hidden}
+#vipo{position:fixed;inset:0;z-index:9991;background:#0d0d0e;color:#f2f2f2;overflow:auto;-webkit-overflow-scrolling:touch;font-family:Quicksand,-apple-system,sans-serif;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px);box-sizing:border-box}
+#vipo .viph{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;background:rgba(13,13,14,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#vipo .viph h2{margin:0;font-size:22px;font-weight:700}
+#vipo .vipx{flex:none;width:44px;height:44px;border-radius:14px;border:0;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+#vipo .vipx svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#vipo .vipb{max-width:560px;margin:0 auto;padding:6px 16px 0;display:flex;flex-direction:column;gap:16px}
+#vipo .vipcd{background:#1a1a1c;border:1px solid #2b2b2e;border-radius:22px;padding:16px}
+#vipo h3{margin:0 0 6px;font-size:19px}#vipo .vipnum{display:inline-block;min-width:26px;padding:1px 8px;border-radius:10px;background:rgba(217,160,48,.2);color:#f0c060;font-size:15px;text-align:center}
+#vipo h4{margin:0 0 10px;font-size:17px}
+#vipo .vipm{margin:0 0 12px;color:#a9a39a;font-size:14px;line-height:1.45}
+#vipo .vipp{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;padding:12px;border-radius:16px;background:rgba(217,160,48,.09);border:1px solid rgba(217,160,48,.45);margin-bottom:10px}
+#vipo .vipst{color:#f0c060;font-size:22px;line-height:1}
+#vipo .vipn{flex:1;min-width:0}#vipo .vipn b{display:block;font-size:16px;overflow-wrap:anywhere}#vipo .vipn small{display:block;color:#cdbf9b;font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
+#vipo .vipbt{display:flex;gap:8px;width:100%}
+#vipo .vipg{flex:1;min-height:42px;padding:8px 10px;border-radius:12px;border:1.5px solid #444;background:transparent;color:#fff;font:700 14px Quicksand,sans-serif;cursor:pointer}
+#vipo .vipdl{color:#ff8a8a;border-color:rgba(255,90,90,.5)}#vipo .vipdl.on{background:#d9443e;color:#fff;border-color:#d9443e}
+#vipo .vipf{margin-top:6px;padding:14px;border-radius:16px;background:#121213;border:1px solid #2e2e31}
+#vipo .vip2{display:flex;gap:10px;margin-bottom:12px}#vipo .vip2 label{flex:1;min-width:0}
+#vipo .vip2 small{display:block;color:#8d877e;font-size:12.5px;margin:0 0 4px 2px}
+#vipo input[type=date],#vipo input[type=time],#vipo .vipq2{width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid #3a3a3d;background:#0d0d0e;color:#fff;font:700 16px Quicksand,sans-serif;color-scheme:dark}
+#vipo .vipq2{margin-bottom:10px}
+#vipo .vipq{margin:2px 0 8px;font-weight:800;font-size:14.5px;color:#ddd}
+#vipo .vipks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#vipo .vipk{min-height:42px;padding:8px 12px;border-radius:12px;border:1.5px solid #444;background:transparent;color:#ccc;font:700 14px Quicksand,sans-serif;cursor:pointer}
+#vipo .vipk.on{background:#fff;color:#111;border-color:#fff}
+#vipo .viper{margin:0 0 8px;color:#ff8a8a;font-weight:700;font-size:14px;min-height:0}#vipo .viper:empty{display:none}
+#vipo .vipsv{width:100%;min-height:50px;border-radius:16px;border:0;background:#fff;color:#111;font:800 16px Quicksand,sans-serif;cursor:pointer}
+#vipo .vipcn{width:100%;margin-top:8px}
+#vipo .vipn small.vipok{color:#7bd88f;font-weight:700;margin-top:4px}#vipo .vipn small.vipwt{color:#f0c060;font-weight:700;margin-top:4px}
+#vipo .vipc{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:#141415;border:1px solid #2a2a2c;margin-bottom:8px}
+#vipo .vipa{flex:none;width:40px;height:40px;border-radius:50%;background:#2a2a2c;display:flex;align-items:center;justify-content:center;font-weight:800}
+#vipo .vips{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid #444;background:transparent;color:#777;font-size:22px;cursor:pointer}
+#vipo .vips.on{background:rgba(217,160,48,.18);border-color:#d9a030;color:#f0c060}
+#vipo button:focus-visible,#vipo input:focus-visible{outline:2.5px solid #f0c060;outline-offset:2px}
+</style>
+<!--var BUILD="b2653";-->
 </body></html>
