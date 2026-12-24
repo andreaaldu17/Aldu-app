@@ -2224,7 +2224,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2654";
+var BUILD="b2656";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -5302,9 +5302,9 @@ function tick(){rq=0;if(isO())return;
   if(ea){var dt=cl.querySelector(".card .dt");if(dt){var s=D0.createElement("span");s.className="vipe";s.textContent="★ in anticipo";dt.parentNode.insertBefore(s,dt.nextSibling)}}});
  var bs=D0.querySelector("#v .bs"),bn0=D0.getElementById("vipban"),ps=[],t0=iso(new Date());
  if(bs&&fri())(C.vw||[]).forEach(function(p){if(p&&p.u>=t0&&early(p.f>t0?p.f:t0))ps.push(p)});
- var sig=ps.map(rg).join("|");
- if(!ps.length){if(bn0)bn0.remove()}
- else if(!bn0||bn0.__s!==sig||bn0.nextSibling!==bs){if(bn0)bn0.remove();bn0=D0.createElement("div");bn0.id="vipban";bn0.__s=sig;bn0.innerHTML='<b>★ Hai la precedenza</b><span>Puoi già prenotare questi giorni, prima degli altri clienti:</span><span class="vipr">'+ps.map(function(p){return e(rg(p))}).join(" · ")+'</span>';bs.parentNode.insertBefore(bn0,bs)}}
+ var sig=ps.map(rg).join("|"),hid="";try{hid=localStorage.getItem("vipbx")||""}catch(x){}
+ if(!ps.length||hid===sig){if(bn0)bn0.remove()}
+ else if(!bn0||bn0.__s!==sig||bn0.nextSibling!==bs){if(bn0)bn0.remove();bn0=D0.createElement("div");bn0.id="vipban";bn0.__s=sig;bn0.innerHTML='<span class="vipt"><b>★ Hai la precedenza</b> <span class="vipr">'+ps.map(function(p){return e(rg(p))}).join(" · ")+'</span></span><button type="button" class="vipbx" aria-label="Chiudi">×</button>';bn0.querySelector(".vipbx").onclick=function(){try{localStorage.setItem("vipbx",sig)}catch(x){}bn0.remove()};bs.parentNode.insertBefore(bn0,bs)}}
 function sch(){if(!rq)rq=requestAnimationFrame(tick)}
 if(typeof R=="function"){var _R=R;R=function(){var r=_R.apply(this,arguments);sch();return r}}
 try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.closest&&t.closest("#v")){sch();return}}}).observe(D0.body,{childList:true,subtree:true})}catch(x){}
@@ -5326,9 +5326,9 @@ sch();
 #v .vlkb b{display:block}
 #v .vipe{display:block;margin-top:2px;color:#d9a030;font:800 11.5px Quicksand,sans-serif}
 #v .col.vipd>.card{box-shadow:inset 0 0 0 1.5px rgba(217,160,48,.85)}
-#vipban{margin:0 0 12px;padding:12px 14px;border-radius:16px;background:rgba(217,160,48,.13);border:1px solid rgba(217,160,48,.6);font:600 14px/1.4 Quicksand,sans-serif}
-#vipban b{display:block;color:#d9a030;font-size:16px;font-weight:800;margin-bottom:2px}
-#vipban span{display:block}#vipban .vipr{font-weight:800;margin-top:2px}
+#vipban{display:flex;align-items:center;gap:6px;margin:0 0 8px;padding:6px 4px 6px 12px;border-radius:14px;background:rgba(217,160,48,.13);border:1px solid rgba(217,160,48,.6);font:700 14px/1.3 Quicksand,sans-serif}
+#vipban .vipt{flex:1;min-width:0}#vipban b{color:#d9a030;font-weight:800}#vipban .vipr{font-weight:700}
+#vipban .vipbx{flex:none;width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:inherit;opacity:.7;font:700 22px/1 Quicksand,sans-serif;cursor:pointer}
 </style>
-<!--var BUILD="b2654";-->
+<!--var BUILD="b2656";-->
 </body></html>
