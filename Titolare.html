@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2646";
+var BUILD="b2649";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -5925,7 +5925,20 @@ function sch(){if(!rq)rq=requestAnimationFrame(tick)}
 if(typeof R=="function"){var _R=R;R=function(){var r=_R.apply(this,arguments);sch();return r}}
 if(typeof acR=="function"){var _a=acR;acR=function(){var r=_a.apply(this,arguments);sch();return r}}
 try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.closest&&(t.closest("#v")||t.closest("#ac"))){sch();return}}}).observe(D0.body,{childList:true,subtree:true})}catch(x){}
-sch();window.dbkPair=pair;
+/* b2649: se il Titolare e' aperto, toglie lui la prenotazione arrivata dopo e manda la notifica a quel cliente */
+var DONE={};
+function auto(){try{if(!isO())return;var t0=iso(new Date()),st=+C.step||20,hit=null,first=null;
+ B.forEach(function(x){if(hit||!x||!x.ap||!x.u||!x.t||x.d<t0||DONE[x.id])return;var a=mn(x.t),en=a+(sd(x.s,x.b)||st);
+  B.forEach(function(y){if(hit||!y||y===x||y.id==x.id||y.d!=x.d||y.b!=x.b||!y.t||!(+y.id<+x.id))return;if(y.u&&y.u==x.u)return;var q=mn(y.t);if(q<en&&a<q+(sd(y.s,y.b)||st)){hit=x;first=y}})});
+ if(!hit)return;DONE[hit.id]=1;
+ B=B.filter(function(z){return!z||z.id!=hit.id});try{sv2()}catch(x){}
+ var m="Qualcuno ha preso l’orario di "+lab(hit.d)+" alle "+hit.t+" un attimo prima di te: la tua prenotazione è stata tolta. Apri l’app e scegli un altro orario.";
+ try{cliNote(hit.u,m)}catch(x){}
+ try{T("Doppia prenotazione: tolta quella di "+(hit.c||"")+" (arrivata dopo). Il posto resta a "+(first.c||"chi l’ha preso prima")+". Il cliente è stato avvisato.")}catch(x){}
+ try{if(typeof qpushO=="function")setTimeout(qpushO,400)}catch(x){}
+ try{R()}catch(x){}}catch(x){}}
+setInterval(auto,3000);
+sch();window.dbkPair=pair;window.dbkAuto=auto;
 })();
 </script>
 <style id="dbk1ocss">
@@ -5937,5 +5950,5 @@ sch();window.dbkPair=pair;
 #ac .dbkn span,#ac .dbkn i{display:block;color:#f1d0d0;font:600 14px/1.4 Quicksand,sans-serif;font-style:normal}
 #ac .dbkn i{margin-top:6px;color:#fff;font-weight:700}
 </style>
-<!--var BUILD="b2646";-->
+<!--var BUILD="b2649";-->
 </body></html>
