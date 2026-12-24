@@ -2224,7 +2224,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2650";
+var BUILD="b2652";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -5212,13 +5212,14 @@ if(typeof window.wzConf=="function"){var _wz=window.wzConf;window.wzConf=functio
 /* 2) chi e' arrivato dopo */
 function seen(id){try{return!!localStorage.getItem("dbw"+id)}catch(x){return false}}
 function see(id){try{localStorage.setItem("dbw"+id,"1")}catch(x){}}
-function late(){var c=me();if(!c)return null;var t0=iso(new Date()),st=+C.step||20,r=null;
+var LF=null;function late(){var c=me();if(!c)return null;var t0=iso(new Date()),st=+C.step||20,r=null;
  B.forEach(function(m){if(r||!m||!m.ap||m.anon||m.u!=c.id||!m.t||m.d<t0||seen(m.id))return;
   var a=mn(m.t),en=a+(sd(m.s,m.b)||st);
-  B.forEach(function(x){if(r||!x||x.id==m.id||x.d!=m.d||x.b!=m.b||!x.t||!(+x.id<+m.id))return;if(!x.anon&&x.u==c.id)return;var q=mn(x.t);if(q<en&&a<q+(sd(x.s,m.b)||st))r=m})});
+  B.forEach(function(x){if(r||!x||x.id==m.id||x.d!=m.d||x.b!=m.b||!x.t||!(+x.id<+m.id))return;if(!x.anon&&x.u==c.id)return;var q=mn(x.t);if(q<en&&a<q+(sd(x.s,m.b)||st)){r=m;LF=x}})});
  return r}
 function shut(){var o=D0.getElementById("dbko");if(o)o.remove()}
 function drop(m){var c=me();if(!c||m.u!=c.id)return false;try{if(typeof VP!="undefined"&&VP&&VP[m.id])return false}catch(x){}
+ try{window.dbkMark&&dbkMark(m,LF)}catch(x){}
  B=B.filter(function(x){return!x||x.id!=m.id});try{sv2()}catch(x){}
  try{addO("Doppia prenotazione tolta: "+(m.c||"")+" · "+lab(m.d)+" alle "+m.t+" (il posto resta a chi l’ha preso prima)")}catch(x){}
  try{if(typeof qpushO=="function")setTimeout(qpushO,400)}catch(x){}return true}
@@ -5248,5 +5249,14 @@ window.dbkLate=late;
 #dbko .dbka{background:#fff;color:#111;border:0}
 #dbko .dbkb{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3)}
 </style>
-<!--var BUILD="b2650";-->
+<script id="dbk2">
+/* b2651/b2652 Cronologia: la prenotazione tolta per doppia prenotazione resta segnata con il motivo (chi l'aveva gia' preso e a che ora) */
+(function(){
+var Q=[];
+window.dbkMark=function(x,f){try{if(!x)return;Q.push({c:String(x.c||"").slice(0,80),d:x.d||"",t:x.t||"",fid:f&&+f.id||0,fc:f&&!f.anon?String(f.c||"").slice(0,80):"",lt:+x.id||0,w:Date.now()})}catch(e){}};
+if(typeof dlPush=="function"){var _p=dlPush;dlPush=function(en){try{if(en&&en.k=="b"){var now=Date.now();Q=Q.filter(function(q){return now-q.w<120000});
+ for(var i=0;i<Q.length;i++){var q=Q[i];if(q.d==en.d&&q.t==en.t&&q.c.slice(0,80)==String(en.c||"").slice(0,80)){en.rz="dbk";if(q.fid)en.fid=q.fid;if(q.fc)en.fc=q.fc;if(q.lt)en.lt=q.lt;Q.splice(i,1);break}}}}catch(e){}return _p.apply(this,arguments)}}
+})();
+</script>
+<!--var BUILD="b2652";-->
 </body></html>
