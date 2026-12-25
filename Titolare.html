@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2657";
+var BUILD="b2662";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -5767,7 +5767,7 @@ function pct(a,b){if(!b)return a?'<span class="ad1k up">nuovo</span>':'';var p=M
 var PAL=["#9aa4ad","#ef7070","#5b9bd5","#f0a070","#6cc28a","#b38ad9","#e2b64a","#4fc0bd"];
 function col(s){var h=0;s=String(s||"");for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return PAL[h%PAL.length]}
 function ini(n){var p=String(n||"").trim().split(/\s+/);return((p[0]||"").charAt(0)+(p.length>1?p[p.length-1].charAt(0):"")).toUpperCase()||"?"}
-function top(l){var m={},o=[];l.forEach(function(x){var c=null;try{c=x.u!=null?cbyid(x.u):null;if(!c)c=cmatch(x.c,x.tel,1)}catch(z){}var k=c?"c"+c.id:"n"+String(x.c||"").trim().toLowerCase().replace(/\s+/g," ");if(k=="n")return;
+function top(l){var m={},o=[];l.forEach(function(x){var c=null;try{c=x.u!=null?cbyid(x.u):null;if(!c)c=cmatch(x.c,x.tel,1)}catch(z){}var k=c?"c"+c.id:"n"+String(x.c||"").trim().toLowerCase().replace(/\s+/g," ");if(k=="n"||x.cdel||k=="ncliente cancellato")return;
   if(!m[k]){m[k]={n:c?((c.n||"")+" "+(c.c||"")).trim()||x.c:String(x.c||"").trim(),id:c?c.id:null,k:0};o.push(m[k])}m[k].k++});
  o.sort(function(a,b){return b.k-a.k||(a.n<b.n?-1:1)});return o.slice(0,10)}
 var TOP=[];
@@ -6233,5 +6233,53 @@ sch();
 #v .cdfa{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(127,127,127,.25);display:flex;align-items:center;justify-content:center;font-weight:800}
 #v .cdfn{flex:1;min-width:0}#v .cdfn b{display:block;overflow-wrap:anywhere}#v .cdfn small{display:block;opacity:.75;line-height:1.4}
 </style>
-<!--var BUILD="b2657";-->
+<script id="cdel1">
+/* b2662 Titolare: cancellare del tutto un cliente dalla sua scheda */
+(function(){
+var D0=document,CID=null;
+function info(c){var fut=B.filter(function(x){return bofc(x,c)&&!isPast(x)}),past=B.filter(function(x){return bofc(x,c)&&isPast(x)}),fx=(C.fixed||[]).filter(function(x){return fofc(x,c)}),
+ bn=(C.bench||[]).filter(function(x){return x&&x.cid==c.id}),qu=(C.queue||[]).filter(function(x){return x&&x.cid==c.id}),fam=Array.isArray(c.fam)?c.fam.length:0;return{fut:fut,past:past,fx:fx,bn:bn,qu:qu,fam:fam}}
+function shut(){var o=D0.getElementById("cdxo");if(o)o.remove()}
+window.cdDelAsk=function(){try{var c=cbyid(CD);if(!c)return;CID=c.id;var f=info(c),nm=((c.n||"")+" "+(c.c||"")).trim();
+ var li=[];li.push('<li>i suoi dati (nome, telefono, PIN, note)</li>');
+ if(f.fam)li.push('<li>'+f.fam+' '+(f.fam==1?'familiare':'familiari')+'</li>');
+ if(f.fut.length)li.push('<li>'+f.fut.length+' '+(f.fut.length==1?'appuntamento in programma':'appuntamenti in programma')+' (il posto torna libero)</li>');
+ if(f.fx.length)li.push('<li>'+(f.fx.length==1?'l’appuntamento fisso':'gli appuntamenti fissi')+' (da oggi in poi)</li>');
+ if(f.bn.length||f.qu.length)li.push('<li>la panchina e la coda</li>');
+ var o=D0.createElement("div");o.id="cdxo";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","cdxh");
+ o.innerHTML='<div class="cdxp"><h2 id="cdxh">Cancellare del tutto '+e(nm)+'?</h2><p>Verranno cancellati:</p><ul>'+li.join("")+'</ul>'
+  +(f.past.length?'<p>'+(f.past.length==1?'L’appuntamento già fatto resta':'I '+f.past.length+' appuntamenti già fatti restano')+' negli incassi, ma senza nome e senza telefono.</p>':'')
+  +'<p class="cdxw">Non si può tornare indietro. Se vuoi solo che non prenoti più, usa “Modifica” e metti lo stato “Bloccato”.</p>'
+  +'<button type="button" class="cdxy">Sì, cancella per sempre</button><button type="button" class="cdxn">Annulla</button></div>';
+ o.querySelector(".cdxn").onclick=shut;o.querySelector(".cdxy").onclick=function(){go1(CID)};
+ o.addEventListener("click",function(ev){if(ev.target===o)shut()});D0.body.appendChild(o);o.querySelector(".cdxn").focus()}catch(x){}};
+function go1(id){try{var c=cbyid(id);if(!c){shut();return}var f=info(c),nm=((c.n||"")+" "+(c.c||"")).trim();
+ B=B.filter(function(x){return!(bofc(x,c)&&!isPast(x))});
+ B.forEach(function(x){if(bofc(x,c)){x.c="Cliente cancellato";x.tel="";x.u=null;x.cdel=1;delete x.fm;delete x.tg;delete x.tgi;delete x.note;delete x.em;delete x.ap}});
+ var t0=iso(new Date()),n0=new Date(),yd=iso(new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()-1));
+ C.fixed=(C.fixed||[]).filter(function(x){if(!fofc(x,c))return true;if(!x.f||x.f>=t0)return false;if(!x.u||x.u>yd)x.u=yd;x.c="Cliente cancellato";x.tel="";x.cid=null;x.cdel=1;delete x.note;return true});
+ C.bench=(C.bench||[]).filter(function(x){return!(x&&x.cid==id)});C.queue=(C.queue||[]).filter(function(x){return!(x&&x.cid==id)});
+ C.nots=(C.nots||[]).filter(function(x){return!(x&&x.cid==id)});C.vip=(C.vip||[]).filter(function(i){return String(i)!=String(id)});
+ C.clients=(C.clients||[]).filter(function(x){return!(x&&x.id==id)});
+ sv2();try{if(typeof qpushO=="function")setTimeout(qpushO,400)}catch(x){}shut();CD=null;go("clients");T(nm+" cancellato")}catch(x){shut()}}
+D0.addEventListener("keydown",function(ev){if(ev.key=="Escape"&&D0.getElementById("cdxo"))shut()});
+if(typeof cdUI=="function"){var _cd=cdUI;cdUI=function(){var h=_cd.apply(this,arguments);try{if(cbyid(CD)){var k=h.lastIndexOf("</div>");
+ var sec='<div class="cdx"><button type="button" class="cdxb" onclick="cdDelAsk()">Cancella cliente</button><p>Cancella i suoi dati, i familiari e gli appuntamenti in programma. Non si può tornare indietro.</p></div>';
+ h=k>0?h.slice(0,k)+sec+h.slice(k):h+sec}}catch(x){}return h}}
+})();
+</script>
+<style id="cdel1css">
+#v .cdx{margin:26px 0 10px;padding-top:16px;border-top:1px solid rgba(127,127,127,.3)}
+#v .cdxb{width:100%;min-height:48px;border-radius:14px;border:1.5px solid rgba(229,72,77,.7);background:transparent;color:#ff6b6b;font:800 16px Quicksand,sans-serif;cursor:pointer}
+#v .cdx p{margin:8px 2px 0;font-size:13px;opacity:.7;line-height:1.4}
+#cdxo{position:fixed;inset:0;z-index:100002;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.62)}
+#cdxo .cdxp{width:100%;max-width:520px;box-sizing:border-box;padding:22px 18px calc(18px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#161616;color:#fff;font-family:Quicksand,sans-serif}
+#cdxo h2{margin:0 0 10px;font-size:21px;line-height:1.25;overflow-wrap:anywhere}
+#cdxo p,#cdxo li{font-size:15px;line-height:1.45;color:#d8d3cb}#cdxo ul{margin:4px 0 10px;padding-left:22px}
+#cdxo .cdxw{color:#ff9a9a;font-weight:700}
+#cdxo button{display:block;width:100%;margin:10px 0 0;padding:15px;border-radius:16px;font:800 16px Quicksand,sans-serif;cursor:pointer}
+#cdxo .cdxy{background:#d9443e;color:#fff;border:0}#cdxo .cdxn{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+#cdxo button:focus-visible,#v .cdxb:focus-visible{outline:2.5px solid #fff;outline-offset:2px}
+</style>
+<!--var BUILD="b2662";-->
 </body></html>
