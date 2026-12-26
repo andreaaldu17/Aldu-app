@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2689";
+var BUILD="b2691";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -6745,6 +6745,18 @@ body[data-tab=set] .sc.tp[onclick*="'gift'"]::before{background-color:#d9963a!im
 #gfo .gfl select{display:block;width:100%;box-sizing:border-box;margin-top:5px;background:#0b0f19;border:1px solid rgba(255,255,255,.12);border-radius:12px;color:#f2efe8;font:500 16px -apple-system,sans-serif;padding:11px 12px}
 #gfo .gfh2{display:block;margin-top:5px;color:#8f9aac;font:500 12.5px/1.4 -apple-system,sans-serif}
 #gfo .gfapp b{color:#f2efe8}
+#gfo .gfxm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+#gfo .gfxm button{border:1px solid rgba(255,255,255,.12);background:#0b0f19;color:#c9cfda;border-radius:12px;padding:11px 4px;font:700 13.5px -apple-system,sans-serif;cursor:pointer}
+#gfo .gfxm button.on{background:linear-gradient(180deg,#f0cf86,#d6a756);border-color:#d6a756;color:#1b1406}
+#gfo .gfl>input[type=search],#gfo .gfl>input[type=date]{display:block;width:100%;box-sizing:border-box;margin-top:6px;background:#0b0f19;border:1px solid rgba(255,255,255,.12);border-radius:12px;color:#f2efe8;font:500 16px -apple-system,sans-serif;padding:11px 12px}
+#gfo #gfcr{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+#gfo #gfcr button{display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;background:#18223a;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 12px;color:#f2efe8;cursor:pointer}
+#gfo #gfcr button b{font:700 15px -apple-system,sans-serif}
+#gfo #gfcr button small{color:#8f9aac;font:500 13px -apple-system,sans-serif}
+#gfo .gfcn{color:#8f9aac;font:500 13px -apple-system,sans-serif;padding:6px 2px}
+#gfo .gfcsel{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;background:rgba(214,167,86,.14);border:1px solid rgba(214,167,86,.5);border-radius:12px;padding:8px 8px 8px 14px}
+#gfo .gfcsel span{color:#f0cf86;font:700 16px -apple-system,sans-serif}
+#gfo .gfcsel button{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#f2efe8;font:600 16px -apple-system,sans-serif;cursor:pointer}
 </style>
 <script id="gift1j">
 (function(){
@@ -6785,8 +6797,9 @@ function bimg(cb){if(BI&&BI.complete)return cb(BI);BI=new Image();BI.onload=func
 function fit(cx,t,f,mx,sz){var s=sz;do{cx.font=f.replace("#",s);if(cx.measureText(t).width<=mx)break;s-=2}while(s>10);return s}
 function draw(g,cb){bimg(function(im){var c=document.createElement("canvas");c.width=1050;c.height=600;var x=c.getContext("2d");x.drawImage(im,0,0,1050,600);
  var cx0=732,W=440;x.fillStyle="#111";x.textAlign="center";x.textBaseline="alphabetic";
- var v=val(g).toUpperCase();fit(x,v,"bold #px Georgia, 'Times New Roman', serif",W,70);x.fillText(v,cx0,g.to?437:452);
- var y=g.to?478:497;if(g.to){fit(x,"Per "+g.to,"italic #px Georgia, serif",W,26);x.fillText("Per "+g.to,cx0,y);y+=34}
+ var tot=g.k=="t"?+g.n:+g.v,r=Math.max(0,rem(g)),pa=r<tot,v=val(g,r).toUpperCase(),s2=(pa?(g.k=="t"?(r==1?"rimasto":"rimasti"):"rimasti")+" su "+val(g,tot):"")+(g.to?(pa?" · ":"")+"Per "+g.to:"");
+ fit(x,v,"bold #px Georgia, 'Times New Roman', serif",W,70);x.fillText(v,cx0,s2?437:452);
+ var y=s2?478:497;if(s2){fit(x,s2,"italic #px Georgia, serif",W,26);x.fillText(s2,cx0,y);y+=34}
  x.fillStyle="#444";var l="Codice "+g.c+(g.ex?"  ·  valido fino al "+dmy(g.ex):"");fit(x,l,"#px -apple-system, Helvetica, Arial, sans-serif",W,18);x.fillText(l,cx0,y);
  cb(c)})}
 function share(g){draw(g,function(c){c.toBlob(function(bl){var fn="Buono regalo "+g.c+".png";
@@ -6816,9 +6829,10 @@ function form(){var h='<div class="gfc"><h3>Nuovo buono</h3><div class="gft"><bu
  if(UI.k=="t"){h+='<div class="gfn">'+[1,2,3].map(function(n){return'<button type="button" class="'+(UI.n==n?"on":"")+'" data-n="'+n+'"><b>'+n+'</b><small>'+(n==1?"taglio":"tagli")+'</small></button>'}).join("")+'</div><label class="gfl">Oppure scrivi quanti tagli<input id="gfnn" type="number" inputmode="numeric" min="1" max="50" value="'+E(UI.n)+'"> tagli</label>'}
  else{h+='<div class="gfn gfe">'+[10,20,30,50].map(function(n){return'<button type="button" class="'+(+UI.v==n?"on":"")+'" data-v="'+n+'"><b>'+n+'</b><small>€</small></button>'}).join("")+'</div><label class="gfl">Oppure scrivi l’importo<input id="gfv" type="number" inputmode="numeric" min="1" max="1000" value="'+E(UI.v)+'"> €</label>'}
  var CL=(C.clients||[]).filter(function(x){return x&&x.st=="ok"&&x.k}).sort(function(a,b){return(String(a.n)+a.c).localeCompare(String(b.n)+b.c)});
- h+='<label class="gfl">Cliente con l’app (facoltativo)<select id="gfcl"><option value="">Nessuno: solo l’immagine</option>'+CL.map(function(x){return'<option value="'+x.id+'"'+(String(UI.cid)==String(x.id)?" selected":"")+'>'+E((String(x.n||"")+" "+String(x.c||"")).trim())+'</option>'}).join("")+'</select><small class="gfh2">'+(UI.cid?"Lo vedrà in “Le mie prenotazioni” e potrà premere “Usa buono”.":"Se lo scegli, il buono compare nella sua app.")+'</small></label>';
+ var sel=UI.cid?cbyid(+UI.cid):null;
+ h+='<div class="gfl">Cliente con l’app (facoltativo)'+(sel?'<div class="gfcsel"><span>'+E((String(sel.n||"")+" "+String(sel.c||"")).trim())+'</span><button type="button" id="gfclx" aria-label="Togli cliente">✕</button></div><small class="gfh2">Lo vedrà in “Le mie prenotazioni” e potrà premere “Usa buono”.</small>':'<input id="gfcq" type="search" autocomplete="off" placeholder="Scrivi nome o telefono" value="'+E(UI.cq||"")+'"><div id="gfcr"></div><small class="gfh2">Se lo scegli, il buono compare nella sua app. Lascia vuoto per avere solo l’immagine.</small>')+'</div>';
  h+='<label class="gfl">Per chi è (facoltativo)<input id="gfto" maxlength="40" placeholder="Es. Marco" value="'+E(UI.to)+'"></label>'+
- '<label class="gfl">Scade il<input id="gfex" type="date" value="'+E(UI.nx?"":(UI.ex||d1y()))+'"'+(UI.nx?" disabled":"")+'></label><label class="gfck"><input id="gfnx" type="checkbox"'+(UI.nx?" checked":"")+'> Senza scadenza</label>'+
+ '<div class="gfl">Scadenza<div class="gfxm">'+[["y","1 anno"],["n","Senza scadenza"],["d","Scegli la data"]].map(function(o){return'<button type="button" data-x="'+o[0]+'" class="'+((UI.xm||"y")==o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</div>'+((UI.xm||"y")=="d"?'<input id="gfex" type="date" value="'+E(UI.ex||d1y())+'">':'<small class="gfh2">'+((UI.xm||"y")=="n"?"Il buono non scade mai.":"Scade il "+E(dmy(d1y()))+".")+'</small>')+'</div>'+
  '<button type="button" id="gfmk" class="gfgo">Crea buono da '+E(UI.k=="t"?(UI.n+(UI.n==1?" taglio":" tagli")):((+UI.v||0)+" €"))+'</button></div>';return h}
 function item(g){var s=stOf(g),r=rem(g),tot=g.k=="t"?+g.n:+g.v,lb={a:"",u:"Usato",s:"Scaduto",x:"Annullato"}[s];
  var h='<div class="gfi gst'+s+'" data-id="'+g.id+'"><div class="gfh"><div><b>'+E(val(g))+'</b>'+(g.to?'<span> · per '+E(g.to)+'</span>':'')+'</div>'+(lb?'<em>'+lb+'</em>':'<em class="gfr">Resta '+E(val(g,r))+'</em>')+'</div>'+
@@ -6845,16 +6859,21 @@ function bind(o){var q=function(s){return o.querySelector(s)};
   o.querySelectorAll(".gfn button").forEach(function(b){b.onclick=function(){if(b.hasAttribute("data-n"))UI.n=+b.getAttribute("data-n");else UI.v=+b.getAttribute("data-v");rnd()}});
   var nn=q("#gfnn");if(nn)nn.oninput=function(){UI.n=Math.max(0,Math.min(50,Math.round(+nn.value||0)));var m=q("#gfmk");if(m)m.textContent="Crea buono da "+UI.n+(UI.n==1?" taglio":" tagli");o.querySelectorAll(".gfn button").forEach(function(b){b.classList.toggle("on",+b.getAttribute("data-n")==UI.n)})};
   var v=q("#gfv");if(v)v.oninput=function(){UI.v=Math.max(0,Math.min(1000,Math.round(+v.value||0)));var m=q("#gfmk");if(m)m.textContent="Crea buono da "+UI.v+" €";o.querySelectorAll(".gfe button").forEach(function(b){b.classList.toggle("on",+b.getAttribute("data-v")==UI.v)})};
-  q("#gfto").oninput=function(){UI.to=this.value};var cs=q("#gfcl");if(cs)cs.onchange=function(){UI.cid=cs.value;var c=UI.cid?cbyid(+UI.cid):null;if(c&&!String(UI.to||"").trim())UI.to=String(c.n||"").trim();rnd()};q("#gfex").onchange=function(){UI.ex=this.value};q("#gfnx").onchange=function(){UI.nx=this.checked?1:0;rnd()};
+  q("#gfto").oninput=function(){UI.to=this.value};var cq=q("#gfcq");if(cq){var sh=function(){var t=String(cq.value||"").trim().toLowerCase(),R=q("#gfcr");UI.cq=cq.value;if(!R)return;if(!t){R.innerHTML="";return}
+   var M=(C.clients||[]).filter(function(x){return x&&x.st=="ok"&&x.k&&((String(x.n||"")+" "+String(x.c||"")).toLowerCase().indexOf(t)>=0||String(x.tel||"").indexOf(t.replace(/\s/g,""))>=0)}).slice(0,6);
+   R.innerHTML=M.length?M.map(function(x){return'<button type="button" data-c="'+x.id+'"><b>'+E((String(x.n||"")+" "+String(x.c||"")).trim())+'</b><small>'+E(x.tel||"")+'</small></button>'}).join(""):'<div class="gfcn">Nessun cliente con l’app con questo nome</div>';
+   R.querySelectorAll("button").forEach(function(b){b.onclick=function(){UI.cid=b.getAttribute("data-c");UI.cq="";var c=cbyid(+UI.cid);if(c&&!String(UI.to||"").trim())UI.to=String(c.n||"").trim();rnd()}})};cq.oninput=sh;sh()}
+  var cx=q("#gfclx");if(cx)cx.onclick=function(){UI.cid="";rnd();var n=document.getElementById("gfcq");if(n)try{n.focus()}catch(x){}};
+  o.querySelectorAll(".gfxm button").forEach(function(b){b.onclick=function(){UI.xm=b.getAttribute("data-x");UI.nx=UI.xm=="n"?1:0;if(UI.xm!="d")UI.ex="";rnd()}});var ge=q("#gfex");if(ge)ge.onchange=function(){UI.ex=this.value};
   q("#gfmk").onclick=make}
  var s=q("#gfq");if(s)s.oninput=function(){UI.q=s.value;var p=s.selectionStart;rnd();var n=document.getElementById("gfq");if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}};
  o.querySelectorAll(".gfi").forEach(function(it){var id=+it.getAttribute("data-id"),g=G[id];it.querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){act(g,b.getAttribute("data-a"),it)}})})}
-function make(){var g={id:Date.now(),c:code(),k:UI.k,to:String(UI.to||"").trim().slice(0,40),ex:UI.nx?"":(UI.ex||d1y()),us:[],st:"a"};
+function make(){var g={id:Date.now(),c:code(),k:UI.k,to:String(UI.to||"").trim().slice(0,40),ex:(UI.xm=="n")?"":((UI.xm=="d"&&UI.ex)?UI.ex:d1y()),us:[],st:"a"};
  var cc=UI.cid?cbyid(+UI.cid):null;if(cc&&cc.k){g.cid=cc.id;g.ck=cc.k}
  if(UI.k=="t"){g.n=Math.round(+UI.n||0);if(g.n<1){T("Scrivi quanti tagli");return}}else{g.v=Math.round(+UI.v||0);if(g.v<1){T("Scrivi l’importo del buono");return}}
  if(g.ex&&g.ex<iso(new Date())){T("La scadenza è già passata");return}
  push(g);try{addO("Buono regalo creato: "+val(g)+(g.to?" per "+g.to:"")+" · codice "+g.c)}catch(x){}if(g.ck){try{cliNote(g.cid,"Hai ricevuto un buono regalo: "+val(g)+". Lo trovi in Le mie prenotazioni.");sv2()}catch(x){}}
- UI.last=g.id;UI.to="";UI.ex="";UI.nx=0;UI.cid="";rnd();T("Buono creato")}
+ UI.last=g.id;UI.to="";UI.ex="";UI.nx=0;UI.xm="y";UI.cid="";UI.cq="";rnd();T("Buono creato")}
 function act(g,a,it){if(!g)return;
  if(a=="sh")return share(g);
  if(a=="use"){if(g.k=="t"){g.us=(g.us||[]).concat([{t:Date.now(),q:1}]);push(g);try{addO("Buono "+g.c+": usato 1 taglio, resta "+val(g,rem(g)))}catch(x){}T(rem(g)?"Fatto: resta "+val(g,rem(g)):"Buono finito");rnd()}else{UI.use=g.id;UI.uv="";rnd()}return}
@@ -6878,5 +6897,5 @@ ld();var mo=new MutationObserver(card);(function st(){var v=document.getElementB
 setTimeout(function(){try{if(typeof isO=="function"&&isO())pull()}catch(x){}},4000);
 })();
 </script>
-<!--var BUILD="b2689";-->
+<!--var BUILD="b2691";-->
 </body></html>
