@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2675";
+var BUILD="b2677";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -6476,5 +6476,31 @@ if(typeof msgSend=="function"){var _s=msgSend;msgSend=function(){var cv=CV,pw=PW
 window.MCH={list:list,open:open1,back:back,del:del};
 })();
 </script>
-<!--var BUILD="b2675";-->
+<style id="mfx1">
+#msgwfix{flex:1 1 0!important;min-width:0;display:flex!important;flex-direction:column;align-items:center;gap:5px;padding:10px 4px 9px!important;border-radius:14px!important;background:transparent!important;color:var(--mm)!important;font:600 13px/1.15 -apple-system,sans-serif!important;white-space:normal!important;text-align:center;border:0;cursor:pointer}
+#msgwfix.mwon{background:linear-gradient(180deg,var(--mg2),var(--mg))!important;color:#1b1406!important;box-shadow:0 4px 14px rgba(214,167,86,.28)}
+#msgfxn{margin-top:10px;background:var(--mp);border:1px solid var(--ml);border-radius:14px;padding:10px 14px;color:var(--mt);font:500 14px/1.45 -apple-system,sans-serif}
+#msgfxn b{color:var(--mg2)}
+#msgfxn span{color:var(--mm);font-size:13px}
+#msgwall,#msgwday,#msgwpick,#msgwfix{font-size:12.5px!important}
+</style>
+<script id="mfx1j">
+(function(){
+/* b2677: "Clienti fissi" tra i destinatari di Messaggio ai clienti */
+function fxL(){var t0=iso(new Date()),ok={},r=[],no={};(C.fixed||[]).forEach(function(x){if(!x||(x.u&&x.u<t0))return;var c=x.cid?cbyid(x.cid):cmatch(x.c,x.tel);
+ if(c&&c.st=="ok"){if(!ok[c.id]){ok[c.id]=1;r.push(c)}}else{var k=String(x.c||"").trim().toLowerCase()+"|"+String(x.tel||"");if(String(x.c||"").trim())no[k]=1}});return{a:r,no:Object.keys(no).length}}
+window.msgFxL=fxL;
+if(typeof msgTgt=="function"){var _t=msgTgt;msgTgt=function(){if(MSGX.w=="fix")return fxL().a;return _t.apply(this,arguments)}}
+var IC='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/><path d="M12 8v4l2.6 1.6"/></svg>';
+function deco(){var o=document.getElementById("msgm");if(!o)return;var p=document.getElementById("msgwpick");if(!p)return;
+ var f=document.getElementById("msgwfix");if(!f){f=document.createElement("button");f.id="msgwfix";f.innerHTML=IC+'<span>Clienti fissi</span>';f.setAttribute("style",p.getAttribute("style")||"");
+  p.parentNode.insertBefore(f,p.nextSibling);f.onclick=function(){MSGX.w="fix";msgUp()}}
+ f.classList.toggle("mwon",MSGX.w=="fix");
+ var nt=document.getElementById("msgfxn");if(!nt){nt=document.createElement("div");nt.id="msgfxn";p.parentNode.parentNode.appendChild(nt)}
+ if(MSGX.w=="fix"){var L=fxL();nt.style.display="block";nt.innerHTML=L.a.length?('<b>'+L.a.length+(L.a.length==1?' cliente fisso':' clienti fissi')+'</b> con l’app '+(L.a.length==1?'riceverà':'riceveranno')+' il messaggio'+(L.no?'<br><span>'+L.no+(L.no==1?' cliente fisso non ha':' clienti fissi non hanno')+' l’app: non lo riceve'+(L.no==1?'':'no')+'</span>':'')):'<b>Nessun cliente fisso con l’app</b>'+(L.no?'<br><span>'+L.no+(L.no==1?' cliente fisso non ha':' clienti fissi non hanno')+' l’app</span>':'');
+  var b=document.getElementById("msgc");if(b&&!L.a.length)b.textContent="Nessun cliente fisso con l’app"}else nt.style.display="none"}
+if(typeof msgUp=="function"){var _u=msgUp;msgUp=function(){var r=_u.apply(this,arguments);try{deco()}catch(e){}return r}}
+})();
+</script>
+<!--var BUILD="b2677";-->
 </body></html>
