@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2679";
+var BUILD="b2681";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -6567,7 +6567,7 @@ var G=[
 {t:"Ore bloccate e pausa",p:[S,"Accendi e spegni","Ore bloccate nel calendario"],k:"pausa pranzo ore bloccate bloccare ore righe rosa",a:[["go","set"],["txt","Ore bloccate nel calendario"]]},
 {t:"Prenotazione facile",p:[S,"Accendi e spegni","Prenotazione facile"],k:"prenotazione facile semplice anziani grandi pulsanti",a:[["go","set"],["txt","Prenotazione facile"]]},
 {t:"Avvisi nell'app",p:[S,"Accendi e spegni","Avvisi nell'app"],k:"avvisi suono avvisare nuova prenotazione cliente nuovo notifiche app",a:[["go","set"],["txt","Avvisi nell’app"]]},
-{t:"Sfondi e temi",p:[S,"Aspetto","Sfondi"],k:"sfondo sfondi tema temi colore colori aspetto grafica natale halloween pasqua",a:[["go","set"],["txt","Sfondi"]]},
+{t:"Sfondi e temi",p:[S,"Clienti","Sfondi"],k:"sfondo sfondi tema temi colore colori aspetto grafica natale halloween pasqua",a:[["go","set"],["txt","Sfondi"]]},
 {t:"Lingua",p:[S,"Lingua"],k:"lingua inglese english spagnolo francese tedesco urdu",a:[["go","set"],["btn","Italiano"]]},
 {t:"Dati online",p:[S,"Dati","Sincronizzazione online"],k:"sincronizzazione online caricare dati internet account firebase",a:[["go","set"],["txt","Sincronizzazione online"]]},
 {t:"Fare un backup",p:[S,"Backup dei dati","Salva una copia dei dati"],k:"backup copia salvare salvataggio esportare",a:[["go","set"],["txt","Salva una copia dei dati"]]},
@@ -6630,5 +6630,17 @@ function tick(){try{if(typeof isO=="function"&&!isO())return;btn()}catch(e){}}
 setInterval(tick,500);tick();
 })();
 </script>
-<!--var BUILD="b2679";-->
+<script id="sfmv1">
+(function(){
+/* b2681: la scheda "Sfondi" va nel gruppo Clienti insieme alle altre colorate (via la sezione Aspetto rimasta sola) */
+function mv(){try{if(typeof tab!="undefined"&&tab!="set")return;var v=document.getElementById("v");if(!v)return;
+ var card=v.querySelector('.sc[onclick="go(\'sfondi\')"]'),q=v.querySelector('.sc[onclick="go(\'que\')"]');if(!card||!q)return;var g=q.parentNode;
+ if(!g||!g.classList.contains("tpg")||card.parentNode===g)return;var old=card.parentNode;g.appendChild(card);
+ if(old&&old.classList&&old.classList.contains("tpg")&&!old.children.length){old.style.display="none";var h=old.previousElementSibling;if(h&&h.tagName=="H3")h.style.display="none"}}catch(e){}}
+var mo=new MutationObserver(function(){mv()});
+function st(){var v=document.getElementById("v");if(v){mo.observe(v,{childList:true,subtree:true});mv()}else setTimeout(st,300)}
+st();
+})();
+</script>
+<!--var BUILD="b2681";-->
 </body></html>
