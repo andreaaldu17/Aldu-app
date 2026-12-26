@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2691";
+var BUILD="b2693";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -6757,6 +6757,12 @@ body[data-tab=set] .sc.tp[onclick*="'gift'"]::before{background-color:#d9963a!im
 #gfo .gfcsel{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;background:rgba(214,167,86,.14);border:1px solid rgba(214,167,86,.5);border-radius:12px;padding:8px 8px 8px 14px}
 #gfo .gfcsel span{color:#f0cf86;font:700 16px -apple-system,sans-serif}
 #gfo .gfcsel button{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#f2efe8;font:600 16px -apple-system,sans-serif;cursor:pointer}
+#gfo .gfsd{display:block;width:100%;margin-top:14px;border:1px dashed rgba(255,255,255,.18);background:transparent;color:#8f9aac;border-radius:12px;padding:11px;font:600 14px -apple-system,sans-serif;cursor:pointer}
+#gfo .gfi.gstd{opacity:.55}
+#gffin{position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f2efe8;color:#141a26;border-radius:16px;padding:12px 12px 12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:-apple-system,sans-serif}
+#gffin b{display:block;font:800 15px -apple-system,sans-serif}
+#gffin small{display:block;font:500 13px -apple-system,sans-serif;color:#4a5260;margin-top:2px}
+#gffin button{flex:none;background:#141a26;color:#f0cf86;border:0;border-radius:12px;padding:10px 16px;font:800 15px -apple-system,sans-serif;cursor:pointer}
 </style>
 <script id="gift1j">
 (function(){
@@ -6776,7 +6782,7 @@ function val(g,r){var n=r==null?(g.k=="t"?+g.n:+g.v):r;return g.k=="t"?(n+(n==1?
 /* ---- sincronizzazione: own/gift/<id> ---- */
 function tok(){try{return typeof agetTok=="function"?agetTok():Promise.resolve("")}catch(x){return Promise.resolve("")}}
 function cview(g){return{id:g.id,c:g.c,k:g.k,n:g.n||0,v:g.v||0,to:g.to||"",ex:g.ex||"",st:g.st,us:(g.us||[]).map(function(u){return{t:u.t,q:u.q,r:u.r||""}}),w:g.w}}
-function push(g){g.w=Date.now();G[g.id]=g;ls();if(!SY||!SY.url)return;var b={};b["own/gift/"+g.id]=g;if(g.ck)b["u/"+g.ck+"/gf/"+g.id]=g.st=="x"?null:cview(g);
+function push(g){g.w=Date.now();G[g.id]=g;ls();if(!SY||!SY.url)return;var b={};b["own/gift/"+g.id]=g;if(g.ck)b["u/"+g.ck+"/gf/"+g.id]=(g.st=="x"||g.del)?null:cview(g);
  tok().then(function(t){return fetch(SY.url+".json"+(t?"?auth="+t:""),{method:"PATCH",body:JSON.stringify(b)})}).then(function(r){if(!r.ok)throw 0;g._p=0;ls()}).catch(function(){g._p=1;ls()})}
 function pull(cb){if(BUSY||!SY||!SY.url){cb&&cb();return}BUSY=1;
  tok().then(function(t){return fetch(SY.url+"/own/gift.json"+(t?"?auth="+t:""),{cache:"no-store"})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){BUSY=0;LDT=Date.now();var ch=0;
@@ -6787,7 +6793,7 @@ function guPull(){if(GUB||!SY||!SY.url)return;var ks={};arr().forEach(function(g
  tok().then(function(t){var Q=t?"?auth="+t:"";return Promise.all(K.map(function(k){return fetch(SY.url+"/u/"+k+"/gu.json"+Q,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(o){return{k:k,o:o}},function(){return{k:k,o:null}})})).then(function(L){var del={},ch=0;
   L.forEach(function(x){Object.keys(x.o||{}).forEach(function(rid){var q=x.o[rid];del["u/"+x.k+"/gu/"+rid]=null;if(!q||!q.g)return;var g=G[q.g];if(!g||g.ck!=x.k)return;
    if((g.us||[]).some(function(u){return u.r==rid}))return;var r=rem(g),st=stOf(g);if(st!="a"||r<=0)return;var n=g.k=="t"?1:Math.min(r,Math.max(0,Math.round((+q.q||0)*100)/100));if(n<=0)return;
-   g.us=(g.us||[]).concat([{t:+q.t||Date.now(),q:n,by:"c",r:rid}]);push(g);ch=1;var c=g.cid?cbyid(g.cid):null;
+   g.us=(g.us||[]).concat([{t:+q.t||Date.now(),q:n,by:"c",r:rid}]);push(g);ch=1;var c=g.cid?cbyid(g.cid):null;dlg(g,"Usato "+val(g,n)+" dalla sua app · resta "+val(g,rem(g)),"c",cnm(g));if(rem(g)<=0)setTimeout(function(){finStart(g,"usato dal cliente")},50);
    try{addO("Buono "+g.c+": "+(c?(String(c.n||"")+" "+String(c.c||"")).trim():"il cliente")+" ha usato "+val(g,n)+" dalla sua app · resta "+val(g,rem(g)))}catch(e1){}})});
   if(Object.keys(del).length)return fetch(SY.url+".json"+Q,{method:"PATCH",body:JSON.stringify(del)}).then(function(){return ch});
   return ch})}).then(function(ch){GUB=0;if(ch&&document.getElementById("gfo"))rnd()}).catch(function(){GUB=0})}
@@ -6823,6 +6829,25 @@ function needPin(ok){var r=prec();
  pbox("Codice titolare","Serve per annullare l’ultimo uso del buono.",function(v,w){var now=Date.now();if(now<PF.until){w.querySelector(".gfpe").textContent="Troppi tentativi: riprova tra "+Math.ceil((PF.until-now)/1000)+" secondi";return}
   sha(r.s+v).then(function(h){if(h===r.h){PF.n=0;w.remove();ok()}else{PF.n++;if(PF.n>=5){PF.until=Date.now()+60000;PF.n=0}w.querySelector(".gfpe").textContent=PF.until>Date.now()?"Troppi tentativi: aspetta un minuto":"Codice sbagliato";w.querySelector("#gfpv").value=""}})},'<button type="button" id="gfpf" class="gfpl">Codice dimenticato?</button>')}
 window.GFpin={has:function(){return!!prec()},need:needPin};
+
+/* ---- b2693: ogni cosa fatta sui buoni va in Cronologia ---- */
+function cnm(g){var c=g&&g.cid?cbyid(g.cid):null;return c?(String(c.n||"")+" "+String(c.c||"")).trim():""}
+function dlg(g,tx,by,who){try{if(typeof dlPush!="function")return;dlPush({id:"gf"+Date.now()+Math.floor(Math.random()*1e4),w:Date.now(),by:by||"o",who:who||"",k:"gc",c:"Buono "+g.c,gv:val(g),tx:tx,to:g.to||"",cl:cnm(g)})}catch(x){}}
+if(typeof dlItem=="function"){var _di=dlItem;dlItem=function(en){if(!en||en.k!="gc")return _di.apply(this,arguments);
+ var who=en.by=="c"?"<b>"+e(en.who||"Cliente")+"</b> <span>(cliente, dalla sua app)</span>":"<b><span>Titolare</span></b>";
+ return'<div class="item" style="display:block;box-shadow:inset 5px 0 0 #d9963a;padding-left:18px"><b>'+e(en.c||"Buono")+' · '+e(en.gv||"")+'</b><small>'+e(en.tx||"")+'</small>'+((en.cl||en.to)?'<small><span>Per</span> '+e(en.cl||en.to)+'</small>':'')+'<small style="margin-top:6px"><span>Fatto da</span> '+who+'</small><small>'+dlWhen(en.w)+'</small></div>'}}
+
+/* ---- b2693: buono finito -> si toglie da solo dall'elenco dopo 10 secondi, con "Annulla" ---- */
+var FINS=10,FT=0;
+function delAuto(g,why){if(!g||g.del)return;g.del=1;g.dw=Date.now();push(g);dlg(g,"Eliminato in automatico: buono finito"+(why?" ("+why+")":""))}
+function finBar(){var o=document.getElementById("gfo"),b=document.getElementById("gffin");if(!o||!UI.fin){if(b)b.remove();return}var g=G[UI.fin.id];if(!g){UI.fin=null;if(b)b.remove();return}
+ var n=Math.max(0,Math.ceil((UI.fin.until-Date.now())/1000));if(!b){b=document.createElement("div");b.id="gffin";o.appendChild(b)}
+ b.innerHTML='<div><b>Buono '+E(g.c)+' finito</b><small>Lo tolgo dall’elenco tra '+n+' s</small></div><button type="button">Annulla</button>';
+ b.querySelector("button").onclick=function(){var x=G[UI.fin.id];if(x){x.keep=1;push(x);dlg(x,"Buono finito tenuto nell’elenco")}UI.fin=null;clearInterval(FT);finBar();rnd();T("Il buono resta nell’elenco")}}
+function finNow(){if(!UI.fin)return;var g=G[UI.fin.id];UI.fin=null;clearInterval(FT);if(g&&rem(g)<=0&&!g.keep)delAuto(g);finBar();if(document.getElementById("gfo"))rnd()}
+function finStart(g,why){if(!g||g.keep||g.del||rem(g)>0)return;if(!document.getElementById("gfo")){delAuto(g,why);return}
+ if(UI.fin&&UI.fin.id!=g.id)finNow();UI.fin={id:g.id,until:Date.now()+FINS*1000};clearInterval(FT);finBar();
+ FT=setInterval(function(){if(!UI.fin){clearInterval(FT);return}if(Date.now()>=UI.fin.until)finNow();else finBar()},500)}
 /* ---- schermata ---- */
 var GI='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-1.5-3-5-4-5-1.5S10 8 12 8zM12 8c1.5-3 5-4 5-1.5S14 8 12 8z"/></svg>';
 function form(){var h='<div class="gfc"><h3>Nuovo buono</h3><div class="gft"><button type="button" class="'+(UI.k=="t"?"on":"")+'" data-k="t">Tagli</button><button type="button" class="'+(UI.k=="e"?"on":"")+'" data-k="e">Euro</button></div>';
@@ -6843,13 +6868,16 @@ function item(g){var s=stOf(g),r=rem(g),tot=g.k=="t"?+g.n:+g.v,lb={a:"",u:"Usato
   else h+='<button type="button" data-a="use" class="gfgo">'+(g.k=="t"?"Usa 1 taglio":"Usa")+'</button>'}
  if(s!="x"&&(g.us||[]).length)h+='<button type="button" data-a="undo">Annulla ultimo uso</button>';
  if(s=="x")h+='<button type="button" data-a="rst">Ripristina buono</button>';
+ if(s!="a")h+='<button type="button" data-a="rm" class="gfdel">'+(UI.arm=="rm"+g.id?"Tocca di nuovo per eliminarlo":"Elimina dall’elenco")+'</button>';
  if(s=="a")h+='<button type="button" data-a="del" class="gfdel">'+(UI.arm==g.id?"Tocca di nuovo per annullarlo":"Annulla buono")+'</button>';
  return h+'</div></div>'}
-function list(){var q=UI.q.trim().toUpperCase().replace(/\s/g,""),A=arr().sort(function(a,b){return b.id-a.id}).filter(function(g){return!q||String(g.c).replace("-","").indexOf(q.replace("-",""))>=0||String(g.to||"").toUpperCase().indexOf(q)>=0});
+function list(){var q=UI.q.trim().toUpperCase().replace(/\s/g,""),DEL=arr().filter(function(g){return g.del}).sort(function(a,b){return(b.dw||0)-(a.dw||0)}),A=arr().filter(function(g){return!g.del}).sort(function(a,b){return b.id-a.id}).filter(function(g){return!q||String(g.c).replace("-","").indexOf(q.replace("-",""))>=0||String(g.to||"").toUpperCase().indexOf(q)>=0});
  var act=A.filter(function(g){return stOf(g)=="a"}),old=A.filter(function(g){return stOf(g)!="a"});
  var h='<div class="gfc"><h3>Buoni ('+act.length+' attivi)</h3><input id="gfq" class="gfs" placeholder="Cerca per codice o nome" value="'+E(UI.q)+'">';
  if(!A.length)h+='<div class="gfno">'+(q?"Nessun buono con questo codice.":"Ancora nessun buono. Creane uno qui sopra.")+'</div>';
- act.forEach(function(g){h+=item(g)});if(old.length){h+='<h4>Usati, scaduti o annullati</h4>';old.forEach(function(g){h+=item(g)})}return h+'</div>'}
+ act.forEach(function(g){h+=item(g)});if(old.length){h+='<h4>Usati, scaduti o annullati</h4>';old.forEach(function(g){h+=item(g)})}
+ if(DEL.length){h+='<button type="button" id="gfsd" class="gfsd">'+(UI.sd?"Nascondi i buoni eliminati":"Buoni eliminati ("+DEL.length+")")+'</button>';if(UI.sd)DEL.forEach(function(g){h+='<div class="gfi gstd" data-id="'+g.id+'"><div class="gfh"><div><b>'+E(val(g))+'</b>'+(g.to?'<span> · per '+E(g.to)+'</span>':'')+'</div><em>Eliminato</em></div><div class="gfm">Codice <b>'+E(g.c)+'</b>'+(g.dw?' · eliminato il '+E(dmy(iso(new Date(g.dw)))):'')+'</div><div class="gfa"><button type="button" data-a="und">Rimetti nell’elenco</button></div></div>'})}
+ return h+'</div>'}
 function rnd(){var o=document.getElementById("gfo");if(!o)return;var sc=o.querySelector(".gfb").scrollTop;
  o.querySelector(".gfb").innerHTML=(UI.last?'<div class="gfc gfnew"><h3>Buono creato ✓</h3><div class="gfpv"></div><div class="gfa"><button type="button" class="gfgo" id="gfsh">Condividi o salva l’immagine</button><button type="button" id="gfok">Fatto</button></div></div>':form())+list();
  o.querySelector(".gfb").scrollTop=sc;bind(o)}
@@ -6867,28 +6895,32 @@ function bind(o){var q=function(s){return o.querySelector(s)};
   o.querySelectorAll(".gfxm button").forEach(function(b){b.onclick=function(){UI.xm=b.getAttribute("data-x");UI.nx=UI.xm=="n"?1:0;if(UI.xm!="d")UI.ex="";rnd()}});var ge=q("#gfex");if(ge)ge.onchange=function(){UI.ex=this.value};
   q("#gfmk").onclick=make}
  var s=q("#gfq");if(s)s.oninput=function(){UI.q=s.value;var p=s.selectionStart;rnd();var n=document.getElementById("gfq");if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}};
+ var sd=q("#gfsd");if(sd)sd.onclick=function(){UI.sd=!UI.sd;rnd()};
  o.querySelectorAll(".gfi").forEach(function(it){var id=+it.getAttribute("data-id"),g=G[id];it.querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){act(g,b.getAttribute("data-a"),it)}})})}
 function make(){var g={id:Date.now(),c:code(),k:UI.k,to:String(UI.to||"").trim().slice(0,40),ex:(UI.xm=="n")?"":((UI.xm=="d"&&UI.ex)?UI.ex:d1y()),us:[],st:"a"};
  var cc=UI.cid?cbyid(+UI.cid):null;if(cc&&cc.k){g.cid=cc.id;g.ck=cc.k}
  if(UI.k=="t"){g.n=Math.round(+UI.n||0);if(g.n<1){T("Scrivi quanti tagli");return}}else{g.v=Math.round(+UI.v||0);if(g.v<1){T("Scrivi l’importo del buono");return}}
  if(g.ex&&g.ex<iso(new Date())){T("La scadenza è già passata");return}
- push(g);try{addO("Buono regalo creato: "+val(g)+(g.to?" per "+g.to:"")+" · codice "+g.c)}catch(x){}if(g.ck){try{cliNote(g.cid,"Hai ricevuto un buono regalo: "+val(g)+". Lo trovi in Le mie prenotazioni.");sv2()}catch(x){}}
+ push(g);dlg(g,"Buono creato"+(g.ex?" · scade il "+dmy(g.ex):" · senza scadenza"));try{addO("Buono regalo creato: "+val(g)+(g.to?" per "+g.to:"")+" · codice "+g.c)}catch(x){}if(g.ck){try{cliNote(g.cid,"Hai ricevuto un buono regalo: "+val(g)+". Lo trovi in Le mie prenotazioni.");sv2()}catch(x){}}
  UI.last=g.id;UI.to="";UI.ex="";UI.nx=0;UI.xm="y";UI.cid="";UI.cq="";rnd();T("Buono creato")}
 function act(g,a,it){if(!g)return;
  if(a=="sh")return share(g);
- if(a=="use"){if(g.k=="t"){g.us=(g.us||[]).concat([{t:Date.now(),q:1}]);push(g);try{addO("Buono "+g.c+": usato 1 taglio, resta "+val(g,rem(g)))}catch(x){}T(rem(g)?"Fatto: resta "+val(g,rem(g)):"Buono finito");rnd()}else{UI.use=g.id;UI.uv="";rnd()}return}
+ if(a=="use"){if(g.k=="t"){g.us=(g.us||[]).concat([{t:Date.now(),q:1}]);push(g);dlg(g,"Usato 1 taglio in negozio · resta "+val(g,rem(g)));try{addO("Buono "+g.c+": usato 1 taglio, resta "+val(g,rem(g)))}catch(x){}T(rem(g)?"Fatto: resta "+val(g,rem(g)):"Buono finito");rnd();finStart(g)}else{UI.use=g.id;UI.uv="";rnd()}return}
  if(a=="ok"){var v=+(document.getElementById("gfuv")||{}).value||0,r=rem(g);if(v<=0){T("Scrivi quanto usa");return}if(v>r){T("Il buono ha solo "+r+" €");return}
-  g.us=(g.us||[]).concat([{t:Date.now(),q:Math.round(v*100)/100}]);UI.use=null;push(g);try{addO("Buono "+g.c+": usati "+v+" €, restano "+rem(g)+" €")}catch(x){}T(rem(g)?"Fatto: restano "+rem(g)+" €":"Buono finito");rnd();return}
+  g.us=(g.us||[]).concat([{t:Date.now(),q:Math.round(v*100)/100}]);UI.use=null;push(g);dlg(g,"Usati "+v+" € in negozio · restano "+rem(g)+" €");try{addO("Buono "+g.c+": usati "+v+" €, restano "+rem(g)+" €")}catch(x){}T(rem(g)?"Fatto: restano "+rem(g)+" €":"Buono finito");rnd();finStart(g);return}
  if(a=="no"){UI.use=null;rnd();return}
- if(a=="undo"){needPin(function(){var G2=G[g.id]||g;G2.us=(G2.us||[]).slice(0,-1);if(G2.st=="x")G2.st="a";push(G2);try{addO("Buono "+G2.c+": annullato l’ultimo uso")}catch(x){}T("Ultimo uso annullato");rnd()});return}
- if(a=="rst"){g.st="a";push(g);try{addO("Buono "+g.c+" ripristinato")}catch(x){}T("Buono ripristinato");rnd();return}
+ if(a=="undo"){needPin(function(){var G2=G[g.id]||g;if(UI.fin&&UI.fin.id==G2.id){UI.fin=null;clearInterval(FT);finBar()}delete G2.keep;G2.us=(G2.us||[]).slice(0,-1);if(G2.st=="x")G2.st="a";push(G2);dlg(G2,"Annullato l’ultimo uso · resta "+val(G2,rem(G2)));try{addO("Buono "+G2.c+": annullato l’ultimo uso")}catch(x){}T("Ultimo uso annullato");rnd()});return}
+ if(a=="rm"){if(UI.arm!="rm"+g.id){UI.arm="rm"+g.id;rnd();setTimeout(function(){if(UI.arm=="rm"+g.id){UI.arm=null;rnd()}},4000);return}
+  UI.arm=null;g.del=1;g.dw=Date.now();push(g);dlg(g,"Eliminato dall’elenco dei buoni ("+({u:"usato",s:"scaduto",x:"annullato"}[stOf(g)]||"")+")");T("Buono eliminato dall’elenco");rnd();return}
+ if(a=="und"){delete g.del;delete g.dw;push(g);dlg(g,"Rimesso nell’elenco dei buoni");T("Buono rimesso nell’elenco");rnd();return}
+ if(a=="rst"){g.st="a";push(g);dlg(g,"Buono ripristinato");try{addO("Buono "+g.c+" ripristinato")}catch(x){}T("Buono ripristinato");rnd();return}
  if(a=="del"){if(UI.arm!=g.id){UI.arm=g.id;rnd();setTimeout(function(){if(UI.arm==g.id){UI.arm=null;rnd()}},4000);return}
-  UI.arm=null;g.st="x";push(g);try{addO("Buono "+g.c+" annullato")}catch(x){}T("Buono annullato");rnd()}}
+  UI.arm=null;g.st="x";push(g);dlg(g,"Buono annullato");try{addO("Buono "+g.c+" annullato")}catch(x){}T("Buono annullato");rnd()}}
 window.gfOpen=function(){if(document.getElementById("gfo"))return;ld();var o=document.createElement("div");o.id="gfo";
  o.innerHTML='<div class="gfhd"><button type="button" class="gfx" aria-label="Indietro"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="gfti">'+GI+'<b>Buoni regalo</b></div></div><div class="gfb"></div>';
  document.body.appendChild(o);o.querySelector(".gfx").onclick=gfClose;rnd();pull(function(ch){if(ch)rnd()})};
-window.gfClose=function(){var o=document.getElementById("gfo");if(o)o.remove();UI.last=null;UI.use=null;UI.arm=null};
-window.GF={guPull:function(){guPull()},draw:draw,all:arr,rem:rem,st:stOf,pull:pull,G:function(){return G}};
+window.gfClose=function(){try{finNow()}catch(x){}var o=document.getElementById("gfo");if(o)o.remove();UI.last=null;UI.use=null;UI.arm=null};
+window.GF={finNow:function(){finNow()},fin:function(){return UI.fin},guPull:function(){guPull()},draw:draw,all:arr,rem:rem,st:stOf,pull:pull,G:function(){return G}};
 setInterval(function(){if(document.getElementById("gfo")&&Date.now()-LDT>20000)pull(function(ch){if(ch)rnd()})},5000);
 /* scheda nelle Impostazioni (gruppo Incassi) */
 function card(){try{if(typeof tab!="undefined"&&tab!="set")return;var v=document.getElementById("v");if(!v||v.querySelector('.sc[onclick*="\'gift\'"]'))return;var L=v.querySelectorAll('.sc[onclick*="go(\'inc\')"]'),r=null;for(var i=0;i<L.length;i++){if(L[i].parentNode&&L[i].parentNode.classList.contains("tpg")){r=L[i];break}}if(!r)return;
@@ -6897,5 +6929,5 @@ ld();var mo=new MutationObserver(card);(function st(){var v=document.getElementB
 setTimeout(function(){try{if(typeof isO=="function"&&isO())pull()}catch(x){}},4000);
 })();
 </script>
-<!--var BUILD="b2691";-->
+<!--var BUILD="b2693";-->
 </body></html>
