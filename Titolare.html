@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2669";
+var BUILD="b2671";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -6307,5 +6307,24 @@ html.thnat .bs{padding-top:26px !important}
 html.thph .ttl>span{background:rgba(0,0,0,.55);color:#fff !important;padding:2px 10px 3px 6px;border-radius:12px;text-shadow:0 1px 2px #000 !important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 </style>
 <script id="grt1j">(function(){function f(){try{var k=typeof effTh=="function"?effTh():"";document.documentElement.classList.toggle("thph",!!(window.BGPH&&BGPH[k]))}catch(e){}}if(typeof applyTheme=="function"){var _a=applyTheme;applyTheme=function(){var r=_a.apply(this,arguments);f();return r}}f()})();</script>
-<!--var BUILD="b2669";-->
+<script id="snw1">
+(function(){
+/* b2671/b2672 neve che cade sopra la foto di Natale (leggera: 30 fotogrammi al secondo, si ferma se l'app non e' aperta) */
+var cv=null,cx=null,F=[],raf=0,last=0,W=0,H=0,RM=false;
+try{RM=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+function rs(){if(!cv)return;W=innerWidth;H=innerHeight;var d=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0)}
+function nf(any){var z=Math.random();return{x:Math.random()*W,y:any?Math.random()*H:-6-Math.random()*20,r:.7+z*2.3,v:16+z*40,a:Math.random()*6.283,w:.4+Math.random()*.9,s:6+z*10,o:.35+z*.55}}
+function seed(){F=[];var n=Math.round(Math.max(40,Math.min(120,W*H/4500)));for(var i=0;i<n;i++)F.push(nf(true))}
+function draw(dt){cx.clearRect(0,0,W,H);cx.fillStyle="#fff";for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v*dt;f.a+=f.w*dt;f.x+=Math.sin(f.a)*f.s*dt;if(f.y>H+6||f.x<-10||f.x>W+10){F[i]=f=nf(false)}cx.globalAlpha=f.o;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}cx.globalAlpha=1}
+function loop(t){raf=requestAnimationFrame(loop);if(document.hidden){last=0;return}if(last&&t-last<32)return;var dt=last?Math.min(.06,(t-last)/1000):0;last=t;draw(dt)}
+function start(){if(cv)return;cv=document.createElement("canvas");cv.id="snw";cv.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none";var g=document.getElementById("bgph");if(g&&g.nextSibling)g.parentNode.insertBefore(cv,g.nextSibling);else document.body.appendChild(cv);cx=cv.getContext("2d");rs();seed();if(RM){draw(0)}else{last=0;raf=requestAnimationFrame(loop)}}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0;if(cv&&cv.parentNode)cv.parentNode.removeChild(cv);cv=null;cx=null;F=[]}
+function chk(){try{var k=typeof effTh=="function"?effTh():"";if(k==="natale"&&window.BGPH&&BGPH.natale)start();else stop()}catch(e){}}
+addEventListener("resize",function(){if(cv){rs();seed()}});
+if(typeof applyTheme=="function"){var _a=applyTheme;applyTheme=function(){var r=_a.apply(this,arguments);chk();return r}}
+window.SNW={on:function(){return !!cv},n:function(){return F.length},step:function(dt){if(cx)draw(dt)},pause:function(){if(raf)cancelAnimationFrame(raf);raf=0}};
+chk();
+})();
+</script>
+<!--var BUILD="b2671";-->
 </body></html>
