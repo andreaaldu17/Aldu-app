@@ -2414,7 +2414,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2677";
+var BUILD="b2679";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -6502,5 +6502,133 @@ function deco(){var o=document.getElementById("msgm");if(!o)return;var p=documen
 if(typeof msgUp=="function"){var _u=msgUp;msgUp=function(){var r=_u.apply(this,arguments);try{deco()}catch(e){}return r}}
 })();
 </script>
-<!--var BUILD="b2677";-->
+<style id="hlp1">
+#hlpb{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:0;margin-left:10px;cursor:pointer;flex:none}
+#v .bar:has(#hlpb)>span[onclick]{margin-left:-56px}
+#hlpb span{width:36px;height:36px;font-size:19px!important;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 16px/1 -apple-system,sans-serif;background:linear-gradient(180deg,#f0cf86,#d6a756);color:#1b1406;box-shadow:0 2px 8px rgba(214,167,86,.35)}
+#hlpo{position:fixed;inset:0;z-index:9999;background:rgba(5,8,14,.6);display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#hlpo .hlb{width:100%;max-width:480px;max-height:88vh;display:flex;flex-direction:column;background:#0f1626;color:#f2efe8;border-radius:24px 24px 0 0;border:1px solid rgba(255,255,255,.08);border-bottom:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -14px 40px rgba(0,0,0,.5);font-family:-apple-system,'Segoe UI',sans-serif}
+#hlpo .hlt{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+#hlpo .hlt b{display:block;font:800 21px -apple-system,sans-serif;letter-spacing:-.3px}
+#hlpo .hlt small{display:block;color:#8f9aac;font:500 14px -apple-system,sans-serif;margin-top:2px}
+#hlpo .hlx{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#f2efe8;font:400 24px/1 -apple-system,sans-serif;cursor:pointer;flex:none}
+#hlpo .hli{display:flex;align-items:center;gap:8px;background:#0a0f1a;border:1px solid rgba(214,167,86,.45);border-radius:16px;padding:0 12px;color:#d6a756}
+#hlpo .hli input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#f2efe8;font:500 17px -apple-system,sans-serif;padding:13px 0}
+#hlres{overflow:auto;margin-top:12px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+#hlres .hlh{color:#8f9aac;font:600 13px -apple-system,sans-serif}
+#hlres .hlsg{display:flex;flex-wrap:wrap;gap:8px}
+#hlres .hlsg button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#f2efe8;border-radius:999px;padding:9px 13px;font:600 14px -apple-system,sans-serif;cursor:pointer}
+#hlres .hlc{background:#141d31;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px}
+#hlres .hlc b{display:block;font:700 17px -apple-system,sans-serif}
+#hlres .hlp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:8px;color:#c9cfda;font:500 14px/1.35 -apple-system,sans-serif}
+#hlres .hlp span{background:rgba(214,167,86,.12);color:#f0cf86;border-radius:8px;padding:3px 8px}
+#hlres .hlp i{color:#8f9aac;font-style:normal}
+#hlres .hlw{margin-top:8px;color:#ff8a8e;font:600 13px/1.4 -apple-system,sans-serif}
+#hlres .hlc button{margin-top:12px;width:100%;border:0;border-radius:12px;padding:12px;background:linear-gradient(180deg,#f0cf86,#d6a756);color:#1b1406;font:700 15px -apple-system,sans-serif;cursor:pointer}
+#hlres .hlno{background:#141d31;border-radius:16px;padding:14px;color:#8f9aac;font:500 14px/1.45 -apple-system,sans-serif}
+#hlres .hlno b{display:block;color:#f2efe8;font:700 16px -apple-system,sans-serif;margin-bottom:4px}
+#hlpr{position:fixed;z-index:10000;pointer-events:none;border-radius:16px;border:3px solid #f0cf86;box-shadow:0 0 0 4px rgba(214,167,86,.35),0 0 24px rgba(240,207,134,.6);animation:hlpu 1.1s ease-in-out 3}
+@keyframes hlpu{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.04);opacity:.65}}
+</style>
+<script id="hlp1j">
+(function(){
+/* b2679: tasto "?" — guida: scrivi con parole tue, ti dice dove trovare un tasto e ti porta li' */
+var S="Impostazioni",N="Il negozio";
+var G=[
+{t:"Impostazioni",p:["In alto a destra, tasto ingranaggio"],k:"impostazioni settings ingranaggio rotella opzioni menu configurare",a:[["hd","Impostazioni"]]},
+{t:"Notifiche arrivate",p:["In alto a destra, tasto campanella"],k:"notifiche campanella avvisi arrivati letti",a:[["hd","Notifiche"]]},
+{t:"Versione dell'app",p:[S,"in alto a destra c'è scritto vNNNN"],k:"versione aggiornata aggiornamento numero",a:[["go","set"],["ver"]]},
+{t:"Prenotare per un cliente",p:["Home","tocca un orario libero del giorno che vuoi"],k:"prenotare prenotazione nuovo appuntamento fissare segnare inserire aggiungere appuntamento orario libero posto",a:[["go","home"],["sel","#v .sl"]]},
+{t:"Prenotare dalla scheda del cliente",p:["Clienti","tasto Prenota accanto al nome"],k:"prenotare cliente prenota scheda",a:[["go","clients"],["txt","Prenota"]]},
+{t:"Cambiare barbiere nel calendario",p:["Home","in alto tocca il nome del barbiere"],k:"barbiere calendario cambiare vedere agenda altro barbiere nome",a:[["go","home"],["sel",".bc"]]},
+{t:"Chiudere oggi prima",p:[S,"Oggi","Chiudi oggi in anticipo"],k:"chiudere chiudo chiusura oggi anticipo prima presto stop fermare prenotazioni oggi uscire prima",a:[["go","set"],["txt","Chiudi oggi in anticipo"]]},
+{t:"Giorni di chiusura e ferie",p:[S,N,"Chiusure e festività"],k:"chiudere chiudo chiuso chiusura ferie vacanza vacanze festa festivita giorno chiuso agosto natale ponte",a:[["go","set"],["open",N],["txt","Chiusure e festività"]]},
+{t:"Orari di apertura",p:[S,N,"Orari di apertura"],k:"orari orario apertura aprire apro ore durata posti slot giorni aperti mattina pomeriggio",a:[["go","set"],["open",N],["txt","Orari di apertura"]]},
+{t:"Barbieri: foto, orari e ferie",p:[S,N,"Barbieri"],k:"barbiere barbieri dipendente collaboratore ragazzo aggiungere barbiere ferie barbiere orari personali foto barbiere",a:[["go","set"],["open",N],["txt","Barbieri"]]},
+{t:"Servizi e prezzi",p:[S,N,"Servizi e prezzi"],k:"prezzo prezzi costo costi listino servizio servizi taglio barba shampoo durata colore",a:[["go","set"],["open",N],["txt","Servizi e prezzi"]]},
+{t:"Nome del salone e vetrina",p:[S,N,"Informazioni"],k:"nome salone negozio vetrina recensioni messaggio informazioni google",a:[["go","set"],["open",N],["txt","Informazioni"]]},
+{t:"Regole delle prenotazioni",p:[S,N,"Prenotazioni"],k:"giorni visibili limite disdetta disdire annullare annullamento cancellazione non venuto anticipo regole",a:[["go","set"],["open",N],["txt","Prenotazioni"]]},
+{t:"Cancellare tutti i dati",p:[S,N,"in fondo: Cancella tutti i dati"],w:"Attenzione: cancella tutto e non si torna indietro. Fai prima un backup.",k:"cancellare tutto dati azzerare reset ricominciare",a:[["go","set"],["open",N],["btn","Cancella tutti i dati"]]},
+{t:"Fidelity",p:[S,"Negozio","Fidelity"],k:"fidelity fedelta punti tessera premio",a:[["go","set"],["txt","Fidelity"]]},
+{t:"Link, QR code e poltrone libere",p:[S,"Negozio","Condivisione"],k:"link qr codice condividere condivisione instagram facebook social mandare poltrone libere",a:[["go","set"],["txt","Condivisione"]]},
+{t:"Amici (precedenza nelle feste)",p:[S,"Negozio","Amici"],k:"amici amico precedenza preferiti vip feste anticipo",a:[["go","set"],["txt","Amici"]]},
+{t:"Lista d'attesa",p:[S,"Clienti","Lista d'attesa"],k:"lista attesa coda aspettano aspetta posto libero",a:[["go","set"],["txt","Lista d’attesa"]]},
+{t:"Locandina per i clienti",p:[S,"Clienti","Locandina"],k:"locandina avviso popup pubblicita promo promozione apertura app",a:[["go","set"],["txt","Locandina"]]},
+{t:"Torneo FIFA",p:[S,"Clienti","Torneo FIFA"],k:"torneo fifa playstation partita",a:[["go","set"],["txt","Torneo FIFA"]]},
+{t:"Compleanni dei clienti",p:[S,"Clienti","Compleanni"],k:"compleanno compleanni auguri nati",a:[["go","set"],["txt","Compleanni"]]},
+{t:"Auguri delle feste",p:[S,"Clienti","Auguri delle feste"],k:"auguri biglietto feste natale pasqua",a:[["go","set"],["txt","Auguri delle feste"]]},
+{t:"Galleria foto",p:[S,"Clienti","Galleria foto"],k:"galleria foto fotografie lavori tagli migliori",a:[["go","set"],["txt","Galleria foto"]]},
+{t:"Tagli consigliati",p:[S,"Clienti","Tagli consigliati"],k:"tagli consigliati foto taglio modelli",a:[["go","set"],["txt","Tagli consigliati"]]},
+{t:"Statistiche",p:[S,"Incassi","Statistiche"],k:"statistiche numeri grafici migliori clienti top settimana prenotazioni settimana",a:[["go","set"],["txt","Statistiche"]]},
+{t:"Incassi e guadagni",p:[S,"Incassi","Resoconto incassi"],k:"incassi incasso guadagno guadagni soldi fatturato entrate mese anno settimana conti",a:[["go","set"],["txt","Resoconto incassi"]]},
+{t:"Il tuo anno in barberia",p:[S,"Incassi","Il tuo anno in barberia"],k:"riepilogo anno annuale wrapped",a:[["go","set"],["txt","in barberia"]]},
+{t:"Appuntamenti passati",p:[S,"Storico","Appuntamenti passati"],k:"passati vecchi precedenti storico ieri scorsi",a:[["go","set"],["txt","Appuntamenti passati"]]},
+{t:"Cronologia (chi ha fatto cosa)",p:[S,"Storico","Cronologia"],k:"cronologia chi ha fatto modifiche storico registro log cancellato spostato",a:[["go","set"],["txt","Cronologia"]]},
+{t:"Ore bloccate e pausa",p:[S,"Accendi e spegni","Ore bloccate nel calendario"],k:"pausa pranzo ore bloccate bloccare ore righe rosa",a:[["go","set"],["txt","Ore bloccate nel calendario"]]},
+{t:"Prenotazione facile",p:[S,"Accendi e spegni","Prenotazione facile"],k:"prenotazione facile semplice anziani grandi pulsanti",a:[["go","set"],["txt","Prenotazione facile"]]},
+{t:"Avvisi nell'app",p:[S,"Accendi e spegni","Avvisi nell'app"],k:"avvisi suono avvisare nuova prenotazione cliente nuovo notifiche app",a:[["go","set"],["txt","Avvisi nell’app"]]},
+{t:"Sfondi e temi",p:[S,"Aspetto","Sfondi"],k:"sfondo sfondi tema temi colore colori aspetto grafica natale halloween pasqua",a:[["go","set"],["txt","Sfondi"]]},
+{t:"Lingua",p:[S,"Lingua"],k:"lingua inglese english spagnolo francese tedesco urdu",a:[["go","set"],["btn","Italiano"]]},
+{t:"Dati online",p:[S,"Dati","Sincronizzazione online"],k:"sincronizzazione online caricare dati internet account firebase",a:[["go","set"],["txt","Sincronizzazione online"]]},
+{t:"Fare un backup",p:[S,"Backup dei dati","Salva una copia dei dati"],k:"backup copia salvare salvataggio esportare",a:[["go","set"],["txt","Salva una copia dei dati"]]},
+{t:"Ripristinare un backup",p:[S,"Backup dei dati","Ripristina da file"],k:"ripristinare ripristino recuperare importare backup vecchio",a:[["go","set"],["txt","Ripristina da file"]]},
+{t:"Uscire dall'area titolare",p:[S,"in fondo: Esci dall'area titolare"],k:"uscire esci logout disconnettere",a:[["go","set"],["btn","Esci dall’area titolare"]]},
+{t:"Aggiungere un appuntamento fisso",p:["Appuntamenti fissi (in basso)","Aggiungi appuntamento fisso"],k:"fisso fissi ricorrente settimanale ogni settimana sempre stesso giorno aggiungere",a:[["go","fixed"],["btn","AGGIUNGI APPUNTAMENTO FISSO"]]},
+{t:"Posti fissi liberi",p:["Appuntamenti fissi (in basso)","Vedi posti fissi liberi"],k:"posti fissi liberi disponibili",a:[["go","fixed"],["btn","VEDI POSTI FISSI LIBERI"]]},
+{t:"Autorizzare un cliente nuovo",p:["Clienti (in basso)","Da autorizzare","Autorizza"],k:"autorizzare autorizza approvare accettare nuovo cliente richiesta iscritto",a:[["go","clients"],["btn","Autorizza"]]},
+{t:"Bloccare un cliente",p:["Clienti (in basso)","tasto Blocca accanto al nome"],k:"bloccare blocca bannare escludere",a:[["go","clients"],["btn","Blocca"]]},
+{t:"Scheda del cliente",p:["Clienti (in basso)","tocca il nome del cliente"],k:"scheda cliente modificare telefono numero nome cliente dati cliente",a:[["go","clients"],["cname"]]},
+{t:"Cancellare un cliente",p:["Clienti (in basso)","tocca il nome","in fondo: Cancella cliente"],k:"cancellare eliminare togliere cliente rimuovere",a:[["go","clients"],["cname"]]},
+{t:"Messaggio a un cliente",p:["Clienti (in basso)","tasto Messaggio accanto al nome"],k:"messaggio scrivere cliente avvisare mandare notifica",a:[["go","clients"],["btn","Messaggio"]]},
+{t:"Messaggio a tutti i clienti",p:["Messaggi (in basso)","Tutti i clienti"],k:"messaggio tutti scrivere mandare avvisare notifica broadcast clienti",a:[["msg"],["sel","#msgwall"]]},
+{t:"Messaggio ai clienti di un giorno",p:["Messaggi (in basso)","Clienti di un giorno"],k:"messaggio giorno clienti di domani avvisare ritardo",a:[["msg"],["sel","#msgwday"]]},
+{t:"Messaggio ai clienti fissi",p:["Messaggi (in basso)","Clienti fissi"],k:"messaggio fissi fisso clienti fissi chiedere scrivere mandare avvisare",a:[["msg"],["sel","#msgwfix"]]},
+{t:"Chat e cancellare le chat",p:["Messaggi (in basso)","scorri una chat a destra o sinistra, oppure Cancella tutto"],k:"chat cancellare chat eliminare messaggi cancella tutto conversazioni",a:[["msg"],["sel","#mcall,#mchl,#msge"]]},
+{t:"Shop (prodotti)",p:["Shop (in basso)"],k:"shop prodotti vendere vendita cere gel articoli",a:[["nb","Shop"]]}
+];
+var STOP=" a ad al alla alle allo ai agli il lo la le i gli un uno una di da del della dei delle in con su per tra fra e o ma che come dove dov quando cosa cos si mi ti ci vi se non piu più poi ho hai ha devo posso puoi voglio vorrei trovo trovare fare faccio fa sta sto tasto bottone pulsante app applicazione mio mia miei mie questo quello sono è e' c'è ce cè dei mettere vedere vedo metto cambio cambiare cambia ";
+function nz(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g," ").replace(/[^a-z0-9 ]+/g," ")}
+function st(w){return w.length>5?w.slice(0,5):w}
+function tk(s){return nz(s).split(/\s+/).filter(function(w){return w&&w.length>1&&STOP.indexOf(" "+w+" ")<0})}
+var DF={};G.forEach(function(x){x._k={};tk(x.k+" "+x.t).forEach(function(w){x._k[st(w)]=1});x._t={};tk(x.p.join(" ")).forEach(function(w){x._t[st(w)]=1});for(var z in x._k)DF[z]=(DF[z]||0)+1});
+function wt(k){return 1/Math.sqrt(DF[k]||1)}
+function find(q){var w=tk(q);if(!w.length)return[];var r=[];G.forEach(function(x){var s=0,h=0;w.forEach(function(v){var k=st(v),m=0;if(x._k[k])m=3*wt(k);else if(x._t[k])m=1;else if(k.length>=4){for(var z in x._k){if(z.indexOf(k)==0||k.indexOf(z)==0){m=wt(z);break}}}if(m){s+=m;h++}});if(s)r.push({x:x,s:s+h*0.8})});r.sort(function(a,b){return b.s-a.s});var top=r.length?r[0].s:0;r=r.filter(function(y){return y.s>=top*0.45});return r.slice(0,4).map(function(y){return y.x})}
+window.HLPfind=find;
+function E(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function byTxt(t,tags){var L=document.querySelectorAll(tags||"#v b,#v button");for(var i=0;i<L.length;i++){if(L[i].offsetParent!==null&&(L[i].innerText||"").replace(/\s+/g," ").trim().indexOf(t)>=0)return L[i]}return null}
+function vis(el){if(!el)return false;var r=el.getBoundingClientRect();return r.width>4&&r.height>4}
+function ring(el){if(!el)return;try{el.scrollIntoView({block:"center"})}catch(e){el.scrollIntoView()}
+ setTimeout(function(){var r=(el.closest("[onclick]")&&el.tagName=="B"?el.closest("[onclick]"):el).getBoundingClientRect();var g=document.getElementById("hlpr");if(g)g.remove();g=document.createElement("div");g.id="hlpr";
+  g.style.cssText="left:"+(r.left-6)+"px;top:"+(r.top-6)+"px;width:"+(r.width+12)+"px;height:"+(r.height+12)+"px";document.body.appendChild(g);setTimeout(function(){if(g.parentNode)g.remove()},3600)},420)}
+function run(x){close();var A=x.a,i=0;function nx(){if(i>=A.length)return;var s=A[i++];try{
+ if(s[0]=="go"){if(typeof msgClose=="function")msgClose();go(s[1]);setTimeout(nx,350)}
+ else if(s[0]=="msg"){msgOpen();setTimeout(nx,350)}
+ else if(s[0]=="open"){var b=byTxt(s[1],"#v b");if(b){(b.closest("[onclick]")||b).click()}setTimeout(nx,400)}
+ else if(s[0]=="txt"){ring(byTxt(s[1],"#v b"))}
+ else if(s[0]=="btn"){ring(byTxt(s[1],"#v button"))}
+ else if(s[0]=="cname"){var c=document.querySelector("#v .cpr");ring(c?(c.closest("[onclick]")||c.parentNode).querySelector("b")||c:document.querySelector("#v h2"))}
+ else if(s[0]=="sel"){var q=null,ps=s[1].split(",");for(var j=0;j<ps.length&&!q;j++){var c=document.querySelector(ps[j]);if(vis(c))q=c}ring(q)}
+ else if(s[0]=="ver"){var L=document.querySelectorAll("#v *"),f=null;for(var j=0;j<L.length;j++){if(!L[j].children.length&&/^v\d{3,5}$/.test((L[j].textContent||"").trim())){f=L[j];break}}ring(f||document.querySelector("#v h2"))}
+ else if(s[0]=="hd"){ring(document.querySelector('#hd [aria-label="'+s[1]+'"]'))}
+ else if(s[0]=="nb"){ring(document.querySelector('.nb[aria-label="'+s[1]+'"]'))}}catch(e){}}nx()}
+var SUG=["Come chiudo per ferie?","Dove cambio i prezzi?","Dove vedo gli incassi?","Come faccio un backup?","Come blocco un cliente?","Come cambio lo sfondo?"];
+function card(x,i){return'<div class="hlc"><b>'+E(x.t)+'</b><div class="hlp">'+x.p.map(function(z){return'<span>'+E(z)+'</span>'}).join('<i>›</i>')+'</div>'+(x.w?'<div class="hlw">'+E(x.w)+'</div>':'')+'<button data-i="'+i+'">Portami lì</button></div>'}
+var CUR=[];
+function show(q){var R=document.getElementById("hlres");if(!R)return;if(!String(q||"").trim()){R.innerHTML='<div class="hlh">Prova a scrivere, per esempio:</div><div class="hlsg">'+SUG.map(function(s){return'<button>'+E(s)+'</button>'}).join("")+'</div>';
+  R.querySelectorAll(".hlsg button").forEach(function(b){b.onclick=function(){var t=document.getElementById("hlq");t.value=b.textContent;show(t.value)}});return}
+ CUR=find(q);if(!CUR.length){R.innerHTML='<div class="hlno"><b>Non l’ho trovato</b>Prova con altre parole, per esempio “prezzi”, “ferie”, “incassi”, “messaggio”.</div>';return}
+ R.innerHTML=CUR.map(card).join("");R.querySelectorAll(".hlc button").forEach(function(b){b.onclick=function(){run(CUR[+b.getAttribute("data-i")])}})}
+function open(){if(document.getElementById("hlpo"))return;var o=document.createElement("div");o.id="hlpo";
+ o.innerHTML='<div class="hlb" role="dialog" aria-label="Aiuto"><div class="hlt"><div><b>Dove trovo…?</b><small>Scrivi con parole tue cosa cerchi</small></div><button class="hlx" aria-label="Chiudi">×</button></div><div class="hli"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="hlq" type="search" autocomplete="off" placeholder="Es. come chiudo per ferie"></div><div id="hlres"></div></div>';
+ document.body.appendChild(o);o.onclick=function(e){if(e.target===o)close()};o.querySelector(".hlx").onclick=close;var q=document.getElementById("hlq");q.oninput=function(){show(q.value)};
+ q.onkeydown=function(e){if(e.key=="Enter"){q.blur();if(CUR[0])show(q.value)}};show("");setTimeout(function(){try{q.focus()}catch(e){}},60)}
+function close(){var o=document.getElementById("hlpo");if(o)o.remove()}
+window.HLP={open:open,close:close,run:run,G:G};
+function btn(){if(typeof tab!="undefined"&&tab!="set")return;var h=document.querySelector("#v .bar h2");if(!h||document.getElementById("hlpb"))return;var bar=h.parentNode;
+ var b=document.createElement("button");b.id="hlpb";b.type="button";b.setAttribute("aria-label","Aiuto: dove trovo un tasto");b.innerHTML='<span>?</span>';b.onclick=function(e){e.stopPropagation();open()};bar.appendChild(b)}
+function tick(){try{if(typeof isO=="function"&&!isO())return;btn()}catch(e){}}
+setInterval(tick,500);tick();
+})();
+</script>
+<!--var BUILD="b2679";-->
 </body></html>
