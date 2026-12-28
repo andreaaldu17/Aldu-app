@@ -2419,7 +2419,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2707";
+var BUILD="b2711";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -5511,7 +5511,7 @@ var SEL=null,EXP=true;
 function fut(){var t=new Date(),td=iso(t),hm=("0"+t.getHours()).slice(-2)+":"+("0"+t.getMinutes()).slice(-2);return B.filter(function(b){return b&&b.d&&(b.d>td||(b.d==td&&String(b.t||"")>=hm))&&hit(b)}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:String(a.t)<String(b.t)?-1:1})}
 function nm(b){var c=cli(b);return b.c||(c?((c.n||"")+" "+(c.c||"")).trim():"Cliente")}
 var BASE=0;
-function hgt(){var w=$("#srhw");if(w)D.body.style.setProperty("--srhh",Math.max(0,w.offsetHeight+18-BASE)+"px")}
+/* b2711: il calendario si sposta solo quanto serve per stare sotto la ricerca */function hgt(){var w=$("#srhw"),v=$("#v");if(!w||!v)return;var top=v.getBoundingClientRect().top+BASE;D.body.style.setProperty("--srhh",Math.max(0,Math.round(w.getBoundingClientRect().bottom+32-top))+"px")}
 function base(){try{var v=$("#v"),r=$("#v .bc")||$("#v .sin");BASE=r?Math.max(0,r.getBoundingClientRect().top-v.getBoundingClientRect().top-(parseFloat(getComputedStyle(v).paddingTop)||0)):0}catch(x){BASE=0}}
 function scx(el,ax){for(var p=el.parentElement;p&&p!==D.body;p=p.parentElement){var s=getComputedStyle(p),o=ax=="x"?s.overflowX:s.overflowY;if((o=="auto"||o=="scroll")&&(ax=="x"?p.scrollWidth>p.clientWidth+1:p.scrollHeight>p.clientHeight+1))return p}return ax=="y"?(D.scrollingElement||D.documentElement):null}
 function vis(el,hx,vy){var t=0,b=innerHeight,l=0,r=innerWidth;
@@ -7177,6 +7177,8 @@ window.EYE={set:set,on:function(){return ON}};
 <style id="pag1">
 .cols .pagm{flex:none;display:flex;align-items:flex-start;padding-top:2px}
 .cols .pagm .sm{margin:0;white-space:nowrap}
+#v .cols .col.pagp,#v .cols .dg.pagp{opacity:.55;filter:blur(.6px) saturate(.7);transition:opacity .2s}
+#v .cols .col.pagp:active{opacity:.8}
 </style>
 <script id="pag1j">
 (function(){
@@ -7191,6 +7193,7 @@ var _days=days;days=function(){var r=_days.apply(this,arguments);try{if(!isO()||
 function today(){var cs=D0.querySelector("#v .cols");if(!cs)return;var c=cs.querySelector('[data-d="'+iso(new Date())+'"]');if(c)cs.scrollLeft=Math.max(0,c.offsetLeft-cs.offsetLeft-6);var ds=D0.querySelector("#v .days"),b=ds&&ds.querySelector('.day.on,.day[data-d="'+iso(new Date())+'"]');if(ds&&b)ds.scrollLeft=Math.max(0,b.offsetLeft-ds.offsetLeft-6)}
 function more(){var cs=D0.querySelector("#v .cols");if(!cs)return;var w0=cs.scrollWidth,x0=cs.scrollLeft;PN+=30;R();var c2=D0.querySelector("#v .cols");if(c2)c2.scrollLeft=x0+(c2.scrollWidth-w0)}
 function put(){try{if(!isO()||typeof tab=="undefined"||tab!="home"||!on())return;var cs=D0.querySelector("#v .cols");if(!cs)return;
+ var t0=iso(new Date());[].forEach.call(cs.querySelectorAll(".col[data-d],.dg[data-d]"),function(c){if(c.getAttribute("data-d")<t0)c.classList.add("pagp")});
  if(!cs.querySelector(".pagm")&&(window.__pagN||0)>=PN){var b=D0.createElement("div");b.className="pagm";b.innerHTML='<button type="button" class="sm">‹ Altri giorni</button>';b.querySelector("button").onclick=more;cs.insertBefore(b,cs.firstChild)}
  if(JUMP){JUMP=0;today();setTimeout(today,80);setTimeout(today,300)}
 }catch(x){}}
@@ -7203,5 +7206,38 @@ if(on())JUMP=1;setTimeout(function(){try{put();row()}catch(x){}},0);
 window.PAG={on:on,set:function(v){setOn(v);R()},today:today};
 })();
 </script>
-<!--var BUILD="b2707";-->
+<style id="tbo2">
+#tbo.rt{left:auto;right:14px;padding:0 10px 0 16px}
+</style>
+<script id="tbo2j">
+(function(){
+/* b2709 Titolare: il tasto "Oggi" punta verso oggi: se oggi e' a destra (stai guardando i giorni passati) la freccia va a destra e il tasto sta a destra */
+var D0=document,L='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Oggi',Rr='Oggi<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+function fix(){try{var b=D0.getElementById("tbo");if(!b)return;var s=D0.querySelector("#v .cols"),c=s&&s.querySelector('.col[data-d="'+iso(new Date())+'"]');if(c)c=c.closest(".dg")||c;
+ var rt=false;if(s&&c){var a=s.getBoundingClientRect(),r=c.getBoundingClientRect();rt=r.left>a.right-30}
+ var w=rt?"r":"l";if(b.getAttribute("data-dir")===w)return;b.setAttribute("data-dir",w);b.classList.toggle("rt",rt);b.innerHTML=rt?Rr:L}catch(x){}}
+D0.addEventListener("scroll",fix,true);
+var _R=R;R=function(){var r=_R.apply(this,arguments);try{fix();setTimeout(fix,60)}catch(x){}return r};
+new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(m[i].target&&m[i].target.id=="tbo"){fix();return}}}).observe(D0.body,{attributes:true,subtree:true,attributeFilter:["class"]});
+setTimeout(fix,0);window.TBO2=fix;
+})();
+</script>
+<style id="srh2">
+/* b2711: ricerca piu piccola */
+#srhw{padding:4px 5px !important;border-radius:14px !important;border-width:1.5px !important;max-width:340px !important}
+#srhw .sri{gap:5px !important;padding-left:5px !important}
+#srhw .sri>svg{width:16px !important;height:16px !important}
+#srhw input{font-size:16px !important;padding:3px 0 !important}
+#srhw .srx{width:28px !important;height:28px !important;border-radius:9px !important}
+#srhw .srx svg{width:14px !important;height:14px !important}
+#srhw .srr{font-size:11.5px !important;gap:5px !important}
+#srhw .srr:not(:empty){padding:2px 5px 0 !important}
+#srhw .srr button{min-height:26px !important;padding:0 10px !important;font-size:12px !important;border-width:1.5px !important}
+#srhw .srl{gap:3px !important;margin-top:2px !important;max-height:min(30vh,200px) !important}
+#srhw .srw{padding:3px 4px 3px 8px !important;border-radius:9px !important;gap:6px !important}
+#srhw .srw b{font-size:13px !important}
+#srhw .srw small{font-size:11px !important}
+body.srhop #hd{opacity:0 !important;pointer-events:none !important;transition:opacity .15s}
+</style>
+<!--var BUILD="b2711";-->
 </body></html>
