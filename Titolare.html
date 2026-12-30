@@ -2419,7 +2419,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2719";
+var BUILD="b2721";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -7303,7 +7303,7 @@ function sent(k){return loc().indexOf(k)>=0||(C.nots||[]).some(function(n){retur
 function run(){try{if(!isO()||(typeof ME!="undefined"&&ME&&ME.uid))return;var n0=new Date(),out=0;
  for(var i=1;i<=DAYS;i++){var d=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()+i,12),ds=iso(d),fn=fest(ds);if(!fn)continue;var wd=d.getDay();
   (C.fixed||[]).forEach(function(x){if(!x||x.anon||!x.cid||!x.w||x.w.indexOf(wd)<0||ds<x.f||(x.u&&ds>x.u))return;try{if(!fxr(x,ds))return}catch(e1){return}
-   var c=cbyid(x.cid);if(!c||c.st!="ok")return;var k=key(x,ds);if(sent(k))return;
+   try{if(blk(ds)||boff(x.b,ds))return}catch(e3){}var c=cbyid(x.cid);if(!c||c.st!="ok")return;var k=key(x,ds);if(sent(k))return;
    var t="Il tuo appuntamento fisso di "+lab(ds)+" alle "+x.t+" cade in un giorno di festa ("+fn+"). Se il barbiere è in ferie o il salone è chiuso, cambia l’appuntamento: prenota un altro giorno dall’app o scrivi al salone.";
    var before=(C.nots||[]).length;cliNote(c.id,t);if((C.nots||[]).length>before){C.nots[0].fxk=k;mark(k);out++;try{addO("Avvisato "+c.n+" "+c.c+": il suo appuntamento fisso di "+lab(ds)+" alle "+x.t+" cade a "+fn)}catch(e2){}}})}
  if(out)sv2()}catch(x){}}
@@ -7312,5 +7312,32 @@ setTimeout(run,1500);
 window.FXF={run:run,fest:fest};
 })();
 </script>
-<!--var BUILD="b2719";-->
+<script id="fxv1j">
+(function(){
+/* b2721 Titolare: se metti ferie (del barbiere o del salone) e un appuntamento fisso cade in quei giorni, al cliente arriva un messaggio importante: deve prendere un altro appuntamento prima o dopo. Una volta sola per ogni giorno. */
+var AHEAD=180;
+function loc(){try{return JSON.parse(localStorage.getItem("fxvs")||"[]")}catch(x){return[]}}
+function mark(ks){try{var t0=iso(new Date()),a=loc().filter(function(z){return(String(z).split("|")[2]||"")>=t0});ks.forEach(function(k){if(a.indexOf(k)<0)a.push(k)});localStorage.setItem("fxvs",JSON.stringify(a))}catch(x){}}
+function sent(k){if(loc().indexOf(k)>=0)return true;return(C.nots||[]).some(function(n){return n&&n.fxks&&n.fxks.indexOf(k)>=0})}
+function dshort(ds){var d=pd(ds);return d.getDate()+" "+MS[d.getMonth()]}
+function run(){try{if(!isO()||(typeof ME!="undefined"&&ME&&ME.uid))return;var n0=new Date(),G={};
+ for(var i=1;i<=AHEAD;i++){var d=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()+i,12),ds=iso(d),wd=d.getDay(),bk=null;try{bk=blk(ds)}catch(e0){}
+  (C.fixed||[]).forEach(function(x){if(!x||x.anon||!x.cid||!x.w||x.w.indexOf(wd)<0||ds<x.f||(x.u&&ds>x.u))return;try{if(x.ex&&x.ex.indexOf(ds)>=0)return;var r=+x.r||1;if(r>1&&!fxr(x,ds))return}catch(e1){return}
+   var of=bk?null:boff(x.b,ds);if(!bk&&!of)return;var c=cbyid(x.cid);if(!c||c.st!="ok")return;var k="fxv|"+x.id+"|"+ds;if(sent(k))return;
+   var per=bk?{f:bk.f,u:bk.u,s:1,m:bk.m||""}:{f:of.f,u:of.u||of.f,s:0,m:""},g=x.id+"|"+per.f+"|"+per.u;
+   if(!G[g])G[g]={x:x,c:c,p:per,d:[],k:[]};G[g].d.push(ds);G[g].k.push(k)})}
+ var out=0;Object.keys(G).forEach(function(g){var o=G[g],x=o.x,c=o.c,p=o.p;
+  var quando=p.f==p.u?"il "+dshort(p.f):"dal "+dshort(p.f)+" al "+dshort(p.u);
+  var chi=p.s?"il salone sarà chiuso"+(p.m?" ("+p.m+")":""):"il barbiere "+bn(x.b)+" sarà in ferie";
+  var app=o.d.length==1?"il tuo appuntamento fisso di "+lab(o.d[0])+" alle "+x.t+" salta":"i tuoi appuntamenti fissi di "+o.d.map(lab).join(", ")+" alle "+x.t+" saltano";
+  var t="Attenzione: "+quando+" "+chi+", quindi "+app+". Prendi un altro appuntamento il prima possibile, prima o dopo "+(p.s?"la chiusura":"le ferie")+".";
+  var b0=(C.nots||[]).length;cliNote(c.id,t);if((C.nots||[]).length>b0){C.nots[0].imp=1;C.nots[0].fxks=o.k;mark(o.k);out++;
+   try{addO("Avvisato "+c.n+" "+c.c+": "+(o.d.length==1?"il suo appuntamento fisso di "+lab(o.d[0]):o.d.length+" appuntamenti fissi")+" cade nelle ferie")}catch(e2){}}});
+ if(out)sv2()}catch(x){}}
+var _R=R,busy=0;R=function(){var r=_R.apply(this,arguments);if(!busy){busy=1;setTimeout(function(){busy=0;run()},500)}return r};
+setTimeout(run,1800);
+window.FXV={run:run};
+})();
+</script>
+<!--var BUILD="b2721";-->
 </body></html>
