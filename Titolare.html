@@ -2419,7 +2419,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2717";
+var BUILD="b2719";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -7287,5 +7287,30 @@ rb=function(i){ask(i)};
 window.BDEL={ask:ask,cnt:cnt};
 })();
 </script>
-<!--var BUILD="b2717";-->
+<script id="fxf1j">
+(function(){
+/* b2719 Titolare: se un appuntamento fisso cade in un giorno di festa (nei prossimi 14 giorni), al cliente arriva un messaggio nell'app per ricordargli di cambiarlo se il barbiere e' in ferie. Una volta sola per ogni appuntamento. */
+var DAYS=14;
+function eas(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da,12)}
+function fest(ds){var p=pd(ds),y=p.getFullYear(),md=(p.getMonth()+1)*100+p.getDate();
+ var F={101:"Capodanno",106:"Epifania",425:"Festa della Liberazione",501:"Festa dei lavoratori",602:"Festa della Repubblica",815:"Ferragosto",1101:"Ognissanti",1208:"Immacolata",1225:"Natale",1226:"Santo Stefano"};
+ if(F[md])return F[md];var e=eas(y),pm=new Date(e.getFullYear(),e.getMonth(),e.getDate()+1,12);
+ if(iso(e)==ds)return"Pasqua";if(iso(pm)==ds)return"Pasquetta";return""}
+function key(x,ds){return"fxf|"+x.id+"|"+ds}
+function loc(){try{return JSON.parse(localStorage.getItem("fxfs")||"[]")}catch(x){return[]}}
+function mark(k){try{var a=loc().filter(function(z){var d=String(z).split("|")[2]||"";return d>=iso(new Date(Date.now()-864e5*3))});if(a.indexOf(k)<0)a.push(k);localStorage.setItem("fxfs",JSON.stringify(a))}catch(x){}}
+function sent(k){return loc().indexOf(k)>=0||(C.nots||[]).some(function(n){return n&&n.fxk==k})}
+function run(){try{if(!isO()||(typeof ME!="undefined"&&ME&&ME.uid))return;var n0=new Date(),out=0;
+ for(var i=1;i<=DAYS;i++){var d=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()+i,12),ds=iso(d),fn=fest(ds);if(!fn)continue;var wd=d.getDay();
+  (C.fixed||[]).forEach(function(x){if(!x||x.anon||!x.cid||!x.w||x.w.indexOf(wd)<0||ds<x.f||(x.u&&ds>x.u))return;try{if(!fxr(x,ds))return}catch(e1){return}
+   var c=cbyid(x.cid);if(!c||c.st!="ok")return;var k=key(x,ds);if(sent(k))return;
+   var t="Il tuo appuntamento fisso di "+lab(ds)+" alle "+x.t+" cade in un giorno di festa ("+fn+"). Se il barbiere è in ferie o il salone è chiuso, cambia l’appuntamento: prenota un altro giorno dall’app o scrivi al salone.";
+   var before=(C.nots||[]).length;cliNote(c.id,t);if((C.nots||[]).length>before){C.nots[0].fxk=k;mark(k);out++;try{addO("Avvisato "+c.n+" "+c.c+": il suo appuntamento fisso di "+lab(ds)+" alle "+x.t+" cade a "+fn)}catch(e2){}}})}
+ if(out)sv2()}catch(x){}}
+var _R=R,busy=0;R=function(){var r=_R.apply(this,arguments);if(!busy){busy=1;setTimeout(function(){busy=0;run()},400)}return r};
+setTimeout(run,1500);
+window.FXF={run:run,fest:fest};
+})();
+</script>
+<!--var BUILD="b2719";-->
 </body></html>
