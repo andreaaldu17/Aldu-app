@@ -2425,7 +2425,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2751";
+var BUILD="b2753";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -7518,6 +7518,13 @@ button.rsva .rsvl{color:#bfeaf7 !important}
 #rsd .rsdts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 #rsd .rsdtt{height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;font:700 14px Quicksand,sans-serif;padding:0}
 #rsd .rsdtt.on{background:linear-gradient(135deg,#5b3fa0,#a8790f);border-color:#fff}
+#rsd .rsdhd{position:sticky;top:-20px;z-index:3;display:flex;align-items:center;gap:10px;margin:-20px -18px 6px;padding:14px 14px 10px;background:#141c2d;border-bottom:1px solid rgba(255,255,255,.08)}
+#rsd .rsdhd .rsqt{flex:1;margin:0;text-align:center}
+#rsd .rsdx,#rsd .rsdsp{flex:none;width:42px;height:42px}
+#rsd .rsdx{display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;padding:0;cursor:pointer}
+html.rsdopen,html.rsdopen body{overflow:hidden !important;overscroll-behavior:none}
+#rsd{overflow:hidden !important;overscroll-behavior:contain;touch-action:none}
+#rsd .rsdb{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
 </style>
 <script id="rsv1j">
 (function(){
@@ -7592,7 +7599,7 @@ function ask(d,b,t,g){g=GK(GS(g));var A=GS(g),one=A.length==1?A[0]:"";var w=D0.g
   try{addO("Orario "+lab(d)+" "+t+" riservato "+gt+(ua?" fino a "+hm(ua):""))}catch(e1){}
   w.remove();pick=null;sv2();try{T("Riservato "+gt+(nn?" · avvisati "+nn:""))}catch(e2){}R()}}
 function days(b0,d0,s0){var w=D0.getElementById("rsd");if(w)w.remove();var B=b0,S={},G=(s0&&s0.length)?s0:[],M=0,WM="day",TS={},t0=iso(new Date());S[d0]=1;
- w=D0.createElement("div");w.id="rsd";w.innerHTML='<div class="rsqb rsdb" role="dialog" aria-modal="true"></div>';D0.body.appendChild(w);var bx=w.firstChild;
+ w=D0.createElement("div");w.id="rsd";w.innerHTML='<div class="rsqb rsdb" role="dialog" aria-modal="true"></div>';D0.body.appendChild(w);var bx=w.firstChild;D0.documentElement.classList.add("rsdopen");var _rm=w.remove.bind(w);w.remove=function(){D0.documentElement.classList.remove("rsdopen");_rm()};
  function frees(ds){if(typeof gr!="function")return[];var n=new Date(),nm=n.getHours()*60+n.getMinutes();return gr(ds,B).filter(function(t){return!taken(ds,B,t)&&!(ds==t0&&mn(t)<=nm)})}
  function nsel(){var k=0;Object.keys(S).forEach(function(ds){var f=frees(ds),m=TS[ds]||{};f.forEach(function(t){if(m[t])k++})});return k}
  function times(){var D=Object.keys(S).sort();if(!D.length)return'<p class="rsdh">Scegli prima i giorni.</p>';return'<p class="rsdh">Gli appuntamenti fissi e quelli già presi restano come sono: puoi scegliere solo gli orari liberi.</p>'+D.map(function(ds){var f=frees(ds),m=TS[ds]||{};return'<div class="rsdtd"><div class="rsdth"><b>'+E(lab(ds))+'</b><span><button type="button" class="rsdall" data-d="'+ds+'">Tutti</button><button type="button" class="rsdnone" data-d="'+ds+'">Nessuno</button></span></div>'+(f.length?'<div class="rsdts">'+f.map(function(t){return'<button type="button" class="rsdtt'+(m[t]?' on':'')+'" data-d="'+ds+'" data-t="'+t+'">'+t+'</button>'}).join("")+'</div>':'<small class="rsdh">Nessun orario libero</small>')+'</div>'}).join("")}
@@ -7602,28 +7609,31 @@ function days(b0,d0,s0){var w=D0.getElementById("rsd");if(w)w.remove();var B=b0,
    var en=ok(ds);h+='<button type="button" class="rsdd'+(S[ds]&&en?' on':'')+(ds==t0?' td':'')+'" data-d="'+ds+'"'+(en?'':' disabled')+'>'+dt.getDate()+'</button>';if(k%7==6)h+='</div>'}
   return h}
  function draw(){var sy=bx.scrollTop;Object.keys(S).forEach(function(k){if(!ok(k))delete S[k]});var g=GK(G),A=G.length?GS(g):[],one=A.length==1?A[0]:"",rc=G.length?nrec(g):[],n=Object.keys(S).length,nt=nsel(),nb=(C.barbers||[]).length>1,rd=G.length&&n&&(WM=="day"||nt);
-  bx.innerHTML='<b class="rsqt">Riserva più giorni</b><p class="rsqs">Gli orari che riservi li vedono solo loro.</p>'
+  bx.innerHTML='<div class="rsdhd"><button type="button" class="rsdx" aria-label="Indietro"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b class="rsqt">Riserva più giorni</b><span class="rsdsp"></span></div><p class="rsqs">Gli orari che riservi li vedono solo loro.</p>'
   +(nb?'<div class="rsdl">Barbiere</div><div class="rsdc">'+(C.barbers||[]).map(function(x){return'<button type="button" class="rsdbb'+(String(x.id)==String(B)?' on':'')+'" data-b="'+E(x.id)+'">'+E(x.name||"")+'</button>'}).join("")+'</div>':'')
   +'<div class="rsdl">A chi <small>uno, due o tutti e tre</small></div><div class="rsdg"><button type="button" class="rsvgo rsvkf'+(G.indexOf("fx")>=0?' on':'')+'" data-k="fx"><span class="rsvi"></span><span>Fissi</span></button><button type="button" class="rsvgo rsvka'+(G.indexOf("am")>=0?' on':'')+'" data-k="am"><span class="rsve"></span><span>Amici</span></button><button type="button" class="rsvgo rsvkp'+(G.indexOf("pf")>=0?' on':'')+'" data-k="pf"><span class="rsvs"></span><span>Preferiti</span></button></div>'
-  +'<div class="rsdl">Giorni <small>'+(n?(n==1?"1 giorno scelto":n+" giorni scelti"):"tocca i giorni")+'</small></div><div class="rsdgr">'+grid()+'</div>'
+  +'<div class="rsdl">Giorni <small class="rsdcnt">'+(n?(n==1?"1 giorno scelto":n+" giorni scelti"):"tocca i giorni")+'</small></div><div class="rsdgr">'+grid()+'</div>'
   +'<div class="rsdl">Cosa riservare</div><div class="rsdc rsdwm"><button type="button" class="rsdbm'+(WM=="day"?' on':'')+'" data-w="day">Tutto il giorno</button><button type="button" class="rsdbm'+(WM=="time"?' on':'')+'" data-w="time">Solo alcuni orari</button></div>'
-  +(WM=="time"?times():'<p class="rsdh">Tutti gli orari liberi di quei giorni. Gli appuntamenti fissi e quelli già presi restano come sono.</p>')
+  +'<div class="rsdtimes">'+(WM=="time"?times():'<p class="rsdh">Tutti gli orari liberi di quei giorni. Gli appuntamenti fissi e quelli già presi restano come sono.</p>')+'</div>'
   +'<button type="button" class="rsqo'+(M?'':' on')+'" data-m="0"><i></i><span><b>Solo per loro</b><small>Restano riservati: se nessuno li prende restano vuoti</small></span></button>'
   +'<button type="button" class="rsqo'+(M?' on':'')+'" data-m="1"><i></i><span><b>Fino al giorno prima, poi liberi per tutti</b><small>Ogni giorno si sblocca il giorno prima all’ora che scegli</small></span></button>'
   +'<div class="rsqu" style="display:'+(M?'block':'none')+'"><label>Ora di sblocco (il giorno prima)</label><div class="rsqr"><input type="time" class="rsdt" value="'+E(w._t||"18:00")+'"></div></div>'
   +(!G.length?'':rc.length?'<label class="rsqc"><input type="checkbox" class="rsqn"'+(w._n===false?'':' checked')+'><span>Avvisa '+(one=="am"?"gli amici":"i clienti "+GN(g))+' con un messaggio <small>('+rc.length+')</small></span></label>':'<div class="rsqe0"><b>Nessuno da avvisare</b><span>Nessuno di questi clienti è nelle liste o ha l’app.</span><small>Puoi riservare i giorni lo stesso.</small></div>')
   +'<div class="rsqx"></div><button type="button" class="go rsqy"'+(rd?'':' disabled')+'>'+(rd?(WM=="time"?(nt==1?"Riserva 1 orario":"Riserva "+nt+" orari"):(n==1?"Riserva 1 giorno":"Riserva "+n+" giorni")):(!G.length?"Scegli a chi":!n?"Scegli i giorni":"Scegli gli orari"))+'</button><button type="button" class="sv rsqn2">Annulla</button>';
   bx.scrollTop=sy;var tm=bx.querySelector(".rsdt");if(tm)tm.oninput=function(){w._t=tm.value};var nc=bx.querySelector(".rsqn");if(nc)nc.onchange=function(){w._n=nc.checked}}
+ function upd(tm){var n=Object.keys(S).length,nt=nsel(),rd=G.length&&n&&(WM=="day"||nt),c=bx.querySelector(".rsdcnt"),y=bx.querySelector(".rsqy");if(c)c.textContent=n?(n==1?"1 giorno scelto":n+" giorni scelti"):"tocca i giorni";
+  if(tm&&WM=="time"){var tw=bx.querySelector(".rsdtimes");if(tw)tw.innerHTML=times()}
+  if(y){y.disabled=!rd;y.textContent=rd?(WM=="time"?(nt==1?"Riserva 1 orario":"Riserva "+nt+" orari"):(n==1?"Riserva 1 giorno":"Riserva "+n+" giorni")):(!G.length?"Scegli a chi":!n?"Scegli i giorni":"Scegli gli orari")}}
  bx.addEventListener("click",function(ev){var x=ev.target.closest&&ev.target.closest("button");if(!x||x.disabled)return;
-  if(x.classList.contains("rsdd")){var ds=x.getAttribute("data-d");if(S[ds])delete S[ds];else S[ds]=1;draw();return}
+  if(x.classList.contains("rsdd")){var ds=x.getAttribute("data-d");if(S[ds])delete S[ds];else S[ds]=1;x.classList.toggle("on",!!S[ds]);upd(1);return}
   if(x.classList.contains("rsdbm")){WM=x.getAttribute("data-w");draw();return}
-  if(x.classList.contains("rsdtt")){var d1=x.getAttribute("data-d"),t1=x.getAttribute("data-t");TS[d1]=TS[d1]||{};if(TS[d1][t1])delete TS[d1][t1];else TS[d1][t1]=1;draw();return}
-  if(x.classList.contains("rsdall")){var d2=x.getAttribute("data-d");TS[d2]={};frees(d2).forEach(function(t){TS[d2][t]=1});draw();return}
-  if(x.classList.contains("rsdnone")){TS[x.getAttribute("data-d")]={};draw();return}
+  if(x.classList.contains("rsdtt")){var d1=x.getAttribute("data-d"),t1=x.getAttribute("data-t");TS[d1]=TS[d1]||{};if(TS[d1][t1])delete TS[d1][t1];else TS[d1][t1]=1;x.classList.toggle("on",!!TS[d1][t1]);upd(0);return}
+  if(x.classList.contains("rsdall")){var d2=x.getAttribute("data-d");TS[d2]={};frees(d2).forEach(function(t){TS[d2][t]=1});upd(1);return}
+  if(x.classList.contains("rsdnone")){TS[x.getAttribute("data-d")]={};upd(1);return}
   if(x.classList.contains("rsdbb")){var bv0=x.getAttribute("data-b");if(String(bv0)!=String(B))TS={};B=isNaN(+bv0)?bv0:+bv0;draw();return}
   if(x.classList.contains("rsvgo")){var k=x.getAttribute("data-k"),i=G.indexOf(k);if(i>=0)G.splice(i,1);else G.push(k);draw();return}
   if(x.classList.contains("rsqo")){M=+x.getAttribute("data-m");draw();return}
-  if(x.classList.contains("rsqn2")){w.remove();return}
+  if(x.classList.contains("rsqn2")||x.classList.contains("rsdx")){w.remove();return}
   if(x.classList.contains("rsqy")){var D=Object.keys(S).sort(),g=GK(G),gt=GT(g),ut=M?(w._t||"18:00"):"",er=bx.querySelector(".rsqx");if(!D.length||!G.length)return;
    if(M){var bad=D.filter(function(ds){var p0=pd(ds),u=new Date(p0.getFullYear(),p0.getMonth(),p0.getDate()-1,+ut.slice(0,2),+ut.slice(3,5));return u.getTime()<=Date.now()});if(bad.length){er.textContent="Per "+bad.map(lab).join(", ")+" l’ora di sblocco è già passata: togli quel giorno o scegli “Solo per loro”.";return}}
    if(!Array.isArray(C.rsv))C.rsv=[];var id=Date.now(),k=0,PT=[];
@@ -7765,5 +7775,5 @@ if(typeof R=="function"){var _R=R;R=function(){var o=_R.apply(this,arguments);sc
 try{new MutationObserver(sch).observe(D0.getElementById("v")||D0.body,{childList:true,subtree:true})}catch(x){}
 })();
 </script>
-<!--var BUILD="b2751";-->
+<!--var BUILD="b2753";-->
 </body></html>
