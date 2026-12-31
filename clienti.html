@@ -2231,7 +2231,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2734";
+var BUILD="b2742";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -5666,6 +5666,69 @@ button.rsva .rsvl{color:#bfeaf7 !important}
 #rsq.rsqa .rsqy{background:#1f7f9e !important}
 #rsq.rsqa .rsqo.on{border-color:#7fd3ee}
 #rsq.rsqa .rsqo.on i{border-color:#7fd3ee;background:radial-gradient(circle,#7fd3ee 45%,transparent 50%)}
+#rsd{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;justify-content:center;padding:12px;overflow:auto}
+#rsd .rsdb{width:100%;max-width:520px;max-height:calc(100vh - 24px);overflow:auto;margin:auto}
+#rsd .rsdl{margin:14px 2px 6px;color:#fff;font:700 15px Quicksand,sans-serif}
+#rsd .rsdl small{font-weight:600;color:#8f98a8;font-size:12.5px;margin-left:4px}
+#rsd .rsdc{display:flex;flex-wrap:wrap;gap:8px}
+#rsd .rsdbb{padding:8px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#e8ebf1;font:700 14px Quicksand,sans-serif}
+#rsd .rsdbb.on{border-color:#fff;background:rgba(255,255,255,.14)}
+#rsd .rsdg{display:flex;gap:8px}
+#rsd .rsdg button.rsvgo{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:0 4px;border-radius:14px;background:rgba(255,255,255,.04);color:#e8ebf1;border:1.5px solid rgba(255,255,255,.22);font:700 14.5px Quicksand,sans-serif}
+#rsd .rsdg button.rsvkf.on{background:#5b3fa0;border-color:#c9a2ff;color:#fff}
+#rsd .rsdg button.rsvka.on{background:#1f7f9e;border-color:#7fd3ee;color:#fff}
+#rsd .rsdg button.rsvkp.on{background:#a8790f;border-color:#ffd24d;color:#fff}
+#rsd .rsdg button.rsvgo.on::after{content:"✓";font-weight:800}
+#rsd .rsdgr{padding:8px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1)}
+#rsd .rsdw,#rsd .rsdr{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#rsd .rsdw span{text-align:center;color:#8f98a8;font:700 12px Quicksand,sans-serif;padding-bottom:4px}
+#rsd .rsdm{margin:8px 2px 5px;color:#c9cfda;font:800 13px Quicksand,sans-serif}
+#rsd .rsdr{margin-bottom:5px}
+#rsd .rsdd{height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:700 15px Quicksand,sans-serif;padding:0}
+#rsd .rsdd:disabled{opacity:.25;background:transparent}
+#rsd .rsdd.td{border-color:#7aa7ff}
+#rsd .rsdd.on{background:linear-gradient(135deg,#5b3fa0,#a8790f);border-color:#fff}
+#rsd .rsqo{margin-top:10px}
+#rsd .rsqy:disabled{opacity:.45}
+#rsvb .rsvdays{display:block;width:100%;margin:8px 0 0;min-height:42px;font:700 14.5px Quicksand,sans-serif !important;text-transform:none !important;letter-spacing:0 !important}
+
+/* copie per #rsd */
+#rsd .rsqb{width:100%;max-width:440px;max-height:calc(100vh - 40px);overflow-y:auto;box-sizing:border-box;background:#141c2d;color:#f2efe8;border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:20px 18px 14px;font-family:-apple-system,sans-serif}
+#rsd .rsqt{display:block;font-size:19px;font-weight:800;text-align:center}
+#rsd .rsqd{margin:6px 0 2px;text-align:center;color:#e4d6ff;font-size:16px}
+#rsd .rsqd>span:first-child{display:inline-block}
+#rsd .rsqd>span:first-child::first-letter{text-transform:uppercase}
+#rsd .rsqs{margin:2px 0 12px;text-align:center;color:#a8b1c0;font-size:14px}
+#rsd .rsqo{display:flex;align-items:flex-start;gap:10px;width:100%;margin:0 0 8px;padding:12px;border-radius:14px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f2efe8;text-align:left;cursor:pointer}
+#rsd .rsqo i{flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;border:2px solid #8f99aa}
+#rsd .rsqo.on{border-color:#c9a2ff;background:rgba(150,100,230,.16)}
+#rsd .rsqo.on i{border-color:#c9a2ff;background:radial-gradient(circle,#c9a2ff 45%,transparent 50%)}
+#rsd .rsqo b{display:block;font-size:15px}
+#rsd .rsqo small{display:block;margin-top:2px;color:#a8b1c0;font-size:12.5px}
+#rsd .rsqu label{display:block;margin:4px 0 4px;color:#c9cfda;font-size:13px;font-weight:600}
+#rsd .rsqr{display:flex;gap:8px;margin-bottom:8px}
+#rsd .rsqr input{flex:1;min-width:0;box-sizing:border-box;background:#0b0f19;border:1px solid rgba(255,255,255,.15);border-radius:12px;color:#f2efe8;font-size:16px;padding:10px 12px}
+#rsd .rsqc{display:flex;gap:10px;align-items:flex-start;margin:10px 0 4px;font-size:14px;line-height:1.4}
+#rsd .rsqc input{width:20px;height:20px;flex:none;margin:0;accent-color:#c9a2ff}
+#rsd .rsqc small{color:#a8b1c0}
+#rsd .rsqx{min-height:18px;margin:6px 0 2px;color:#ff8a8e;font-size:13px;font-weight:600;text-align:center}
+#rsd .rsqy,#rsd .rsqn2{display:block;width:100%;margin-top:8px}
+#rsd .rsqy{background:#5b3fa0 !important;color:#fff !important}
+#rsd .rsqe0{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);font:600 14px/1.4 Quicksand,sans-serif;color:#d6dbe4}
+#rsd .rsqe0 b{display:block;color:#fff;font-size:15px;margin-bottom:2px}
+#rsd .rsqe0 span,#rsd .rsqe0 small{display:block}
+#rsd .rsqe0 small{color:#a8b1c0;margin-top:4px}
+#rsd .rsdb{max-width:520px}
+#rsd .rsdbm{flex:1;padding:10px 8px;border-radius:12px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#e8ebf1;font:700 14.5px Quicksand,sans-serif}
+#rsd .rsdbm.on{border-color:#fff;background:rgba(255,255,255,.14)}
+#rsd .rsdh{margin:8px 2px;color:#9aa3b2;font:600 13px/1.4 Quicksand,sans-serif}
+#rsd .rsdtd{margin:8px 0;padding:10px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1)}
+#rsd .rsdth{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#fff;font:700 14.5px Quicksand,sans-serif}
+#rsd .rsdth span{display:flex;gap:6px}
+#rsd .rsdall,#rsd .rsdnone{padding:5px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#c9cfda;font:700 12.5px Quicksand,sans-serif}
+#rsd .rsdts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#rsd .rsdtt{height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;font:700 14px Quicksand,sans-serif;padding:0}
+#rsd .rsdtt.on{background:linear-gradient(135deg,#5b3fa0,#a8790f);border-color:#fff}
 </style>
 <script id="rsv1j">
 (function(){
@@ -5675,7 +5738,7 @@ function E(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"
 function pms(s){var m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(s||"");return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]).getTime():0}
 function L(){return Array.isArray(C.rsv)?C.rsv:[]}
 function live(r){if(!r||!r.d||!r.t)return false;var t0=iso(new Date());if(r.d<t0)return false;if(r.ua&&Date.now()>=pms(r.ua))return false;return true}
-function find(d,b,t){return L().filter(function(r){return live(r)&&r.d==d&&r.t==t&&String(r.b)==String(b)})[0]||null}
+function find(d,b,t){var a=L().filter(function(r){return live(r)&&r.d==d&&String(r.b)==String(b)&&(r.t==t||r.t=="*")});return a.filter(function(r){return r.t==t})[0]||a[0]||null}
 function PF(){return Array.isArray(C.pref)?C.pref:[]}
 function pref(){try{if(isO())return true;var me=cl1();return!!me&&PF().some(function(i){return String(i)==String(me.id)})}catch(x){return false}}
 function fisso(){try{if(isO())return true;var me=cl1();return(C.fixed||[]).some(function(x){return x&&!x.anon&&(!x.cid||!me||String(x.cid)==String(me.id))})}catch(x){return false}}
@@ -5696,9 +5759,9 @@ if(typeof cfgObj=="function"){var _co=cfgObj;cfgObj=function(){var o=_co.apply(t
 /* ---------- clienti ---------- */
 if(typeof gr=="function"){var _gr=gr;gr=function(ds,b,al){var o=_gr.apply(this,arguments);try{if(!isO()&&L().length)o=o.filter(function(t){var r=find(ds,b,t);return!r||can(r)})}catch(x){}return o}}
 if(typeof frd=="function"){var _fr=frd;frd=function(ds,b,dm){var o=_fr.apply(this,arguments);try{if(!isO()&&L().length){var st=+C.step||20,rr=L().filter(function(r){return live(r)&&r.d==ds&&String(r.b)==String(b)&&!can(r)});
- if(rr.length)o=o.filter(function(t){var m=mn(t),en=m+(+dm||st);return!rr.some(function(r){var a=mn(r.t);return m<a+st&&en>a})})}}catch(x){}return o}}
+ if(rr.some(function(r){return r.t=="*"}))o=[];else if(rr.length)o=o.filter(function(t){var m=mn(t),en=m+(+dm||st);return!rr.some(function(r){var a=mn(r.t);return m<a+st&&en>a})})}}catch(x){}return o}}
 var MSG="Questo orario è riservato";
-function blockedPick(d,b,t,dm){try{if(isO())return false;var r0=find(d,b,t);if(r0&&!can(r0))return true;var st=+C.step||20,m=mn(t),en=m+(+dm||st);return L().some(function(r){if(!live(r)||r.d!=d||String(r.b)!=String(b)||can(r))return false;var a=mn(r.t);return m<a+st&&en>a})}catch(x){return false}}
+function blockedPick(d,b,t,dm){try{if(isO())return false;var r0=find(d,b,t);if(r0&&!can(r0))return true;var st=+C.step||20,m=mn(t),en=m+(+dm||st);return L().some(function(r){if(!live(r)||r.d!=d||String(r.b)!=String(b)||can(r))return false;if(r.t=="*")return true;var a=mn(r.t);return m<a+st&&en>a})}catch(x){return false}}
 if(typeof conf=="function"){var _c=conf;conf=function(){try{if(!isO()&&pick&&blockedPick(pick.d,pick.b,pick.t,(typeof sd=="function"&&pick.s)?sd(pick.s,pick.b):0)){pick=null;T(MSG);R();return}}catch(x){}return _c.apply(this,arguments)}}
 if(typeof window.wzConf=="function"){var _w=window.wzConf;window.wzConf=function(){try{var W=window.WZ;if(!isO()&&W&&W.d&&W.t&&blockedPick(W.d,W.b,W.t,0)){W.t=null;T(MSG);R();return}}catch(x){}return _w.apply(this,arguments)}}
 /* il cliente fisso vede quali orari sono tenuti per lui */
@@ -5706,12 +5769,12 @@ function markC(){try{if(isO()||!L().length)return;[].forEach.call(D0.querySelect
 /* ---------- titolare ---------- */
 function bOf(el){var m=/b:(\d+)/.exec(el.getAttribute("onclick")||"");return m?+m[1]:((C.barbers&&C.barbers[0])?C.barbers[0].id:null)}
 function hm(s){var t=pms(s),d=new Date(t);return lab(iso(d))+" alle "+fm(d.getHours()*60+d.getMinutes())}
-function clean(){if(!isO()||!Array.isArray(C.rsv)||!C.rsv.length)return;var n=C.rsv.length;C.rsv=C.rsv.filter(function(r){return live(r)&&!taken(r.d,r.b,r.t)});if(C.rsv.length!=n)sv2()}
-function markO(){try{if(!isO()||typeof tab=="undefined"||tab!="home")return;[].forEach.call(D0.querySelectorAll("#v .cols button.sl[data-d][data-t]"),function(b){var r=find(b.getAttribute("data-d"),bOf(b),b.getAttribute("data-t"));if(!r||b.querySelector(".rsvl"))return;b.className+=" rsvo"+GC(r.g);var s=D0.createElement("small");s.className="rsvl";s.innerHTML='<span class="'+GI(r.g)+'"></span><span>'+GL(r.g)+'</span>'+(r.ua?' <span>fino '+E(fm(new Date(pms(r.ua)).getHours()*60+new Date(pms(r.ua)).getMinutes()))+'</span>':'');b.appendChild(s)})}catch(x){}}
+function clean(){if(!isO()||!Array.isArray(C.rsv)||!C.rsv.length)return;var n=C.rsv.length;C.rsv=C.rsv.filter(function(r){return live(r)&&(r.t=="*"||!taken(r.d,r.b,r.t))});if(C.rsv.length!=n)sv2()}
+function markO(){try{if(!isO()||typeof tab=="undefined"||tab!="home")return;[].forEach.call(D0.querySelectorAll("#v .cols button.sl"),function(b){var d=b.getAttribute("data-d"),t=b.getAttribute("data-t"),bb=null;if(!d||!t){var m=/pickFit\((\d+),'([\d-]+)','([\d:]+)'\)/.exec(b.getAttribute("onclick")||"");if(!m)return;bb=+m[1];d=m[2];t=m[3]}var r=find(d,bb!=null?bb:bOf(b),t);if(!r||b.querySelector(".rsvl"))return;b.className+=" rsvo"+GC(r.g);var s=D0.createElement("small");s.className="rsvl";s.innerHTML='<span class="'+GI(r.g)+'"></span><span>'+GL(r.g)+'</span>'+(r.ua?' <span>fino '+E(fm(new Date(pms(r.ua)).getHours()*60+new Date(pms(r.ua)).getMinutes()))+'</span>':'');b.appendChild(s)})}catch(x){}}
 function sheet(){try{var sh=D0.getElementById("sh"),pf=sh&&sh.querySelector('button[onclick="pfix()"]'),o0=D0.getElementById("rsvb");if(!isO()||typeof pick=="undefined"||!pick||!pick.d||!pick.t||(typeof tab!="undefined"&&tab!="home")||!pf){if(o0)o0.remove();return}if(o0&&o0.previousElementSibling===pf)return;if(o0)o0.remove();var r=find(pick.d,pick.b,pick.t),b=D0.createElement("div");b.id="rsvb";
- if(r){b.innerHTML='<div class="rsvinfo'+GC(r.g)+'"><span class="'+GI(r.g)+'"></span><span>Riservato '+GT(r.g)+'</span>'+(r.ua?' <small><span>fino a</span> '+E(hm(r.ua))+'</small>':' <small>Finché non lo prende uno di loro</small>')+'</div><button type="button" class="sv rsvx">Togli la riserva</button>';b.querySelector(".rsvx").onclick=function(){C.rsv=L().filter(function(z){return z!==r});sv2();try{T("Orario di nuovo libero per tutti")}catch(e1){}R()}}
+ if(r){b.innerHTML='<div class="rsvinfo'+GC(r.g)+'"><span class="'+GI(r.g)+'"></span><span>'+(r.t=="*"?"Giorno intero riservato ":"Riservato ")+GT(r.g)+'</span>'+(r.ua?' <small><span>fino a</span> '+E(hm(r.ua))+'</small>':' <small>'+(r.t=="*"?"Solo per loro":"Finché non lo prende uno di loro")+'</small>')+'</div><button type="button" class="sv rsvx">'+(r.t=="*"?"Togli la riserva da tutto il giorno":"Togli la riserva")+'</button>';b.querySelector(".rsvx").onclick=function(){C.rsv=L().filter(function(z){return z!==r});sv2();try{T("Orario di nuovo libero per tutti")}catch(e1){}R()}}
  else{var pk=pick.d+"|"+pick.b+"|"+pick.t;if(SELK!==pk){SELK=pk;SEL=[]}
-  b.innerHTML='<div class="rsvlab">Riserva a: <small>scegli uno, due o tutti e tre</small></div><div class="rsvrow"><button type="button" class="rsvgo rsvkf" data-k="fx" aria-pressed="false"><span class="rsvi"></span><span>Fissi</span></button><button type="button" class="rsvgo rsvka" data-k="am" aria-pressed="false"><span class="rsve"></span><span>Amici</span></button><button type="button" class="rsvgo rsvkp" data-k="pf" aria-pressed="false"><span class="rsvs"></span><span>Preferiti</span></button></div><button type="button" class="go rsvok"></button>';
+  b.innerHTML='<div class="rsvlab">Riserva a: <small>scegli uno, due o tutti e tre</small></div><div class="rsvrow"><button type="button" class="rsvgo rsvkf" data-k="fx" aria-pressed="false"><span class="rsvi"></span><span>Fissi</span></button><button type="button" class="rsvgo rsvka" data-k="am" aria-pressed="false"><span class="rsve"></span><span>Amici</span></button><button type="button" class="rsvgo rsvkp" data-k="pf" aria-pressed="false"><span class="rsvs"></span><span>Preferiti</span></button></div><button type="button" class="go rsvok"></button><button type="button" class="sv rsvdays">Riserva più giorni…</button>';b.querySelector(".rsvdays").onclick=function(){days(pick.b,pick.d,SEL.slice())};
   var ok=b.querySelector(".rsvok");function paint(){[].forEach.call(b.querySelectorAll(".rsvgo"),function(x){var on=SEL.indexOf(x.getAttribute("data-k"))>=0;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")});ok.disabled=!SEL.length;ok.textContent=SEL.length?"Riserva l’orario "+GT(GK(SEL)):"Scegli a chi riservarlo"}
   [].forEach.call(b.querySelectorAll(".rsvgo"),function(x){x.onclick=function(){var k=x.getAttribute("data-k"),i=SEL.indexOf(k);if(i>=0)SEL.splice(i,1);else SEL.push(k);paint()}});ok.onclick=function(){if(SEL.length)ask(pick.d,pick.b,pick.t,GK(SEL))};paint()}
  sh.insertBefore(b,pf.nextSibling)}catch(x){}}
@@ -5739,6 +5802,52 @@ function ask(d,b,t,g){g=GK(GS(g));var A=GS(g),one=A.length==1?A[0]:"";var w=D0.g
   var nn=0;if(w.querySelector(".rsqn").checked){var txt="Si è liberato un posto riservato "+gt+": "+lab(d)+" alle "+t+((C.barbers||[]).length>1?" con "+bn(b):"")+". Prenotalo dall’app"+(ua?" entro "+hm(ua):"")+".";fx.forEach(function(c){cliNote(c.id,txt);nn++})}
   try{addO("Orario "+lab(d)+" "+t+" riservato "+gt+(ua?" fino a "+hm(ua):""))}catch(e1){}
   w.remove();pick=null;sv2();try{T("Riservato "+gt+(nn?" · avvisati "+nn:""))}catch(e2){}R()}}
+function days(b0,d0,s0){var w=D0.getElementById("rsd");if(w)w.remove();var B=b0,S={},G=(s0&&s0.length)?s0:[],M=0,WM="day",TS={},t0=iso(new Date());S[d0]=1;
+ w=D0.createElement("div");w.id="rsd";w.innerHTML='<div class="rsqb rsdb" role="dialog" aria-modal="true"></div>';D0.body.appendChild(w);var bx=w.firstChild;
+ function frees(ds){if(typeof gr!="function")return[];var n=new Date(),nm=n.getHours()*60+n.getMinutes();return gr(ds,B).filter(function(t){return!taken(ds,B,t)&&!(ds==t0&&mn(t)<=nm)})}
+ function nsel(){var k=0;Object.keys(S).forEach(function(ds){var f=frees(ds),m=TS[ds]||{};f.forEach(function(t){if(m[t])k++})});return k}
+ function times(){var D=Object.keys(S).sort();if(!D.length)return'<p class="rsdh">Scegli prima i giorni.</p>';return'<p class="rsdh">Gli appuntamenti fissi e quelli già presi restano come sono: puoi scegliere solo gli orari liberi.</p>'+D.map(function(ds){var f=frees(ds),m=TS[ds]||{};return'<div class="rsdtd"><div class="rsdth"><b>'+E(lab(ds))+'</b><span><button type="button" class="rsdall" data-d="'+ds+'">Tutti</button><button type="button" class="rsdnone" data-d="'+ds+'">Nessuno</button></span></div>'+(f.length?'<div class="rsdts">'+f.map(function(t){return'<button type="button" class="rsdtt'+(m[t]?' on':'')+'" data-d="'+ds+'" data-t="'+t+'">'+t+'</button>'}).join("")+'</div>':'<small class="rsdh">Nessun orario libero</small>')+'</div>'}).join("")}
+ function ok(ds){return ds>=t0&&typeof gr=="function"&&gr(ds,B).length>0}
+ function grid(){var n=new Date(),st=new Date(n.getFullYear(),n.getMonth(),n.getDate()-((n.getDay()+6)%7)),h='<div class="rsdw"><span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span></div>',lm=-1;
+  for(var k=0;k<63;k++){var dt=new Date(st.getFullYear(),st.getMonth(),st.getDate()+k),ds=iso(dt);if(k%7==0){var mm=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+6).getMonth();if(mm!=lm){lm=mm;h+='<div class="rsdm">'+E(["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"][mm])+'</div>'}h+='<div class="rsdr">'}
+   var en=ok(ds);h+='<button type="button" class="rsdd'+(S[ds]&&en?' on':'')+(ds==t0?' td':'')+'" data-d="'+ds+'"'+(en?'':' disabled')+'>'+dt.getDate()+'</button>';if(k%7==6)h+='</div>'}
+  return h}
+ function draw(){var sy=bx.scrollTop;Object.keys(S).forEach(function(k){if(!ok(k))delete S[k]});var g=GK(G),A=G.length?GS(g):[],one=A.length==1?A[0]:"",rc=G.length?nrec(g):[],n=Object.keys(S).length,nt=nsel(),nb=(C.barbers||[]).length>1,rd=G.length&&n&&(WM=="day"||nt);
+  bx.innerHTML='<b class="rsqt">Riserva più giorni</b><p class="rsqs">Gli orari che riservi li vedono solo loro.</p>'
+  +(nb?'<div class="rsdl">Barbiere</div><div class="rsdc">'+(C.barbers||[]).map(function(x){return'<button type="button" class="rsdbb'+(String(x.id)==String(B)?' on':'')+'" data-b="'+E(x.id)+'">'+E(x.name||"")+'</button>'}).join("")+'</div>':'')
+  +'<div class="rsdl">A chi <small>uno, due o tutti e tre</small></div><div class="rsdg"><button type="button" class="rsvgo rsvkf'+(G.indexOf("fx")>=0?' on':'')+'" data-k="fx"><span class="rsvi"></span><span>Fissi</span></button><button type="button" class="rsvgo rsvka'+(G.indexOf("am")>=0?' on':'')+'" data-k="am"><span class="rsve"></span><span>Amici</span></button><button type="button" class="rsvgo rsvkp'+(G.indexOf("pf")>=0?' on':'')+'" data-k="pf"><span class="rsvs"></span><span>Preferiti</span></button></div>'
+  +'<div class="rsdl">Giorni <small>'+(n?(n==1?"1 giorno scelto":n+" giorni scelti"):"tocca i giorni")+'</small></div><div class="rsdgr">'+grid()+'</div>'
+  +'<div class="rsdl">Cosa riservare</div><div class="rsdc rsdwm"><button type="button" class="rsdbm'+(WM=="day"?' on':'')+'" data-w="day">Tutto il giorno</button><button type="button" class="rsdbm'+(WM=="time"?' on':'')+'" data-w="time">Solo alcuni orari</button></div>'
+  +(WM=="time"?times():'<p class="rsdh">Tutti gli orari liberi di quei giorni. Gli appuntamenti fissi e quelli già presi restano come sono.</p>')
+  +'<button type="button" class="rsqo'+(M?'':' on')+'" data-m="0"><i></i><span><b>Solo per loro</b><small>Restano riservati: se nessuno li prende restano vuoti</small></span></button>'
+  +'<button type="button" class="rsqo'+(M?' on':'')+'" data-m="1"><i></i><span><b>Fino al giorno prima, poi liberi per tutti</b><small>Ogni giorno si sblocca il giorno prima all’ora che scegli</small></span></button>'
+  +'<div class="rsqu" style="display:'+(M?'block':'none')+'"><label>Ora di sblocco (il giorno prima)</label><div class="rsqr"><input type="time" class="rsdt" value="'+E(w._t||"18:00")+'"></div></div>'
+  +(!G.length?'':rc.length?'<label class="rsqc"><input type="checkbox" class="rsqn"'+(w._n===false?'':' checked')+'><span>Avvisa '+(one=="am"?"gli amici":"i clienti "+GN(g))+' con un messaggio <small>('+rc.length+')</small></span></label>':'<div class="rsqe0"><b>Nessuno da avvisare</b><span>Nessuno di questi clienti è nelle liste o ha l’app.</span><small>Puoi riservare i giorni lo stesso.</small></div>')
+  +'<div class="rsqx"></div><button type="button" class="go rsqy"'+(rd?'':' disabled')+'>'+(rd?(WM=="time"?(nt==1?"Riserva 1 orario":"Riserva "+nt+" orari"):(n==1?"Riserva 1 giorno":"Riserva "+n+" giorni")):(!G.length?"Scegli a chi":!n?"Scegli i giorni":"Scegli gli orari"))+'</button><button type="button" class="sv rsqn2">Annulla</button>';
+  bx.scrollTop=sy;var tm=bx.querySelector(".rsdt");if(tm)tm.oninput=function(){w._t=tm.value};var nc=bx.querySelector(".rsqn");if(nc)nc.onchange=function(){w._n=nc.checked}}
+ bx.addEventListener("click",function(ev){var x=ev.target.closest&&ev.target.closest("button");if(!x||x.disabled)return;
+  if(x.classList.contains("rsdd")){var ds=x.getAttribute("data-d");if(S[ds])delete S[ds];else S[ds]=1;draw();return}
+  if(x.classList.contains("rsdbm")){WM=x.getAttribute("data-w");draw();return}
+  if(x.classList.contains("rsdtt")){var d1=x.getAttribute("data-d"),t1=x.getAttribute("data-t");TS[d1]=TS[d1]||{};if(TS[d1][t1])delete TS[d1][t1];else TS[d1][t1]=1;draw();return}
+  if(x.classList.contains("rsdall")){var d2=x.getAttribute("data-d");TS[d2]={};frees(d2).forEach(function(t){TS[d2][t]=1});draw();return}
+  if(x.classList.contains("rsdnone")){TS[x.getAttribute("data-d")]={};draw();return}
+  if(x.classList.contains("rsdbb")){var bv0=x.getAttribute("data-b");if(String(bv0)!=String(B))TS={};B=isNaN(+bv0)?bv0:+bv0;draw();return}
+  if(x.classList.contains("rsvgo")){var k=x.getAttribute("data-k"),i=G.indexOf(k);if(i>=0)G.splice(i,1);else G.push(k);draw();return}
+  if(x.classList.contains("rsqo")){M=+x.getAttribute("data-m");draw();return}
+  if(x.classList.contains("rsqn2")){w.remove();return}
+  if(x.classList.contains("rsqy")){var D=Object.keys(S).sort(),g=GK(G),gt=GT(g),ut=M?(w._t||"18:00"):"",er=bx.querySelector(".rsqx");if(!D.length||!G.length)return;
+   if(M){var bad=D.filter(function(ds){var p0=pd(ds),u=new Date(p0.getFullYear(),p0.getMonth(),p0.getDate()-1,+ut.slice(0,2),+ut.slice(3,5));return u.getTime()<=Date.now()});if(bad.length){er.textContent="Per "+bad.map(lab).join(", ")+" l’ora di sblocco è già passata: togli quel giorno o scegli “Solo per loro”.";return}}
+   if(!Array.isArray(C.rsv))C.rsv=[];var id=Date.now(),k=0,PT=[];
+   function uaOf(ds){if(!M)return"";var p0=pd(ds);return iso(new Date(p0.getFullYear(),p0.getMonth(),p0.getDate()-1))+"T"+ut}
+   if(WM=="time"){D.forEach(function(ds){var f=frees(ds),m=TS[ds]||{},tt=f.filter(function(t){return m[t]});if(!tt.length)return;PT.push(lab(ds)+" "+tt.join(", "));tt.forEach(function(t){C.rsv=C.rsv.filter(function(z){return!(z.d==ds&&z.t==t&&String(z.b)==String(B))});C.rsv.push({id:id+(k++),d:ds,t:t,b:B,ua:uaOf(ds),g:g})})})}
+   else D.forEach(function(ds){C.rsv=C.rsv.filter(function(z){return!(z.d==ds&&String(z.b)==String(B))});C.rsv.push({id:id+(k++),d:ds,t:"*",b:B,ua:uaOf(ds),g:g})});
+   var what=WM=="time"?PT.join("; "):D.map(lab).join(", ");
+   var nn=0,nc=bx.querySelector(".rsqn");if(nc&&nc.checked){var txt="Ho tenuto "+(WM=="time"?"degli orari ":"dei giorni ")+gt+": "+what+((C.barbers||[]).length>1?" con "+bn(B):"")+". Prenota dall’app"+(M?" entro il giorno prima alle "+ut:"")+".";nrec(g).forEach(function(c){cliNote(c.id,txt);nn++})}
+   try{addO((WM=="time"?"Orari riservati ":"Giorni riservati ")+gt+": "+what+(M?" · fino al giorno prima alle "+ut:""))}catch(e1){}
+   w.remove();pick=null;sv2();try{T((WM=="time"?(k==1?"1 orario riservato ":k+" orari riservati "):(k==1?"1 giorno riservato ":k+" giorni riservati "))+gt+(nn?" · avvisati "+nn:""))}catch(e2){}R()}});
+ w.onclick=function(ev){if(ev.target===w)w.remove()};draw()}
+
+window.rsvDays=days;
 var PQ="";
 function pfPage(){var w=D0.getElementById("pfq");if(!w){w=D0.createElement("div");w.id="pfq";D0.body.appendChild(w);D0.documentElement.classList.add("pfon")}
  var on={};PF().forEach(function(i){on[String(i)]=1});var q=PQ.trim().toLowerCase();
@@ -5761,5 +5870,5 @@ setInterval(function(){try{if(L().some(function(r){return r.ua&&Date.now()>=pms(
 window.RSV={ask:ask,find:find,live:live,list:L,pref:PF,isPref:pref,can:can};
 })();
 </script>
-<!--var BUILD="b2734";-->
+<!--var BUILD="b2742";-->
 </body></html>
