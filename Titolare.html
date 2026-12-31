@@ -2419,7 +2419,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2727";
+var BUILD="b2731";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -7423,6 +7423,17 @@ button.rsvc.rsvn{border-color:#e6a8c8 !important}
 #rsq.rsqe .rsqo.on i{border-color:#e6a8c8;background:radial-gradient(circle,#e6a8c8 45%,transparent 50%)}
 .sc.tp#pfrow::before{display:block;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dedede' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z'/%3E%3C/svg%3E")}
 body .sc.tp#pfrow::before{background-color:#d9607f!important}
+#v button.rsvc,button.rsvc{background:linear-gradient(135deg,rgba(150,100,230,.34),rgba(150,100,230,.12)) !important;box-shadow:inset 0 0 0 2px #b98cff,0 0 16px rgba(150,100,230,.5) !important}
+#v button.rsvc.rsvp,button.rsvc.rsvp{background:linear-gradient(135deg,rgba(255,190,40,.30),rgba(255,190,40,.10)) !important;box-shadow:inset 0 0 0 2px #ffd24d,0 0 16px rgba(255,190,40,.45) !important}
+#v button.rsvc.rsvn,button.rsvc.rsvn{background:linear-gradient(135deg,rgba(150,100,230,.30),rgba(255,190,40,.24)) !important;box-shadow:inset 0 0 0 2px #e6a8c8,0 0 16px rgba(230,150,200,.45) !important}
+button.rsvc .rsvl{font-size:11.5px}
+#v .col.vipd>.card{background:linear-gradient(180deg,rgba(217,160,48,.30),rgba(217,160,48,.08)),#16130d !important;box-shadow:inset 0 0 0 2px #d9a030 !important}
+#v .col.vipd button[data-t]:not(.rsvc){box-shadow:inset 0 0 0 1.5px rgba(217,160,48,.75),0 0 10px rgba(217,160,48,.25) !important}
+#rsq .rsqe0{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);font:600 14px/1.4 Quicksand,sans-serif;color:#d6dbe4}
+#rsq .rsqe0 b{display:block;color:#fff;font-size:15px;margin-bottom:2px}#rsq .rsqe0 span,#rsq .rsqe0 small{display:block}#rsq .rsqe0 small{color:#a8b1c0;margin-top:4px}
+#rsvb{margin:10px 0 12px !important}
+#rsvb .rsvlab{font:700 14px Quicksand,sans-serif !important;margin:0 2px 6px !important}
+#rsvb .rsvrow .rsvgo{text-transform:none !important;letter-spacing:0 !important;font:700 15px/1.1 Quicksand,sans-serif !important;min-height:44px;border-radius:14px}
 </style>
 <script id="rsv1j">
 (function(){
@@ -7451,7 +7462,7 @@ function blockedPick(d,b,t,dm){try{if(isO())return false;var r0=find(d,b,t);if(r
 if(typeof conf=="function"){var _c=conf;conf=function(){try{if(!isO()&&pick&&blockedPick(pick.d,pick.b,pick.t,(typeof sd=="function"&&pick.s)?sd(pick.s,pick.b):0)){pick=null;T(MSG);R();return}}catch(x){}return _c.apply(this,arguments)}}
 if(typeof window.wzConf=="function"){var _w=window.wzConf;window.wzConf=function(){try{var W=window.WZ;if(!isO()&&W&&W.d&&W.t&&blockedPick(W.d,W.b,W.t,0)){W.t=null;T(MSG);R();return}}catch(x){}return _w.apply(this,arguments)}}
 /* il cliente fisso vede quali orari sono tenuti per lui */
-function markC(){try{if(isO()||!L().length)return;[].forEach.call(D0.querySelectorAll("button[data-d][data-t]"),function(b){if(b.querySelector(".rsvl"))return;var bb=b.getAttribute("data-b")||bOf(b);var r=find(b.getAttribute("data-d"),bb,b.getAttribute("data-t"));if(r&&can(r)){b.className+=" rsvc"+GC(r.g);var s=D0.createElement("small");s.className="rsvl";s.textContent=r.g=="pf"?"Per i clienti preferiti":r.g=="en"?"Per i clienti fissi e preferiti":"Per i clienti fissi";b.appendChild(s)}})}catch(x){}}
+function markC(){try{if(isO()||!L().length)return;[].forEach.call(D0.querySelectorAll("button[data-d][data-t]"),function(b){if(b.querySelector(".rsvl"))return;var bb=b.getAttribute("data-b")||bOf(b);var r=find(b.getAttribute("data-d"),bb,b.getAttribute("data-t"));if(r&&can(r)){b.className+=" rsvc"+GC(r.g);var s=D0.createElement("small");s.className="rsvl";s.innerHTML='<span class="'+GI(r.g)+'"></span><span>'+(r.g=="pf"?"Per i clienti preferiti":r.g=="en"?"Per i clienti fissi e preferiti":"Per i clienti fissi")+'</span>';b.appendChild(s)}})}catch(x){}}
 /* ---------- titolare ---------- */
 function bOf(el){var m=/b:(\d+)/.exec(el.getAttribute("onclick")||"");return m?+m[1]:((C.barbers&&C.barbers[0])?C.barbers[0].id:null)}
 function hm(s){var t=pms(s),d=new Date(t);return lab(iso(d))+" alle "+fm(d.getHours()*60+d.getMinutes())}
@@ -7470,7 +7481,7 @@ function ask(d,b,t,g){g=(g=="pf"||g=="en")?g:"fx";var w=D0.getElementById("rsq")
  '<button type="button" class="rsqo on" data-m="0"><i></i><span><b>Finché non lo prende uno di loro</b><small>Se nessuno lo prende resta vuoto</small></span></button>'+
  '<button type="button" class="rsqo" data-m="1"><i></i><span><b>Fino a un orario, poi libero per tutti</b><small>'+(g=="pf"?"Se nessun cliente preferito lo prende entro quell’ora, lo vedono tutti":g=="en"?"Se nessuno di loro lo prende entro quell’ora, lo vedono tutti":"Se nessun cliente fisso lo prende entro quell’ora, lo vedono tutti")+'</small></span></button>'+
  '<div class="rsqu" style="display:none"><label>Sbloccalo il</label><div class="rsqr"><input type="date" class="rsqud" value="'+u.d+'" max="'+d+'"><input type="time" class="rsqut" value="'+u.t+'"></div></div>'+
- '<label class="rsqc"><input type="checkbox" class="rsqn"'+(fx.length?' checked':' disabled')+'><span>'+(g=="pf"?"Avvisa i clienti preferiti con un messaggio":g=="en"?"Avvisa i clienti fissi e preferiti con un messaggio":"Avvisa i clienti fissi con un messaggio")+(fx.length?' <small>('+fx.length+')</small>':' <small>'+(g=="pf"?"(nessun cliente preferito: scegli chi in Impostazioni)":g=="en"?"(nessun cliente fisso o preferito)":"(nessun cliente fisso con l’app)")+'</small>')+'</span></label>'+
+ (fx.length?'<label class="rsqc"><input type="checkbox" class="rsqn" checked><span>'+(g=="pf"?"Avvisa i clienti preferiti con un messaggio":g=="en"?"Avvisa i clienti fissi e preferiti con un messaggio":"Avvisa i clienti fissi con un messaggio")+' <small>('+fx.length+')</small></span></label>':'<input type="checkbox" class="rsqn" hidden><div class="rsqe0"><b>Nessuno da avvisare</b><span>'+(g=="pf"?"Non hai ancora clienti preferiti: sceglili in Impostazioni › Clienti preferiti.":g=="en"?"Nessun cliente fisso ha l’app e non hai ancora clienti preferiti (Impostazioni › Clienti preferiti).":"Nessun tuo cliente fisso ha l’app: il messaggio arriva solo a chi ha l’app.")+'</span><small>Puoi riservare l’orario lo stesso.</small></div>')+
  '<div class="rsqx"></div><button type="button" class="go rsqy">Riserva</button><button type="button" class="sv rsqn2">Annulla</button></div>';
  D0.body.appendChild(w);var ub=w.querySelector(".rsqu");
  [].forEach.call(w.querySelectorAll(".rsqo"),function(o){o.onclick=function(){M=+o.getAttribute("data-m");[].forEach.call(w.querySelectorAll(".rsqo"),function(z){z.classList.toggle("on",z===o)});ub.style.display=M?"block":"none"}});
@@ -7505,5 +7516,5 @@ setInterval(function(){try{if(L().some(function(r){return r.ua&&Date.now()>=pms(
 window.RSV={ask:ask,find:find,live:live,list:L,pref:PF,isPref:pref,can:can};
 })();
 </script>
-<!--var BUILD="b2727";-->
+<!--var BUILD="b2731";-->
 </body></html>
