@@ -2425,7 +2425,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2765";
+var BUILD="b2767";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -6582,6 +6582,8 @@ var G=[
 {t:"Eliminare un barbiere",p:[S,N,"Barbieri","cestino accanto al nome"],d:"Ti chiede di scrivere CANCELLA e la tua password: si cancellano anche i suoi appuntamenti.",k:"eliminare cancellare togliere rimuovere barbiere dipendente licenziare non lavora piu",a:[["go","set"],["open",N],["txt","Barbieri"]]},
 {t:"Scambiare due appuntamenti (anche con un fisso)",p:["Home","tieni premuto un appuntamento","trascinalo sopra un altro","Sì, inverti"],d:"Puoi trascinare un appuntamento normale sopra un fisso: il fisso cambia solo per quel giorno, le altre settimane resta uguale.",k:"scambiare scambio invertire inverti spostare trascinare scambiare posto due appuntamenti fisso con normale cambiare di posto",a:[["go","home"],["sel",".bkd[data-id],#v .cols .card"]]},
 {t:"Avvisare o no il cliente",p:["Prima di salvare","casella «Avvisa il cliente con un messaggio»"],d:"Quando prenoti, sposti, annulli, scambi, crei un fisso o un buono per un cliente, sopra il tasto trovi la casella. È già spuntata: se la togli il cliente non riceve nessun messaggio. Se il cliente non ha l’app, la casella non c’è perché non può ricevere avvisi.",k:"avvisare avviso avvisi messaggio messaggi notifica notifiche non avvisare senza avvisare silenzioso zitto di nascosto casella spunta spuntare togliere avviso mandare messaggio cliente informare dire al cliente non avvisare il cliente non arrivi non arriva arrivi arrivare notifica al cliente notifica cliente non mandare evitare avviso spegnere avviso avvisa cliente avvisare cliente",a:[["go","home"],["sel",".bkd[data-id],#v .cols .sl"]]},
+{t:"Giorno dopo e conto alla rovescia (app clienti)",p:["App clienti","Prenota","ultimo giorno"],d:"Dopo l’ultimo giorno che i clienti possono prenotare si vede il giorno dopo chiuso, con scritto quando si apre (a mezzanotte) e quanto manca. Quando il tempo finisce si apre da solo.",k:"giorno dopo giorno successivo prossimo giorno si apre apertura nuovi giorni timer conto alla rovescia countdown mancano quanto manca quando si apre mezzanotte giorni visibili clienti",a:[["go","home"]]},
+{t:"Quando si sbloccano gli orari riservati",p:["Home","orari riservati"],d:"Se hai scelto un’ora di sblocco, sul riquadro vedi «fino domani 18:00». I clienti che possono prenotarlo vedono «Per te fino a domani 18:00». Gli altri clienti non vedono che è riservato: nel giorno vedono «Si apre per tutti domani alle 18:00» con il conto alla rovescia.",k:"sblocco sbloccare sblocca si sblocca si libera liberano quando si libera ora di sblocco fino a orario riservato giorno riservato riserva riservati vedono clienti scritta quando aprono per tutti",a:[["go","home"],["sel",".rsub,#v .cols .sl"]]},
 {t:"Prenotare dalla scheda del cliente",p:["Clienti","tasto Prenota accanto al nome"],k:"prenotare cliente prenota scheda",a:[["go","clients"],["txt","Prenota"]]},
 {t:"Cambiare barbiere nel calendario",p:["Home","in alto tocca il nome del barbiere"],k:"barbiere calendario cambiare vedere agenda altro barbiere nome",a:[["go","home"],["sel",".bc"]]},
 {t:"Chiudere oggi prima",p:[S,"Oggi","Chiudi oggi in anticipo"],k:"chiudere chiudo chiusura oggi anticipo prima presto stop fermare prenotazioni oggi uscire prima",a:[["go","set"],["txt","Chiudi oggi in anticipo"]]},
@@ -7916,5 +7918,77 @@ if(window.vipOpen){var _vo=window.vipOpen;window.vipOpen=function(){delete NQS.v
 if(window.pfOpen){var _po=window.pfOpen;window.pfOpen=function(){delete NQS.ps;return _po.apply(this,arguments)}}
 })();
 </script>
-<!--var BUILD="b2765";-->
+<style id="rsu1css">
+button.rsub{padding-top:2px !important;padding-bottom:2px !important;line-height:1.05 !important}
+button.rsub .rsvl.rsu{display:flex !important;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:4px;row-gap:1px;margin-top:1px;font-size:10.5px !important;line-height:1.15 !important;max-width:100%}
+button.rsub .rsvl.rsu>span:first-child{width:12px;height:12px}
+button.rsub .rsvl.rsu .rsug{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+button.rsub .rsvl.rsu .rsuw{flex-basis:100%;text-align:center;white-space:nowrap;font-weight:700;font-size:11px}
+.rsunx{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin:6px 0;padding:14px 8px 16px;border-radius:16px;border:1.5px dashed rgba(255,255,255,.28);background:rgba(255,255,255,.05);color:#f2efe8;font-family:Quicksand,sans-serif;box-sizing:border-box;width:100%;cursor:pointer}
+.rsunx .rsuo{font-size:15px;font-weight:700;line-height:1.25}.rsunx .rsuw2{font-size:14px;font-weight:600;color:#d8dde6;line-height:1.3}.rsunx .rsum{margin-top:8px;font-size:12px;font-weight:600;color:#9aa3b2}.rsunx .rsut{font-size:20px;font-weight:700;color:#e7b84a;font-variant-numeric:tabular-nums;letter-spacing:.5px;line-height:1.2}
+.rsunx .rsuk{flex:none;width:26px;height:26px;margin-bottom:2px;background:#e7b84a;-webkit-mask:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") no-repeat center/contain}
+</style>
+<script id="rsu1j">
+(function(){
+/* b2766 Clienti: sugli orari riservati si vede quando si liberano per tutti. Chi non puo' prenotarli vede nel giorno quando si liberano. */
+var D0=document;
+function E(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pms(s){var m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(s||"");return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]):null}
+function L(){return Array.isArray(C.rsv)?C.rsv:[]}
+function live(r){if(!r||!r.d||!r.t)return false;if(r.d<iso(new Date()))return false;var u=pms(r.ua);if(r.ua&&u&&Date.now()>=u.getTime())return false;return true}
+var ORD=["fx","am","pf"];
+function GS(g){if(g=="en")return["fx","pf"];var a=String(g||"fx").split("+");a=ORD.filter(function(k){return a.indexOf(k)>=0});return a.length?a:["fx"]}
+function me(){try{return cl1()}catch(x){return null}}
+function inG(k){try{var m=me();if(!m)return false;if(k=="pf")return(Array.isArray(C.pref)?C.pref:[]).some(function(i){return String(i)==String(m.id)});if(k=="am")return(C.vip||[]).some(function(i){return String(i)==String(m.id)});return(C.fixed||[]).some(function(x){return x&&!x.anon&&(!x.cid||String(x.cid)==String(m.id))})}catch(x){return false}}
+function can(r){return GS(r.g).some(inG)}
+var SH={fx:"Per i clienti fissi",am:"Per gli amici",pf:"Per i clienti preferiti"};
+function GL(g){return X().g[GS(g).join("+")]||X().g.fx}
+var DW=["dom","lun","mar","mer","gio","ven","sab"],DL=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],ML=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+function LG(){try{return(window.LGX&&LGX.lg)||"it"}catch(x){return"it"}}
+var TX={it:{f:"fino",u:"Per te fino a",t:"Per tutti da",today:"oggi",tom:"domani",at:"alle",day:"Si apre per tutti",oth:"Altri orari si aprono per tutti",m:"Mancano",gg:["giorno","giorni"],now:"Si sta aprendo…",g:{"fx":"Per i fissi","am":"Per gli amici","pf":"Per i preferiti","fx+am":"Fissi e amici","fx+pf":"Fissi e preferiti","am+pf":"Amici e preferiti","fx+am+pf":"Fissi, amici, pref."}},
+en:{f:"until",u:"Yours until",t:"Open to all",today:"today",tom:"tomorrow",at:"at",day:"Opens to everyone",oth:"More times open to everyone",m:"Time left",gg:["day","days"],now:"Opening…",g:{"fx":"Regulars","am":"Friends","pf":"Favourites","fx+am":"Regulars, friends","fx+pf":"Regulars, favourites","am+pf":"Friends, favourites","fx+am+pf":"Regulars, friends, fav."}},
+es:{f:"hasta",u:"Para ti hasta",t:"Para todos",today:"hoy",tom:"mañana",at:"a las",day:"Se abre para todos",oth:"Más horas se abren para todos",m:"Faltan",gg:["día","días"],now:"Abriendo…",g:{"fx":"Para fijos","am":"Para amigos","pf":"Para preferidos","fx+am":"Fijos y amigos","fx+pf":"Fijos y preferidos","am+pf":"Amigos y preferidos","fx+am+pf":"Fijos, amigos, pref."}},
+fr:{f:"jusqu’à",u:"Pour toi jusqu’à",t:"Pour tous dès",today:"aujourd’hui",tom:"demain",at:"à",day:"Ouvre pour tous",oth:"D’autres horaires ouvrent pour tous",m:"Encore",gg:["jour","jours"],now:"Ouverture…",g:{"fx":"Réguliers","am":"Amis","pf":"Préférés","fx+am":"Réguliers et amis","fx+pf":"Réguliers et préférés","am+pf":"Amis et préférés","fx+am+pf":"Réguliers, amis, préf."}},
+de:{f:"bis",u:"Für dich bis",t:"Für alle ab",today:"heute",tom:"morgen",at:"um",day:"Für alle offen",oth:"Weitere Zeiten für alle offen",m:"Noch",gg:["Tag","Tage"],now:"Öffnet…",g:{"fx":"Stammkunden","am":"Freunde","pf":"Favoriten","fx+am":"Stamm & Freunde","fx+pf":"Stamm & Favoriten","am+pf":"Freunde & Favoriten","fx+am+pf":"Stamm, Freunde, Fav."}},
+ur:{f:"تک",u:"آپ کے لیے، تک",t:"سب کے لیے",today:"آج",tom:"کل",at:"بجے",day:"سب کے لیے کھلے گا",oth:"مزید اوقات سب کے لیے کھلیں گے",m:"باقی",gg:["دن","دن"],now:"کھل رہا ہے…",g:{"fx":"مستقل","am":"دوست","pf":"پسندیدہ","fx+am":"مستقل، دوست","fx+pf":"مستقل، پسندیدہ","am+pf":"دوست، پسندیدہ","fx+am+pf":"مستقل، دوست، پسندیدہ"}}};
+function X(){return TX[LG()]||TX.it}
+function wd(d,l){try{return new Intl.DateTimeFormat(LG(),{weekday:l?"long":"short"}).format(d).replace(/\.$/,"")}catch(x){return(l?DL:DW)[d.getDay()]}}
+function mo(d){try{return new Intl.DateTimeFormat(LG(),{month:"long"}).format(d)}catch(x){return ML[d.getMonth()]}}
+function hh(d){return("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function dd(d){var t=new Date();t.setHours(0,0,0,0);var x=new Date(d);x.setHours(0,0,0,0);return Math.round((x-t)/864e5)}
+/* corto, per il riquadro: "oggi 18:00", "domani 18:00", "gio 18:00", "4/2 18:00" */
+function wS(s){var d=pms(s);if(!d)return"";var n=dd(d);return(n==0?X().today:n==1?X().tom:n<7?wd(d):d.getDate()+"/"+(d.getMonth()+1))+" "+hh(d)}
+/* lungo, per la scritta del giorno: "giovedì 28 gennaio alle 18:00" */
+function wL(s){var d=pms(s);if(!d)return"";var n=dd(d);return(n==0?X().today:n==1?X().tom:wd(d,1)+" "+d.getDate()+" "+mo(d))+" "+X().at+" "+hh(d)}
+window.rsuWS=wS;window.rsuWL=wL;
+function slots(){[].forEach.call(D0.querySelectorAll("button[data-d][data-t] .rsvl"),function(l){var b=l.parentNode;if(!b||b.getAttribute("data-rsu")==="1")return;var r=window.rsvFind&&rsvFind(b.getAttribute("data-d"),b.getAttribute("data-b")||bOf(b),b.getAttribute("data-t"));if(!r)return;
+  var ic=l.querySelector("span");l.className="rsvl rsu";l.innerHTML=(ic?ic.outerHTML:"")+(r.ua?'<span class="rsug">'+E(X().u)+'</span><span class="rsuw">'+E(wS(r.ua))+'</span>':'<span class="rsug">'+E(GL(r.g))+'</span>');b.title=r.ua?X().t+" "+wL(r.ua):"";b.setAttribute("data-rsu","1");b.classList.add("rsub")})}
+function bOf(b){var m=/b:(\d+)/.exec(b.getAttribute("onclick")||"");if(m)return +m[1];try{return(C.barbers[0]||{}).id}catch(x){return 1}}
+/* chi non puo' prenotarli: nel giorno un riquadro con quando si aprono e il conto alla rovescia, senza dire che erano riservati */
+function left(ms){if(ms<=0)return X().now;var z=Math.floor(ms/1000),g=Math.floor(z/86400),h=Math.floor(z%86400/3600),m=Math.floor(z%3600/60),q=z%60;function p(x){return("0"+x).slice(-2)}return(g?g+" "+X().gg[g==1?0:1]+" ":"")+p(h)+":"+p(m)+":"+p(q)}
+function days(){var rs=L().filter(function(r){return live(r)&&r.ua&&!can(r)});[].forEach.call(D0.querySelectorAll("#v .col[data-d]"),function(c){var d=c.getAttribute("data-d");
+  var mine=rs.filter(function(r){return r.d==d});var old=c.querySelector(".rsunx");
+  if(!mine.length){if(old)old.remove();return}
+  mine.sort(function(a,b){return a.ua<b.ua?-1:1});var all=mine.some(function(r){return r.t=="*"}),first=mine[0].ua,k=(all?"a":"p")+first;
+  if(old&&old.getAttribute("data-k")==k)return;if(old)old.remove();
+  var n=D0.createElement("div");n.className="rsunx";n.setAttribute("data-k",k);n.setAttribute("data-ua",first);n.setAttribute("role","button");n.tabIndex=0;
+  n.innerHTML='<span class="rsuk"></span><b class="rsuo">'+E(all?X().day:X().oth)+'</b><span class="rsuw2">'+E(wL(first))+'</span><span class="rsum">'+E(X().m)+'</span><span class="rsut"></span>';
+  n.onclick=function(){try{T((all?X().day:X().oth)+" "+wL(first)+".")}catch(x){}};
+  var h=c.querySelector(".card");if(h&&h.nextSibling)c.insertBefore(n,h.nextSibling);else c.appendChild(n);tk()})}
+function tk(){var due=0;[].forEach.call(D0.querySelectorAll(".rsunx[data-ua]"),function(n){var u=pms(n.getAttribute("data-ua")),el=n.querySelector(".rsut");if(!u||!el)return;var ms=u.getTime()-Date.now(),t=left(ms);if(el.textContent!==t)el.textContent=t;if(ms<=0)due=1});
+  if(due&&!tk.busy){tk.busy=1;setTimeout(function(){tk.busy=0;try{days();R()}catch(x){}},1200)}}
+setInterval(tk,1000);
+/* titolare: stessa scritta compatta, con il giorno dello sblocco */
+function own(){[].forEach.call(D0.querySelectorAll("#v .cols button.sl .rsvl"),function(l){var b=l.parentNode;if(!b||b.getAttribute("data-rsu")==="1")return;var d=b.getAttribute("data-d"),t=b.getAttribute("data-t"),bb=null,m;
+  if(!d||!t){m=/pickFit\((\d+),'([\d-]+)','([\d:]+)'\)/.exec(b.getAttribute("onclick")||"");if(!m)return;bb=+m[1];d=m[2];t=m[3]}else bb=bOf(b);
+  var r=window.rsvFind&&rsvFind(d,bb,t);if(!r)return;var ic=l.querySelector("span");l.className="rsvl rsu";
+  l.innerHTML=(ic?ic.outerHTML:"")+'<span class="rsug">'+E(GO(r.g))+'</span>'+(r.ua?'<span class="rsuw">'+E(X().f+" "+wS(r.ua))+'</span>':'');b.setAttribute("data-rsu","1");b.classList.add("rsub")})}
+function GO(g){return{"fx":"Fissi","am":"Amici","pf":"Preferiti","fx+am":"Fissi e amici","fx+pf":"Fissi e pref.","am+pf":"Amici e pref.","fx+am+pf":"Fissi, amici, pref."}[GS(g).join("+")]||"Fissi"}
+function run(){try{if(!L().length)return;if(typeof isO=="function"&&isO()){if(typeof tab=="undefined"||tab=="home")own();return}slots();days()}catch(x){}}
+var Q=0;function sch(){if(!Q){Q=1;requestAnimationFrame(function(){Q=0;run()})}}
+if(typeof R=="function"){var _R=R;R=function(){var o=_R.apply(this,arguments);run();return o}}
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.closest&&(t.closest(".rsunx")||t.closest(".rsu")))return}sch()}).observe(D0.body,{childList:true,subtree:true})}catch(x){}
+})();
+</script>
+<!--var BUILD="b2767";-->
 </body></html>
