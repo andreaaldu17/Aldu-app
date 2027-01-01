@@ -2436,7 +2436,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2773";
+var BUILD="b2775";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -6600,7 +6600,7 @@ var G=[
 {t:"Prossima data di un fisso",p:["Fissi","riquadro del fisso","Prossima"],d:"Su ogni fisso c’è scritto la prossima data: oggi, domani o il giorno. Salta da sola le volte che non toccano, i giorni saltati e i giorni chiusi.",k:"prossima prossimo prossima volta prossima data quando tocca quale settimana tocca settimana giusta",a:[["go","fixed"],["sel",".fxrnx,#fxrt"]]},
 {t:"Fissi finiti",p:["Fissi","in fondo alla pagina","Finiti"],d:"Un fisso con la data di fine già passata va in fondo alla pagina, in grigio, sotto «Finiti». Non si conta nel numero della linguetta. Toccalo per cambiare la data di fine e farlo ripartire, o eliminalo col cestino.",k:"finito finiti scaduto scaduti terminato vecchio non viene più data di fine grigio fondo ripartire",a:[["go","fixed"]]},
 {t:"Bollini sui fissi",p:["Fissi","accanto al nome"],d:"Accanto al nome del fisso: bollino viola = è anche tra gli amici, bollino rosa = è anche tra i preferiti.",k:"bollino bollini viola rosa cuore amico amici preferito preferiti fisso anche",a:[["go","fixed"],["sel",".fxrbg,#fxrl"]]},
-{t:"Chiamare o scrivere al cliente dall’appuntamento",p:["Home","tocca l’appuntamento","Chiama · WhatsApp"],d:"Tocca un appuntamento nell’agenda: in alto ci sono i tasti Chiama e WhatsApp del cliente (se ha il numero). WhatsApp apre la chat, il messaggio lo scrivi tu.",k:"chiamare chiama telefonare telefono whatsapp scrivere messaggio cliente appuntamento contattare numero",a:[["go","home"],["sel",".bkd[data-id],#v .cols .sl"]]},
+{t:"Chiamare il cliente dall’appuntamento",p:["Home","tocca l’appuntamento","Chiama"],d:"Tocca un appuntamento nell’agenda: in alto c’è il tasto Chiama del cliente (se ha il numero).",k:"chiamare chiama telefonare telefono cliente appuntamento contattare numero",a:[["go","home"],["sel",".bkd[data-id],#v .cols .sl"]]},
 {t:"Vedere solo alcuni clienti",p:["Clienti (in basso)","tocca un numero"],d:"Nella pagina Clienti tocca un numero (Autorizzati, Da autorizzare o gli altri) e vedi solo quelli. Toccalo di nuovo, o «Mostra tutti», per vederli tutti. «Persi» apre la pagina dei clienti inattivi, come prima.",k:"filtrare filtro vedere solo autorizzati da autorizzare mostra tutti numeri elenco",a:[["go","clients"],["sel",".cst"]]},
 {t:"Clienti con le notifiche spente",p:["Clienti (in basso)","avviso in alto","bollino «Notifiche spente»"],d:"In alto nella pagina Clienti un avviso ti dice quanti clienti non possono prenotare perché non hanno attivato le notifiche. Sul cliente c’è il bollino «Notifiche spente».",k:"notifiche spente non attive non può prenotare attivare notifiche bollino avviso",a:[["go","clients"],["sel",".ntbn,.cst"]]},
 {t:"Prenotare dalla scheda del cliente",p:["Clienti","tasto Prenota accanto al nome"],k:"prenotare cliente prenota scheda",a:[["go","clients"],["txt","Prenota"]]},
@@ -8148,7 +8148,6 @@ button.smcap::after{content:attr(data-cap);position:absolute;left:50%;top:100%;t
 .smq{display:flex;gap:10px;margin:4px 0 12px}
 .smqb{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 8px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff !important;font:700 16px Quicksand,sans-serif;text-decoration:none}
 .smqb svg{width:20px;height:20px}
-.smqw{background:rgba(37,211,102,.16);border-color:rgba(37,211,102,.55)}
 #ac .acs .go.dn{background:linear-gradient(#e0484f,#b8323a) !important;color:#fff !important}
 button.smarm{background:#c8363f !important;color:#fff !important;border-color:#ff8f9c !important}
 .cst .cs{cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -8165,7 +8164,7 @@ button.smarm{background:#c8363f !important;color:#fff !important;border-color:#f
 </style>
 <script id="smp1j">
 (function(){
-/* b2773 Titolare: piu' semplice. Chiama/WhatsApp nell'appuntamento, Esci dall'account con conferma, filtri sui numeri dei clienti. */
+/* b2773 Titolare: piu' semplice. Chiama nell'appuntamento, Esci dall'account con conferma, filtri sui numeri dei clienti. */
 var D0=document;
 function LG(){try{return(window.LGX&&LGX.lg)||"it"}catch(x){return"it"}}
 var CAP={it:{e:"Liberi",r:"Aggiorna",b:"Panchina",l:"Lampo",s:"Cerca",call:"Chiama",wa:"WhatsApp",out:"Tocca di nuovo per uscire"},en:{e:"Free",r:"Refresh",b:"Bench",l:"Flash",s:"Search",call:"Call",wa:"WhatsApp",out:"Tap again to sign out"},es:{e:"Libres",r:"Actualizar",b:"Banquillo",l:"Rápido",s:"Buscar",call:"Llamar",wa:"WhatsApp",out:"Toca otra vez para salir"},fr:{e:"Libres",r:"Actualiser",b:"Banc",l:"Éclair",s:"Chercher",call:"Appeler",wa:"WhatsApp",out:"Touche encore pour sortir"},de:{e:"Frei",r:"Neu laden",b:"Bank",l:"Blitz",s:"Suchen",call:"Anrufen",wa:"WhatsApp",out:"Nochmal tippen zum Abmelden"},ur:{e:"خالی",r:"تازہ",b:"بینچ",l:"فوری",s:"تلاش",call:"کال",wa:"واٹس ایپ",out:"باہر جانے کے لیے دوبارہ دبائیں"}};
@@ -8174,8 +8173,8 @@ function caps(){try{if(!isO()||tab!="home")return;var m=[["#eyeb","e"],["#v .rfb
   [].forEach.call(D0.querySelectorAll(".smcap"),function(b){var r=b.parentNode;if(r&&!r.classList.contains("smcr"))r.classList.add("smcr")})}catch(x){}}
 /* scheda appuntamento: Chiama e WhatsApp */
 function telOf(x){try{if(x.tel)return x.tel;var c=x.u!=null?cbyid(x.u):null;return c&&c.tel||""}catch(e){return""}}
-if(typeof acR=="function"){var _acR=acR;acR=function(){var r=_acR.apply(this,arguments);try{if(AC&&!AC.cf){var el=D0.getElementById("ac"),x=B.filter(function(y){return y.id==AC.id})[0],t=x&&telOf(x),s=el&&el.querySelector(".acs");if(s&&t&&!s.querySelector(".smq")){var w=typeof wph=="function"?wph(t):String(t).replace(/\D/g,""),q=D0.createElement("div");q.className="smq";
-  q.innerHTML='<a class="smqb" href="tel:'+String(t).replace(/[^\d+]/g,"")+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>'+X().call+'</span></a>'+(w?'<a class="smqb smqw" href="https://wa.me/'+w+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9.5 8.5c0 3 2.5 5.5 5.5 6l1.2-1.5-1.8-1-.9.8a4 4 0 0 1-1.9-1.9l.8-.9-1-1.8z"/></svg><span>'+X().wa+'</span></a>':'');
+if(typeof acR=="function"){var _acR=acR;acR=function(){var r=_acR.apply(this,arguments);try{if(AC&&!AC.cf){var el=D0.getElementById("ac"),x=B.filter(function(y){return y.id==AC.id})[0],t=x&&telOf(x),s=el&&el.querySelector(".acs");if(s&&t&&!s.querySelector(".smq")){var q=D0.createElement("div");q.className="smq";
+  q.innerHTML='<a class="smqb" href="tel:'+String(t).replace(/[^\d+]/g,"")+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>'+X().call+'</span></a>';
   var tl=s.querySelector('p a[href^="tel:"]');if(tl&&tl.parentNode)tl.parentNode.remove();var p=s.querySelector("p");if(p&&p.nextSibling)s.insertBefore(q,p.nextSibling);else s.insertBefore(q,s.querySelector(".go"))}}}catch(e){}return r}}
 /* Esci dall'account: due tocchi */
 var AL=0,ALT=null;
@@ -8188,5 +8187,5 @@ var Q=0;function sch(){if(!Q){Q=1;requestAnimationFrame(function(){Q=0;caps()})}
 /* nomi sotto le icone: tolti su richiesta (b2773) */
 })();
 </script>
-<!--var BUILD="b2773";-->
+<!--var BUILD="b2775";-->
 </body></html>
