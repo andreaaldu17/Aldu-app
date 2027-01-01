@@ -2231,7 +2231,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2766";
+var BUILD="b2768";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -5927,18 +5927,18 @@ function slots(){[].forEach.call(D0.querySelectorAll("button[data-d][data-t] .rs
   var ic=l.querySelector("span");l.className="rsvl rsu";l.innerHTML=(ic?ic.outerHTML:"")+(r.ua?'<span class="rsug">'+E(X().u)+'</span><span class="rsuw">'+E(wS(r.ua))+'</span>':'<span class="rsug">'+E(GL(r.g))+'</span>');b.title=r.ua?X().t+" "+wL(r.ua):"";b.setAttribute("data-rsu","1");b.classList.add("rsub")})}
 function bOf(b){var m=/b:(\d+)/.exec(b.getAttribute("onclick")||"");if(m)return +m[1];try{return(C.barbers[0]||{}).id}catch(x){return 1}}
 /* chi non puo' prenotarli: nel giorno un riquadro con quando si aprono e il conto alla rovescia, senza dire che erano riservati */
-function left(ms){if(ms<=0)return X().now;var z=Math.floor(ms/1000),g=Math.floor(z/86400),h=Math.floor(z%86400/3600),m=Math.floor(z%3600/60),q=z%60;function p(x){return("0"+x).slice(-2)}return(g?g+" "+X().gg[g==1?0:1]+" ":"")+p(h)+":"+p(m)+":"+p(q)}
+function left(ms){if(ms<=0)return"00:00:00";var z=Math.floor(ms/1000),g=Math.floor(z/86400),h=Math.floor(z%86400/3600),m=Math.floor(z%3600/60),q=z%60;function p(x){return("0"+x).slice(-2)}return(g?g+" "+X().gg[g==1?0:1]+" ":"")+p(h)+":"+p(m)+":"+p(q)}
 function days(){var rs=L().filter(function(r){return live(r)&&r.ua&&!can(r)});[].forEach.call(D0.querySelectorAll("#v .col[data-d]"),function(c){var d=c.getAttribute("data-d");
   var mine=rs.filter(function(r){return r.d==d});var old=c.querySelector(".rsunx");
-  if(!mine.length){if(old)old.remove();return}
+  if(!mine.length){if(old){if(old.getAttribute("data-unl"))return;var u0=pms(old.getAttribute("data-ua"));if(u0&&u0.getTime()<=Date.now()){setTimeout(tk,0);return}old.remove()}return}
   mine.sort(function(a,b){return a.ua<b.ua?-1:1});var all=mine.some(function(r){return r.t=="*"}),first=mine[0].ua,k=(all?"a":"p")+first;
-  if(old&&old.getAttribute("data-k")==k)return;if(old)old.remove();
+  if(old&&(old.getAttribute("data-k")==k||old.getAttribute("data-unl")))return;if(old)old.remove();
   var n=D0.createElement("div");n.className="rsunx";n.setAttribute("data-k",k);n.setAttribute("data-ua",first);n.setAttribute("role","button");n.tabIndex=0;
   n.innerHTML='<span class="rsuk"></span><b class="rsuo">'+E(all?X().day:X().oth)+'</b><span class="rsuw2">'+E(wL(first))+'</span><span class="rsum">'+E(X().m)+'</span><span class="rsut"></span>';
   n.onclick=function(){try{T((all?X().day:X().oth)+" "+wL(first)+".")}catch(x){}};
   var h=c.querySelector(".card");if(h&&h.nextSibling)c.insertBefore(n,h.nextSibling);else c.appendChild(n);tk()})}
-function tk(){var due=0;[].forEach.call(D0.querySelectorAll(".rsunx[data-ua]"),function(n){var u=pms(n.getAttribute("data-ua")),el=n.querySelector(".rsut");if(!u||!el)return;var ms=u.getTime()-Date.now(),t=left(ms);if(el.textContent!==t)el.textContent=t;if(ms<=0)due=1});
-  if(due&&!tk.busy){tk.busy=1;setTimeout(function(){tk.busy=0;try{days();R()}catch(x){}},1200)}}
+function tk(){var due=null;[].forEach.call(D0.querySelectorAll(".rsunx[data-ua]"),function(n){var u=pms(n.getAttribute("data-ua")),el=n.querySelector(".rsut");if(!u||!el||n.getAttribute("data-unl"))return;var ms=u.getTime()-Date.now(),t=left(ms);if(ms<=0){if(!due)due=n;return}if(el.textContent!==t)el.textContent=t});
+  if(due&&!tk.busy){tk.busy=1;var col=due.closest(".col[data-d]"),ds=col&&col.getAttribute("data-d"),wh=(due.getAttribute("data-k")||"").charAt(0)=="a";function go(){tk.busy=0;if(due.parentNode)due.remove();try{days();R()}catch(x){}}if(window.unlAnim&&ds)unlAnim(due,ds,wh,go);else setTimeout(go,1200)}}
 setInterval(tk,1000);
 /* titolare: stessa scritta compatta, con il giorno dello sblocco */
 function own(){[].forEach.call(D0.querySelectorAll("#v .cols button.sl .rsvl"),function(l){var b=l.parentNode;if(!b||b.getAttribute("data-rsu")==="1")return;var d=b.getAttribute("data-d"),t=b.getAttribute("data-t"),bb=null,m;
@@ -5963,7 +5963,7 @@ try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].t
 </style>
 <script id="nxd1j">
 (function(){
-/* b2766 Clienti: dopo l'ultimo giorno prenotabile si vede il giorno dopo, ancora chiuso, con l'ora in cui si apre e il conto alla rovescia. */
+/* b2766 (animazione b2768) Clienti: dopo l'ultimo giorno prenotabile si vede il giorno dopo, ancora chiuso, con l'ora in cui si apre e il conto alla rovescia. */
 var D0=document;
 function E(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function LG(){try{return(window.LGX&&LGX.lg)||"it"}catch(x){return"it"}}
@@ -5982,9 +5982,10 @@ function when(d){var n=dd(d);return(n==0?X().today:n==1?X().tom:fmt(d,{weekday:"
 function nxt(){try{if(typeof isO=="function"&&isO())return null;if(typeof D=="undefined"||!D||!D.length)return null;var n=new Date(),v=vdn(),last=D[D.length-1],have={};D.forEach(function(d){have[iso(d)]=1});
   var st=new Date(n.getFullYear(),n.getMonth(),n.getDate()+v);if(last>=st)st=new Date(last.getFullYear(),last.getMonth(),last.getDate()+1);
   for(var i=0;i<60;i++){var d=new Date(st.getFullYear(),st.getMonth(),st.getDate()+i),ds=iso(d);if(have[ds])continue;if(anyO(d.getDay(),ds)&&!blk(ds)){var op=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(v-1),0,0,0);if(op.getTime()<=Date.now())return null;return{d:d,ds:ds,op:op}}}}catch(x){}return null}
-function left(ms){if(ms<=0)return X().now;var s=Math.floor(ms/1000),g=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),z=s%60;function p(x){return("0"+x).slice(-2)}return(g?g+" "+X().g[g==1?0:1]+" ":"")+p(h)+":"+p(m)+":"+p(z)}
+function left(ms){if(ms<=0)return"00:00:00";var s=Math.floor(ms/1000),g=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),z=s%60;function p(x){return("0"+x).slice(-2)}return(g?g+" "+X().g[g==1?0:1]+" ":"")+p(h)+":"+p(m)+":"+p(z)}
 var CUR=null;
 function put(){var cols=D0.querySelector("#v .cols"),old=D0.querySelector("#v .cols .nxd");var k=nxt();
+  if(old&&(old.querySelector("[data-unl]")||(CUR&&CUR.op.getTime()<=Date.now()&&old.getAttribute("data-nx")==CUR.ds))){if(!old.querySelector("[data-unl]"))setTimeout(tick,0);return}
   if(!cols||!k||!cols.querySelector(".col[data-d]")){if(old)old.remove();CUR=null;return}
   if(old&&old.getAttribute("data-nx")==k.ds&&old===cols.lastElementChild){CUR=k;tick();return}if(old)old.remove();
   var c=D0.createElement("div");c.className="col nxd";c.setAttribute("data-nx",k.ds);
@@ -5993,8 +5994,8 @@ function put(){var cols=D0.querySelector("#v .cols"),old=D0.querySelector("#v .c
    '<div class="nxb" role="button" tabindex="0"><span class="nxk"></span><b class="nxo">'+E(X().o)+'</b><span class="nxw">'+E(when(k.op))+'</span><span class="nxm">'+E(X().m)+'</span><span class="nxt"></span></div>';
   cols.appendChild(c);CUR=k;tick();
   c.querySelector(".nxb").onclick=function(){try{T(X().t+" "+when(k.op)+".")}catch(x){}}}
-function tick(){if(!CUR)return;var el=D0.querySelector("#v .cols .nxd .nxt");if(!el)return;var ms=CUR.op.getTime()-Date.now(),t=left(ms);if(el.textContent!==t)el.textContent=t;
-  if(ms<=0&&!tick.busy){tick.busy=1;setTimeout(function(){tick.busy=0;try{days();R()}catch(x){}},1200)}}
+function tick(){if(!CUR)return;var el=D0.querySelector("#v .cols .nxd .nxt");if(!el||el.closest("[data-unl]"))return;var ms=CUR.op.getTime()-Date.now(),t=left(ms);if(el.textContent!==t)el.textContent=t;
+  if(ms<=0&&!tick.busy){tick.busy=1;var cd=CUR.ds,cc=D0.querySelector("#v .cols .nxd .nxb");function go(){tick.busy=0;var o=D0.querySelector("#v .cols .nxd");if(o)o.remove();CUR=null;try{days();R()}catch(x){}}if(window.unlAnim)unlAnim(cc,cd,true,go);else setTimeout(go,1200)}}
 setInterval(tick,1000);
 var Q=0;function sch(){if(!Q){Q=1;requestAnimationFrame(function(){Q=0;put()})}}
 if(typeof R=="function"){var _R=R;R=function(){var o=_R.apply(this,arguments);try{put()}catch(x){}return o}}
@@ -6002,5 +6003,62 @@ try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].t
 window.nxdNext=nxt;
 })();
 </script>
-<!--var BUILD="b2766";-->
+<style id="unl1css">
+.nxb,.rsunx{position:relative}
+.nxk.unk,.rsuk.unk{-webkit-mask:none !important;mask:none !important;background:none !important;color:#e7b84a;position:relative;overflow:visible}
+.unk svg{width:100%;height:100%;overflow:visible;display:block}
+.unk .unk-s{transform-box:view-box;transform-origin:16px 11px}
+.unl-go .unk .unk-s{animation:unkS .55s cubic-bezier(.3,1.6,.5,1) forwards}
+.unl-go .unk{animation:unkB .5s ease-out}
+.unl-go .unk .unk-h{animation:unkH .5s ease-out forwards}
+@keyframes unkS{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-3.5px) rotate(0)}100%{transform:translateY(-3.5px) rotate(38deg)}}
+@keyframes unkB{0%{transform:scale(1)}30%{transform:scale(.88)}65%{transform:scale(1.22)}100%{transform:scale(1.12)}}
+@keyframes unkH{to{opacity:0}}
+.unl-go{animation:unlG 1.5s ease-out forwards;border-style:solid !important}
+@keyframes unlG{0%{border-color:rgba(255,255,255,.28);box-shadow:0 0 0 0 rgba(231,184,74,0)}25%{border-color:#e7b84a;box-shadow:0 0 0 3px rgba(231,184,74,.35),0 0 26px 4px rgba(231,184,74,.45);background:rgba(231,184,74,.12)}100%{border-color:#e7b84a;box-shadow:0 0 0 0 rgba(231,184,74,0),0 0 14px 0 rgba(231,184,74,.25);background:rgba(231,184,74,.08)}}
+.unl-txt .nxo,.unl-txt .rsuo{color:#e7b84a;font-size:19px !important;animation:unlP .45s cubic-bezier(.3,1.6,.5,1)}
+.unl-txt .nxw,.unl-txt .rsuw2{animation:unlP .45s .06s cubic-bezier(.3,1.6,.5,1) both}
+.unl-txt .nxt,.unl-txt .rsut{animation:unlF .5s ease-out forwards}
+@keyframes unlP{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes unlF{to{opacity:.35}}
+.unl-out{animation:unlO .35s ease-in forwards !important}
+@keyframes unlO{to{opacity:0;transform:scale(.92)}}
+.unl-fx{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:5}
+.unl-fx i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#f3cf6b;box-shadow:0 0 6px 1px rgba(243,207,107,.8);opacity:0;animation:unlX .8s var(--d) cubic-bezier(.15,.7,.3,1) forwards}
+.unl-fx i.st{width:9px;height:9px;left:-4.5px;top:-4.5px;border-radius:0;background:#fff3c4;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes unlX{0%{opacity:1;transform:translate(0,0) scale(.4)}60%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--s))}}
+#v .cols button.unl-in{animation:unlI .55s calc(var(--ui,0) * 60ms) cubic-bezier(.3,1.4,.5,1) both}
+@keyframes unlI{0%{opacity:0;transform:translateY(12px) scale(.86);box-shadow:0 0 0 2px rgba(231,184,74,.9),0 0 18px 2px rgba(231,184,74,.6)}70%{opacity:1;box-shadow:0 0 0 2px rgba(231,184,74,.7),0 0 14px 1px rgba(231,184,74,.4)}100%{opacity:1;transform:none}}
+#v .cols .card.unl-hd{animation:unlH 1.5s ease-out}
+@keyframes unlH{0%,30%{box-shadow:0 0 0 2px #e7b84a,0 0 22px 2px rgba(231,184,74,.55)}100%{box-shadow:none}}
+@media (prefers-reduced-motion: reduce){.unl-go,.unl-go *,.unl-in,.unl-hd,.unl-fx i{animation:none !important}}
+</style>
+<script id="unl1j">
+(function(){
+/* b2768 Clienti: animazione quando si apre un giorno o gli orari di un giorno (lucchetto che si apre, scintille dorate, orari che entrano uno dopo l'altro). */
+var D0=document;
+function LG(){try{return(window.LGX&&LGX.lg)||"it"}catch(x){return"it"}}
+var TX={it:["Aperto!","Orari aperti!","Prenota adesso"],en:["Open!","Times open!","Book now"],es:["¡Abierto!","¡Horas abiertas!","Reserva ahora"],fr:["Ouvert !","Horaires ouverts !","Réserve maintenant"],de:["Offen!","Zeiten offen!","Jetzt buchen"],ur:["کھل گیا!","اوقات کھل گئے!","ابھی بک کریں"]};
+function X(){return TX[LG()]||TX.it}
+var LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="unk-s"><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g><rect x="4" y="11" width="16" height="10" rx="2"/><circle class="unk-h" cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>';
+function still(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(x){return false}}
+function keys(ds){var o={};[].forEach.call(D0.querySelectorAll('#v .cols .col[data-d="'+ds+'"] button[data-t]'),function(b){o[b.getAttribute("data-t")+"|"+(b.getAttribute("onclick")||"")]=1});return o}
+/* dopo il ridisegno: i nuovi orari entrano uno dopo l'altro */
+function enter(ds,before,whole){var col=D0.querySelector('#v .cols .col[data-d="'+ds+'"]');if(!col)return;var i=0;
+  if(whole){var h=col.querySelector(".card");if(h){h.classList.add("unl-hd");setTimeout(function(){h.classList.remove("unl-hd")},1600)}}
+  [].forEach.call(col.querySelectorAll("button[data-t]"),function(b){var k=b.getAttribute("data-t")+"|"+(b.getAttribute("onclick")||"");if(before[k])return;b.style.setProperty("--ui",Math.min(i++,14));b.classList.add("unl-in");setTimeout(function(){b.classList.remove("unl-in");b.style.removeProperty("--ui")},1500+Math.min(i,14)*60)})}
+/* card: il riquadro con il lucchetto; ds: il giorno; whole: giorno intero; redraw: funzione che fa comparire gli orari */
+window.unlAnim=function(card,ds,whole,redraw){var before=keys(ds);
+  if(!card||still()){try{redraw()}catch(x){}enter(ds,before,whole);return}
+  if(card.getAttribute("data-unl"))return;card.setAttribute("data-unl","1");
+  var ic=card.querySelector(".nxk,.rsuk");if(ic){ic.classList.add("unk");ic.innerHTML=LOCK}
+  var ti=card.querySelector(".nxo,.rsuo"),wh=card.querySelector(".nxw,.rsuw2"),mm=card.querySelector(".nxm,.rsum"),tt=card.querySelector(".nxt,.rsut");
+  card.classList.add("unl-go");
+  setTimeout(function(){if(ti)ti.textContent=whole?X()[0]:X()[1];if(wh)wh.textContent=X()[2];if(mm)mm.style.visibility="hidden";if(tt)tt.textContent="00:00:00";card.classList.add("unl-txt")},380);
+  setTimeout(function(){var c=ic||card,n=16,sp=D0.createElement("span");sp.className="unl-fx";for(var i=0;i<n;i++){var p=D0.createElement("i"),a=(i/n)*Math.PI*2+(Math.random()-.5)*.5,r=34+Math.random()*30;p.style.setProperty("--x",(Math.cos(a)*r).toFixed(1)+"px");p.style.setProperty("--y",(Math.sin(a)*r).toFixed(1)+"px");p.style.setProperty("--d",(Math.random()*120|0)+"ms");p.style.setProperty("--s",(0.6+Math.random()*0.8).toFixed(2));if(i%3==0)p.className="st";sp.appendChild(p)}c.appendChild(sp);setTimeout(function(){sp.remove()},1200)},330);
+  setTimeout(function(){card.classList.add("unl-out")},1500);
+  setTimeout(function(){try{redraw()}catch(x){}enter(ds,before,whole)},1850)};
+})();
+</script>
+<!--var BUILD="b2768";-->
 </body></html>
