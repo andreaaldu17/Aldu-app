@@ -2438,7 +2438,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2803";
+var BUILD="b2809";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -2973,7 +2973,7 @@ function $(s){return D.querySelector(s)}
 function tmo(f,ms){return setTimeout(function(){try{f()}catch(x){}},ms)}
 function td(){return iso(new Date())}
 function nowS(){var n=new Date();return n.getHours()*3600+n.getMinutes()*60+n.getSeconds()}
-function bid(){var b=null;try{b=typeof sbid!="undefined"?sbid:null}catch(x){}if(b==null&&C.barbers&&C.barbers[0])b=C.barbers[0].id;return b}
+function bid(){if(window.__vbidOpen!=null)return window.__vbidOpen;var b=null;try{b=typeof sbid!="undefined"?sbid:null}catch(x){}if(b==null&&C.barbers&&C.barbers[0])b=C.barbers[0].id;return b}
 function price(sv){var x=(C.services||[]).filter(function(y){return y.n==sv})[0],p=x?parseFloat(String(x.p).replace(",",".")):0;return isFinite(p)?p:0}
 function fmt(v){return Math.abs(v-Math.round(v))<.005?String(Math.round(v)):v.toFixed(2).replace(".",",")}
 function shortN(n){var p=String(n||"").trim().split(/\s+/);return p.length>1?p[0]+" "+p[p.length-1].charAt(0).toUpperCase()+".":(p[0]||"")}
@@ -2992,6 +2992,8 @@ function state(){var ds=td(),b=bid(),l=[],s=nowS();
  l.forEach(function(x){var a=x.a*60,z=x.z*60;
   if(z<=s)done+=x.p;else if(a<=s){cur=x;left+=x.p}else{left+=x.p;if(!nx)nx=x}});
  return{l:l,cur:cur,nx:nx,done:done,left:left,s:s,ds:ds,b:b}}
+window.__vpb=function(){return bid()};
+window.__vst=function(b){var sv=window.__vbidOpen;window.__vbidOpen=b;try{var st=state(),m=st.cur?"live":(st.nx&&st.nx.a*60-st.s<=1800?"next":null);return m?[st,m,frac(st,m),pillTxt(st,m)]:null}catch(x){return null}finally{window.__vbidOpen=sv}};
 function modeOf(st){
  if(S2.hold&&Date.now()<S2.hold.until)return"hold";
  if(st.cur)return"live";
@@ -3087,7 +3089,7 @@ window.vIsOpen=function(){
   [].forEach.call(c.children,function(k,i){k.animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:380,delay:120+i*55,easing:"cubic-bezier(.2,.9,.25,1)",fill:"backwards"})})}
  };
 window.vIsClose=function(){
- if(!S2.open)return;S2.open=false;
+ window.__vbidOpen=null;if(!S2.open)return;S2.open=false;
  var c=D.getElementById("vic"),bd=D.getElementById("vib"),pill=D.getElementById("vis");
  var fin=function(){if(c&&c.parentNode)c.parentNode.removeChild(c);if(bd&&bd.parentNode)bd.parentNode.removeChild(bd);if(pill)pill.style.visibility="";try{refresh()}catch(x){}};
  if(!c){fin();return}
@@ -3097,7 +3099,7 @@ window.vIsClose=function(){
  [].forEach.call(c.children,function(k){k.animate([{opacity:1},{opacity:0}],{duration:150,fill:"both"})});
  var a=c.animate([{clipPath:"inset(0px 0px 0px 0px round 26px)"},{clipPath:"inset(0px "+(cr.width-L0-pr.width)+"px "+(cr.height-pr.height)+"px "+L0+"px round "+(pr.height/2)+"px)"}],{duration:300,easing:"cubic-bezier(.5,0,.75,.2)",fill:"both"});
  a.onfinish=fin;tmo(fin,420)}
-function closeCard(now){if(!S2.open)return;S2.open=false;var c=D.getElementById("vic"),bd=D.getElementById("vib");if(c&&c.parentNode)c.parentNode.removeChild(c);if(bd&&bd.parentNode)bd.parentNode.removeChild(bd)}
+function closeCard(now){window.__vbidOpen=null;if(!S2.open)return;S2.open=false;var c=D.getElementById("vic"),bd=D.getElementById("vib");if(c&&c.parentNode)c.parentNode.removeChild(c);if(bd&&bd.parentNode)bd.parentNode.removeChild(bd)}
 D.addEventListener("keydown",function(ev){if(ev.key=="Escape"&&S2.open)window.vIsClose()});
 function updCard(st,mode){
  var c=D.getElementById("vic");if(!c)return;
@@ -3225,6 +3227,7 @@ setInterval(function(){try{if(D.hidden)return;if(!isO()||tab!="home")return;var 
  else refresh()}catch(x){}},1000);
 D.addEventListener("visibilitychange",function(){if(D.hidden)S2.lastB=null;else try{refresh()}catch(x){}});
 try{if(isO()&&typeof CFGOK!="undefined")R()}catch(x){}
+window.__vrefresh=refresh;
 })();
 </script>
 <style id="tr97css">
@@ -6613,7 +6616,7 @@ var G=[
 {t:"Quanto è pieno il giorno",p:["Home","sotto la data"],d:"Sotto ogni data c’è un numero con una barra: il numero dice quanti appuntamenti ci sono, la barra si riempie man mano che il giorno si riempie. Con un collaboratore ogni barbiere ha la sua barra, sotto il suo nome.",k:"barra barretta riempie pieno piena giorno quanti appuntamenti numero sotto data rossa",a:[["go","home"],["sel",".dt"]]},
 {t:"I tasti tondi in alto",p:["Home","riga dei tasti tondi sotto il nome"],d:"Da sinistra: lente = cerca un cliente, calendario = vai a un mese, occhio = solo posti liberi, panchina, fulmine = lampo (offerta o chiusura), frecce = aggiorna l’app. Con un collaboratore non c’è più la riga dei giorni: per andare avanti usa il calendario o «Mostra altri 30» in fondo a destra.",k:"tasti tondi in alto lente calendario vai al mese fulmine frecce aggiorna ricarica riga giorni spariti dove sono finiti i giorni altri 30",a:[["go","home"],["sel","#v .rw label.sin"]]},
 {t:"Colonne dei barbieri",p:["Home","con un collaboratore","in cima a ogni colonna"],d:"Con un collaboratore ogni giorno ha una colonna per barbiere. In cima c’è il nome con la foto piccola, così resta più spazio per gli orari. Tocca la foto se vuoi cambiarla.",k:"colonne barbieri nome foto piccola collaboratore tipo colonna cima",a:[["go","home"],["sel","#v .cols"]]},
-{t:"Cliente in poltrona e tempo che resta",p:["Home","appuntamento in corso","tempo in alto a destra"],d:"Sull’appuntamento del cliente che stai servendo c’è un anello che gira e il tempo che resta. Mezz’ora prima del prossimo cliente compare «tra N min» sul suo appuntamento. Tocca il tempo per aprire la scheda con «Chiama avanti» e l’incasso di oggi.",k:"cliente in poltrona tempo che resta timer anello chiama avanti incasso oggi prossimo cliente quanto manca",a:[["go","home"],["sel","#v .cols"]]},
+{t:"Cliente in poltrona e tempo che resta",p:["Home","appuntamento in corso","tempo in alto a destra"],d:"Sull’appuntamento del cliente che stai servendo c’è un anello che gira e il tempo che resta. Mezz’ora prima del prossimo cliente compare «tra N min» sul suo appuntamento. Con più barbieri il tempo c’è sul cliente di ognuno. Tocca il tempo per aprire la scheda di quel barbiere con «Chiama avanti» e l’incasso di oggi. Quando non hai clienti, l’incasso di oggi è nel tasto tondo con l’anello, nella riga dei tasti in alto.",k:"cliente in poltrona tempo che resta timer anello chiama avanti incasso oggi prossimo cliente quanto manca",a:[["go","home"],["sel","#v .cols"]]},
 {t:"Prenotare dalla scheda del cliente",p:["Clienti","tasto Prenota accanto al nome"],k:"prenotare cliente prenota scheda",a:[["go","clients"],["txt","Prenota"]]},
 {t:"Cambiare barbiere nel calendario",p:["Home","in alto tocca il nome del barbiere"],k:"barbiere calendario cambiare vedere agenda altro barbiere nome",a:[["go","home"],["sel",".bc"]]},
 {t:"Chiudere oggi prima",p:[S,"Oggi","Chiudi oggi in anticipo"],k:"chiudere chiudo chiusura oggi anticipo prima presto stop fermare prenotazioni oggi uscire prima",a:[["go","set"],["txt","Chiudi oggi in anticipo"]]},
@@ -8339,5 +8342,65 @@ body[data-th="blu"] #v .dgc>.col>.card.bcx{background-color:transparent !importa
 /* b2803: cappello di Natale dritto sopra il cerchio dei barbieri nelle colonne */
 html.thnat #v .dgc>.col>.card.bcx>.bc::after{width:40px !important;height:31px !important;left:3px !important;top:-19px !important;transform:rotate(-8deg) !important;transform-origin:50% 100% !important}
 </style>
-<!--var BUILD="b2803";-->
+<style id="fx9css">
+/* b2809: cappello sul nome in alto come nelle colonne; sfondo Chiaro: tasti tondi chiari; sfondo Vetro: foglio a vetro sfocato; torna il tasto tondo dell incasso */
+html.thnat #v .bs .bc::after{left:5px !important;top:-20px !important;width:45px !important;height:35px !important;transform:rotate(-8deg) !important;transform-origin:50% 100% !important}
+html body[data-th="chiaro"] #v .rw:has(>label.sin) #tb3 button,html body[data-th="chiaro"] #v .rw:has(>label.sin)>#eyeb,html body[data-th="chiaro"] #v .rw:has(>label.sin)>.rfb[aria-label="Aggiorna"],html body[data-th="chiaro"] #v .rw:has(>label.sin)>label.sin{background:#fffaf0 !important;border-color:#d9a520 !important;color:#b07d10 !important}
+html body[data-th="chiaro"] #v .rw:has(>label.sin) svg{stroke:#b07d10 !important}
+html body[data-th="vetro"] .sheet{background-color:rgba(255,255,255,.10) !important;-webkit-backdrop-filter:blur(28px) saturate(1.3) !important;backdrop-filter:blur(28px) saturate(1.3) !important}
+#vis:not(.vapon){display:flex !important}
+#v .rw:has(>label.sin)>#vis:not(.vapon){order:7;flex:none !important;width:36px !important;height:36px !important;min-width:0 !important;padding:0 !important;margin:0 !important;justify-content:center !important;overflow:hidden !important}
+#v .rw:has(>label.sin)>#vis:not(.vapon) .vit,#v .rw:has(>label.sin)>#vis:not(.vapon) .vim{display:none !important}
+</style>
+<script id="vap2">
+/* b2809: tempo che resta e anello anche sul cliente degli altri barbieri (con piu barbieri). Tocca il tempo: si apre la scheda di quel barbiere. */
+(function(){
+var D=document,NS="http://www.w3.org/2000/svg",KEYS={};
+function $(s,r){return(r||D).querySelector(s)}
+function clear(tag){[].forEach.call(D.querySelectorAll('#v [data-vk="'+tag+'"]'),function(z){if(z.parentNode)z.parentNode.removeChild(z)});KEYS[tag]=""}
+function pillShow(on){var p=$("#vis");if(!p)return;if(on)p.classList.remove("vapon");else p.classList.add("vapon")}
+function colFor(ds,b){var col=$('#v .cols>.col[data-d="'+ds+'"]');if(col)return col;
+ var dg=$('#v .cols>.dg[data-d="'+ds+'"]');if(!dg)return null;var k=-1;(C.barbers||[]).forEach(function(z,j){if(z.id==b)k=j});return k<0?null:(dg.querySelectorAll('.dgc>.col')[k]||null)}
+function findBlk(ds,x,b){var col=colFor(ds,b);if(!col)return null;var q=col.querySelector('.bkd[data-id="'+String(x.id).replace(/"/g,"")+'"]');
+ if(q)return q;var L=col.querySelectorAll(".bkd:not(.bkc)");for(var i=0;i<L.length;i++){if((L[i].innerText||"").trim().indexOf(x.t)==0)return L[i]}return null}
+function ring(w,h){var sw=3.5,W=w+6,H=h+6,r=Math.min(18,(H-sw)/2),x=sw/2,y=sw/2,rw=W-sw,rh=H-sw;
+ var seg=sw*4.2,id="vam"+Date.now()+Math.floor(Math.random()*1e4);
+ var rect='x="'+x+'" y="'+y+'" width="'+rw.toFixed(1)+'" height="'+rh.toFixed(1)+'" rx="'+r.toFixed(1)+'" fill="none"';
+ return'<svg class="vapr" xmlns="'+NS+'" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true" style="--pp:-'+(seg*4).toFixed(1)+'px;width:'+W+'px !important;height:'+H+'px !important;max-width:none !important;max-height:none !important"><defs><mask id="'+id+'"><rect class="vam" '+rect+' stroke="#fff" stroke-width="'+(sw+2)+'" pathLength="1000" stroke-dasharray="1000 1000" style="stroke-dashoffset:0"/></mask></defs>'
+  +'<rect '+rect+' stroke="rgba(255,255,255,.14)" stroke-width="'+sw+'"/><g mask="url(#'+id+')"><rect '+rect+' stroke="#f4f6fa" stroke-width="'+sw+'"/>'
+  +'<rect class="vrr2" '+rect+' stroke="#ff4d5a" stroke-width="'+sw+'" stroke-dasharray="'+seg.toFixed(1)+' '+(seg*3).toFixed(1)+'"/>'
+  +'<rect class="vrb2" '+rect+' stroke="#2f7bff" stroke-width="'+sw+'" stroke-dasharray="0 '+(seg*2).toFixed(1)+' '+seg.toFixed(1)+' '+seg.toFixed(1)+'"/></g></svg>'}
+function draw(tag,st,mode,f,txt,b,tap){
+ if(!st||!(mode=="live"||mode=="next")){clear(tag);return null}
+ var x=mode=="live"?st.cur:st.nx;if(!x){clear(tag);return null}
+ var blk=findBlk(st.ds,x,b);if(!blk){clear(tag);return null}
+ var w=blk.offsetWidth,h=blk.offsetHeight,k=mode+"|"+x.id+"|"+w+"x"+h;
+ var rg=$('.vapr[data-vk="'+tag+'"]',blk),bd=$('.vapb[data-vk="'+tag+'"]',blk);
+ if(k!==KEYS[tag]||!rg||!bd){clear(tag);if(getComputedStyle(blk).position=="static")blk.style.position="relative";blk.style.overflow="visible";
+  blk.insertAdjacentHTML("beforeend",ring(w,h));rg=blk.lastElementChild;rg.setAttribute("data-vk",tag);
+  bd=D.createElement("span");bd.className="vapb"+(mode=="next"?" nx":"");bd.setAttribute("data-vk",tag);bd.setAttribute("role","button");bd.tabIndex=0;bd.setAttribute("aria-label",mode=="live"?"In poltrona: tempo che resta":"Prossimo appuntamento");
+  bd.onclick=function(ev){ev.stopPropagation();ev.preventDefault();try{tap()}catch(e2){}};
+  ["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","contextmenu"].forEach(function(t){bd.addEventListener(t,function(ev){ev.stopPropagation()})});
+  bd.onkeydown=function(ev){if(ev.key=="Enter"||ev.key==" "){ev.preventDefault();try{tap()}catch(e2){}}};
+  blk.appendChild(bd);KEYS[tag]=k}
+ var m=rg.querySelector(".vam");if(m)m.style.strokeDashoffset=String(Math.round(1000*(1-Math.max(0,Math.min(1,f)))));
+ var tv=txt&&txt[1]?txt[1]:"";if(bd.getAttribute("data-v")!==tv){bd.innerHTML="<i></i><b></b>";bd.querySelector("b").textContent=tv;bd.setAttribute("data-v",tv)}
+ return bd}
+window.vApt=function(st,mode,f,txt){
+ var bd=draw("p",st,mode,f,txt,st?st.b:null,function(){vIsOpen()});
+ if(!bd){pillShow(true);sec();return}
+ pillShow(false);var p=$("#vis");if(p){var r=bd.getBoundingClientRect();p.style.left=Math.round(r.left)+"px";p.style.top=Math.round(r.top)+"px"}
+ sec()};
+function openFor(b){window.__vbidOpen=b;try{window.__vrefresh(true)}catch(x){}try{vIsOpen()}catch(x){}}
+function sec(){try{
+ var multi=isO()&&tab=="home"&&!!$('#v .cols>.dg'),pb=window.__vpb?window.__vpb():null;
+ (C.barbers||[]).forEach(function(b){var tag="s"+b.id;
+  if(!multi||b.id==pb||!window.__vst){clear(tag);return}
+  var r=window.__vst(b.id);if(!r){clear(tag);return}
+  draw(tag,r[0],r[1],r[2],r[3],b.id,function(){openFor(b.id)})})}catch(x){}}
+var _R=R;R=function(){var r=_R.apply(this,arguments);try{KEYS={};sec()}catch(x){}return r};
+setInterval(function(){if(!D.hidden)sec()},1000);
+})();
+</script>
+<!--var BUILD="b2809";-->
 </body></html>
