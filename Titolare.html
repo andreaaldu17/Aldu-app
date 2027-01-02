@@ -2438,7 +2438,7 @@ function calAdd(){var x=CALW;if(!x)return;var ics=calIcs(x);CALD=1;var b=documen
 function calFile(){var x=CALW;if(!x)return;try{var u=URL.createObjectURL(new Blob([calIcs(x)],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="appuntamento.ics";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},800)}catch(e5){window.open("data:text/calendar;charset=utf-8,"+encodeURIComponent(calIcs(x)))}}
 function calClose(){if(!CALD)return;var w=document.getElementById("calw");if(w)w.remove();CALW=null;try{sset("calp","null")}catch(e3){}R()}
 setInterval(function(){try{if(MODE=="owner"||CALW)return;var id=ld("calp");if(id==null)return;var x=B.filter(function(y){return y.id==id&&!y.anon})[0];if(x)calShow(x);else sset("calp","null")}catch(e4){}},2000);
-var BUILD="b2791";
+var BUILD="b2799";
 (function(){function cur(){return parseInt(String(BUILD).slice(1),10)||0}
  function show(b){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.style.cssText="position:fixed;inset:0;z-index:2000;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 24px;background:#0b0b0c;color:#fff;text-align:center;font:600 16px/1.4 GeoN,Georgia,serif";
   d.innerHTML='<div style="max-width:420px"><h1 style="margin:0 0 12px;font-size:26px">Aggiornamento necessario</h1><p style="color:#a9b4bf;margin:0 0 26px">È disponibile una nuova versione dell’app. Per continuare a prenotare e usare l’app devi aggiornarla.</p><button style="width:100%;border:0;border-radius:6px;padding:16px;background:#ffffff;color:#111;font:700 17px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer">Aggiorna ora</button><p id="updm" style="color:#a9b4bf;font-size:14px;min-height:20px;margin-top:14px"></p></div>';
@@ -2702,7 +2702,7 @@ function vbar(){
  var multi=C.barbers.length>1,all=C.barbers.map(function(b){return b.id});
  var grow=VS.bg&&!RM(),tk=++BT;VS.bg=false;
  var hosts=[];
- if(multi){[].forEach.call(D.querySelectorAll("#v .cols>.dg[data-d]>.dgh"),function(h){hosts.push([h,h.parentNode.getAttribute("data-d"),all,"vbk"])})}
+ if(multi){[].forEach.call(D.querySelectorAll("#v .cols>.dg[data-d]"),function(g){var ds=g.getAttribute("data-d");[].forEach.call(g.querySelectorAll(".dgc>.col"),function(col,i){var b=C.barbers[i],cd=col.querySelector(".card");if(b&&cd)hosts.push([cd,ds,[b.id],"vbk"])})})}
  else{var cs=D.querySelectorAll("#v .cols>.col[data-d]");[].forEach.call(cs,function(col){var cd=col.querySelector(".card");if(cd)hosts.push([cd,col.getAttribute("data-d"),[sbid],"vbk"])})}
  (function run(i0){if(tk!==BT)return;var i,z=Math.min(hosts.length,i0+(i0?8:10));
   for(i=i0;i<z;i++)barAt(hosts[i][0],hosts[i][1],hosts[i][2],i,grow,hosts[i][3]);
@@ -6610,7 +6610,7 @@ var G=[
 {t:"Clienti con le notifiche spente",p:["Clienti (in basso)","avviso in alto","bollino «Notifiche spente»"],d:"In alto nella pagina Clienti un avviso ti dice quanti clienti non possono prenotare perché non hanno attivato le notifiche. Sul cliente c’è il bollino «Notifiche spente».",k:"notifiche spente non attive non può prenotare attivare notifiche bollino avviso",a:[["go","clients"],["sel",".ntbn,.cst"]]},
 {t:"Spostare un appuntamento fisso",p:["Home","tieni premuto il fisso","trascinalo dove vuoi"],d:"Tieni premuto un fisso nell’agenda e trascinalo in un posto libero. Poi scegli: «Solo questa volta» (le altre settimane resta uguale) oppure «Tutte le volte» (da quel giorno cambia giorno e ora). Se lo lasci sopra un altro appuntamento, i due si scambiano solo per quella volta. Solo tu puoi spostarli, i clienti no.",k:"spostare spostamento fisso fissi trascinare tenere premuto tieni premuto muovere cambiare orario fisso cambiare giorno fisso solo questa volta tutte le volte",a:[["go","home"],["sel",".bkd[data-fx],#v .cols"]]},
 {t:"Numero nel segnalibro dei fissi",p:["Home","segnalibro dorato sul fisso"],d:"Sul segnalibro dorato dei fissi, dentro le freccette, c’è un numero: 1, 2, 3 o 4. È ogni quante settimane torna: 1 = tutte le settimane, 2 = una sì e una no, 3 e 4 = ogni 3 o 4.",k:"numero segnalibro freccette frecce dorato 1 2 3 4 cosa vuol dire numero",a:[["go","home"],["sel",".bkd[data-fx],#v .cols"]]},
-{t:"Quanto è pieno il giorno",p:["Home","sotto la data"],d:"Sotto ogni data c’è un numero con una barra: il numero dice quanti appuntamenti ci sono, la barra si riempie man mano che il giorno si riempie. Se lavori con un collaboratore, la barra sta nella data sopra le colonne dei barbieri.",k:"barra barretta riempie pieno piena giorno quanti appuntamenti numero sotto data rossa",a:[["go","home"],["sel",".dt"]]},
+{t:"Quanto è pieno il giorno",p:["Home","sotto la data"],d:"Sotto ogni data c’è un numero con una barra: il numero dice quanti appuntamenti ci sono, la barra si riempie man mano che il giorno si riempie. Con un collaboratore ogni barbiere ha la sua barra, sotto il suo nome.",k:"barra barretta riempie pieno piena giorno quanti appuntamenti numero sotto data rossa",a:[["go","home"],["sel",".dt"]]},
 {t:"I tasti tondi in alto",p:["Home","riga dei tasti tondi sotto il nome"],d:"Da sinistra: lente = cerca un cliente, calendario = vai a un mese, occhio = solo posti liberi, panchina, fulmine = lampo (offerta o chiusura), frecce = aggiorna l’app. Con un collaboratore non c’è più la riga dei giorni: per andare avanti usa il calendario o «Mostra altri 30» in fondo a destra.",k:"tasti tondi in alto lente calendario vai al mese fulmine frecce aggiorna ricarica riga giorni spariti dove sono finiti i giorni altri 30",a:[["go","home"],["sel","#v .rw label.sin"]]},
 {t:"Colonne dei barbieri",p:["Home","con un collaboratore","in cima a ogni colonna"],d:"Con un collaboratore ogni giorno ha una colonna per barbiere. In cima c’è il nome con la foto piccola, così resta più spazio per gli orari. Tocca la foto se vuoi cambiarla.",k:"colonne barbieri nome foto piccola collaboratore tipo colonna cima",a:[["go","home"],["sel","#v .cols"]]},
 {t:"Cliente in poltrona e tempo che resta",p:["Home","appuntamento in corso","tempo in alto a destra"],d:"Sull’appuntamento del cliente che stai servendo c’è un anello che gira e il tempo che resta. Mezz’ora prima del prossimo cliente compare «tra N min» sul suo appuntamento. Tocca il tempo per aprire la scheda con «Chiama avanti» e l’incasso di oggi.",k:"cliente in poltrona tempo che resta timer anello chiama avanti incasso oggi prossimo cliente quanto manca",a:[["go","home"],["sel","#v .cols"]]},
@@ -8318,5 +8318,15 @@ html.thnat #v .dgc>.col>.card.bcx>.bc::after{width:42px !important;height:33px !
 /* b2791: il cliente in poltrona non sta piu nella riga dei tasti: tempo e anello stanno sull'appuntamento */
 #vis:not(.vapon){display:none !important}
 </style>
-<!--var BUILD="b2791";-->
+<style id="bnmcss">
+/* b2799: con piu barbieri la barra che si riempie sta sotto il nome di ogni barbiere; via le sfere accanto alla data; data al centro */
+#v .cols>.dg>.dgh{height:44px !important;padding-bottom:6px !important;justify-content:center !important;position:-webkit-sticky !important;position:sticky !important}
+#v .cols>.dg>.dgh .dga{display:none !important}
+#v .cols>.dg>.dgh .dgn{flex:1 1 auto !important;text-align:center !important;margin:0 !important}
+#v .cols>.dg>.dgh::after{position:absolute !important;right:14px !important;top:50% !important;transform:translateY(-50%) !important;margin:0 !important}
+#v .dgc>.col>.card.bcx{position:relative !important;padding-bottom:16px !important;margin-bottom:38px !important}
+#v .dgc>.col>.card.bcx>.vbn.vbk{left:10px;bottom:0}
+#v .dgc>.col>.card.bcx>.vbt.vbk.vbq{left:30px;right:6px;bottom:4px}
+</style>
+<!--var BUILD="b2799";-->
 </body></html>
